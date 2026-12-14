@@ -1,0 +1,93 @@
+# Ready Set Go Dubai | Business and website audit
+
+**14 December 2026 · Al Quoz, Dubai**
+
+Ready Set Go sells several different visits from one venue. For a day out, the parent needs the child’s height, admission price and opening time. For a birthday, the organiser needs a date, guest count, room and per-child rate. The first redesign used one short activity template for both discovery and planning. The revised site gives each decision its own information and next action. [Park tickets](https://readysetgo.ae/tickets/) · [Party rooms and packages](https://readysetgo.ae/birthday/) · [Birthday enquiry form](https://form.jotform.com/252362857505461)
+
+## What was reviewed
+
+I inspected the existing 12-page build, the public park website, its pricing artwork, café menus, event listings and enquiry form. I compared three Dubai venues, checked UAE organic search estimates, and tested the revised local build. The visitor journeys below are hypotheses based on the offers and booking paths. Validating demand and conversion requires the operator’s sales and analytics data.
+
+## Four visitor decisions
+
+| Visitor | What determines the decision | What the website now provides |
+| --- | --- | --- |
+| Parent planning a first visit | What children can actually do, the admission price, the adult accompaniment rule and directions | A short park film, real activity photos, height bands, a day-pass calculator, the waiver and a map to Block D |
+| Birthday organiser | Guest count, day of the week, what each tier adds and room availability | Room gallery, HTML comparison table, budget estimator and the park’s enquiry form |
+| Returning family | Whether repeat visits justify a membership | Duration and height-band prices together. For a child at least 90 cm tall, three full-price day passes total AED 507 against AED 499 for one month. The comparison assumes all three visits fall within the membership period. |
+| Group organiser | Whether group pricing works for the children attending | The five-child ticket costs AED 699. Five full-price individual admissions total AED 400 in the lower height band or AED 845 in the upper band. The tickets page makes that difference visible before enquiry. |
+
+The price examples use published child rates before discounts or add-ons. Adult entry terms, party minimums, deposits, cancellation terms and accessibility arrangements still need confirmation from the operator. [Ticket artwork](https://readysetgo.ae/tickets/) · [Birthday package artwork](https://readysetgo.ae/birthday/)
+
+## Local competitor review
+
+| Venue | Observed approach | Application at Ready Set Go |
+| --- | --- | --- |
+| OliOli | Individual galleries explain the actual activities. Its birthday page describes the guided play experience and answers planning questions. | Each zone has a photo guide. The party page describes the meal, room, entertainment and playtime, then compares prices. [Galleries](https://olioli.ae/galleries/) · [Birthdays](https://olioli.ae/birthdays/) |
+| woo-hoo! | The site presents gallery exploration, guided activities, membership, group booking and practical FAQs as separate decisions. Admission information addresses the accompanying adult. | Day passes, paid creative activities, memberships and group pricing have distinct sections. Only Ready Set Go’s published accompaniment rule is asserted. [Visitor information](https://woo-hoo.ae/) |
+| Abracadabra | Seasonal listings carry dates and prices, alongside practical questions about suitability, creative activities and location. | The events page distinguishes enquiries from the archive. Event names alone do not establish availability. The family can check a date directly with the team. [Tickets and event listings](https://www.abracadabra.ae/tickets) |
+
+## Search demand and landing pages
+
+Semrush’s UAE database returned the following estimated monthly searches for the exact phrases queried. These are national search estimates across sites. They measure a different thing from visits or bookings at this venue. The two indoor-play variants may reach overlapping audiences. [UAE keyword report](https://www.semrush.com/analytics/keywordoverview/?db=ae&q=indoor%20play%20area%20dubai%3Bsoft%20play%20dubai%3Bkids%20birthday%20party%20venues%20dubai%3Btrampoline%20park%20dubai%3Bindoor%20playground%20dubai%3Bkids%20activities%20dubai)
+
+| Search phrase | Estimated monthly searches | Page and intent |
+| --- | ---: | --- |
+| kids activities dubai | 1,900 | The play-zone directory helps families narrow a broad search to a particular activity. |
+| trampoline park dubai | 1,300 | The trampoline page shows the floor and explains how to plan a first visit. |
+| indoor play area dubai | 720 | The homepage identifies the location and the offer, then links to admission and directions. |
+| indoor playground dubai | 720 | The same homepage serves this closely related wording. |
+| soft play dubai | 480 | The soft-play page shows climbing routes and slides and links directly to prices. |
+| kids birthday party venues dubai | 30 | The birthday page serves a narrower enquiry with a concrete package budget. |
+
+In the eight UAE organic results sampled for the existing domain, Semrush reported the homepage in position one for “ready set go”. For “ready set go dubai”, it reported the trampoline, events and role-play URLs in positions one, two and five respectively. Keeping those URLs matters because families can arrive on an activity page before seeing the homepage. Each now provides prices or a booking route, visit details and related activities. Rankings are a snapshot from the provider. [Domain positions](https://www.semrush.com/analytics/organic/positions/?db=ae&q=readysetgo.ae)
+
+## Priorities and changes
+
+| Priority | Finding | Change in the build |
+| --- | --- | --- |
+| High | The public site’s general booking button leads to a birthday enquiry form. It asks for the celebrant’s details and a date. | General admission leads to prices or a call. Birthday calls to action open that existing form. [Enquiry destination](https://form.jotform.com/252362857505461) |
+| High | Published prices and package differences are concentrated in artwork. The first build transcribed the rates but still sent visitors to an image to compare inclusions. | Added HTML comparisons, a weekday/weekend party estimator and a height-based admission estimator. The full party chart remains available. [Tickets](https://readysetgo.ae/tickets/) · [Packages](https://readysetgo.ae/birthday/) |
+| High | The homepage and contact page disagree on Saturday’s opening time. | Show the shared 10pm closing time, offer a click-to-call link and omit Saturday from structured opening hours until confirmed. [Homepage](https://readysetgo.ae/) · [Contact page](https://readysetgo.ae/contact-us/) |
+| Medium | The former postcard hero showed one play moment. A moving strip repeated the navigation. | Replaced both with a venue photo carousel, a user-initiated park film and links to prices, hours, birthdays and directions. |
+| Medium | The first zone directory had two sections. The four zone pages each had three, including the shared hours block. | Added photographs, planning details, zone-specific questions and a next activity on each detail page. |
+| Medium | The former café page asked visitors to open one menu image at a time. | Added priced kids’ meals, breakfast, pizza and coffee selections as readable HTML. Full menu artwork is still accessible by category. [Café menu](https://readysetgo.ae/cafe/) |
+| Medium | An event archive can look like a current timetable. | Event enquiries and past programmes have separate sections. No dated session or bookable inventory is inferred from an old poster. [Park events](https://readysetgo.ae/events/) |
+
+## Page-by-page delivery
+
+Counts use sections inside the main content, including the hero and any opening-hours section. Navigation and the footer are excluded.
+
+| Page | Before → after | Principal additions |
+| --- | ---: | --- |
+| Home | 4 → 8 | Park film, four quick planning links, café feature, pass options and family questions |
+| Play zones | 2 → 6 | Four-zone directory, play-style guide and suggested visit sequence |
+| Jungle soft play | 3 → 6 | Climbing photos, first-lap guide, admission questions and next activity |
+| Trampoline | 3 → 6 | Floor gallery, first-bounce guidance and practical questions |
+| Role play | 3 → 6 | Fire station, police station, salon and creative activity prices |
+| Ready Set Glow | 3 → 6 | Lighting preview, activity table photos and distinction between the room and a themed event |
+| Tickets | 6 → 8 | Family admission estimate, comparable membership prices, worked group example and FAQ |
+| Birthdays | 4 → 8 | Common inclusions, tier differences, interactive budget, enquiry guidance and FAQ |
+| About | 3 → 6 | Park and mascot photos, parent facilities and party settings |
+| Events | 3 → 6 | Themed-event enquiries, camp photos, past stage programmes and booking questions |
+| Café | 3 → 6 | Text menu highlights, prices, full menu index and dietary enquiry route |
+| Plan your visit | 3 → 6 | Exterior photo, first-visit steps and contacts by enquiry type |
+
+## Launch and measurement
+
+The static build retains the principal existing public page paths, unique titles, canonical URLs, XML sitemap and local business information. It adds breadcrumb structured data on inner pages and page-specific sharing images. The production host must continue routing the privacy policy and park waiver to their existing service, including the form submission backend. [Park waiver](https://readysetgo.ae/rsg-park-waiver/)
+
+| Question after launch | Measurement |
+| --- | --- |
+| Do more first-time visitors find admission and directions? | Compare ticket-page visits, calls from that page and map clicks by landing page and device. |
+| Are birthday enquiries more qualified? | Compare form arrivals with actual completed enquiries and confirmed parties. The form provider or CRM is needed to verify completions. |
+| Are activity searches reaching the right pages? | In Search Console, review UAE impressions, clicks and landing pages for branded, trampoline, soft-play and birthday searches separately. |
+| Does the redesign stay fast on visitors’ phones? | Review production field Core Web Vitals when enough traffic is available. Track the hero image and layout shift when replacing photos. |
+
+The local preview does not collect visitor analytics. A production review should establish a pre-launch baseline, confirm Saturday opening and adult admission terms with the park, and verify that the waiver submission still reaches its existing backend.
+
+## Verification of the revised build
+
+The mobile Lighthouse run against the local homepage returned **100/100 for performance, 100/100 for accessibility and 100/100 for SEO**. Simulated Largest Contentful Paint was 1.5 s, and Cumulative Layout Shift was 0.001. These are laboratory measurements of the local build. Production hosting, devices and network conditions affect real visits.
+
+All 12 pages were checked for horizontal overflow at widths of 320, 390, 768, 1,024 and 1,440 pixels. The automated WCAG A/AA scan found no violations in the tested page states. Checks also covered internal links and fragments, page titles, headings, responsive image files, mobile navigation, reduced motion, both price estimators and opening, playing and closing the park film. No party enquiry or waiver was submitted.

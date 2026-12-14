@@ -1,0 +1,12 @@
+{
+  "name": "ready-set-go-dubai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "node src/server.mjs",
+    "start": "node src/server.mjs",
+    "preview": "node src/server.mjs"
+  }
+}
