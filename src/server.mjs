@@ -4,7 +4,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import { extname, resolve, sep } from 'node:path';
 const root = resolve('dist');
-const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.xml':'application/xml','.txt':'text/plain','.mp4':'video/mp4','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2'};
+const types = {'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.xml':'application/xml','.txt':'text/plain','.mp4':'video/mp4','.avif':'image/avif','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2'};
 const flag = process.argv.indexOf('--port');
 const port = Number(flag >= 0 ? process.argv[flag + 1] : process.env.PORT || 5173);
 createServer(async (req, res) => {

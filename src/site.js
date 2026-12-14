@@ -27,29 +27,55 @@ document.addEventListener('keydown', e => {
   }
 });
 matchMedia('(min-width:761px)').addEventListener('change', closeNav);
-const photo = document.querySelector('#hero-photo');
-if (photo) {
-  const slides = [
-    ['jump','Trampoline park','A child jumping with arms outstretched in the trampoline park'],
-    ['soft-play','Jungle soft play','Bridges and green slides on the jungle play floor'],
-    ['birthday','Tropical party room','A long birthday table set in the tropical party room']
-  ];
-  const firstSources = photo.srcset;
-  let index = 0;
-  function show(step) {
-    index = (index + step + slides.length) % slides.length;
-    const [file, caption, alt] = slides[index];
-    if (index === 0) photo.srcset = firstSources;
-    else photo.removeAttribute('srcset');
-    photo.src = '/assets/' + file + '.webp';
-    photo.alt = alt;
-    document.querySelector('#photo-caption').textContent = caption;
-    document.querySelector('#photo-count').textContent = String(index + 1).padStart(2, '0') + ' / 03';
-    photo.classList.remove('change');
-    requestAnimationFrame(() => photo.classList.add('change'));
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const story = document.querySelector('[data-story]');
+if (story) {
+  const picker = story.querySelector('.chapter-picker');
+  const choices = Array.from(picker.querySelectorAll('button'));
+  let current = story.querySelector('.chapter-panel');
+  const panels = new Map([[current.dataset.chapter, current]]);
+  for (const template of story.querySelectorAll('[data-chapter-template]')) {
+    panels.set(template.dataset.chapterTemplate, template);
   }
-  document.querySelector('#prev').addEventListener('click', () => show(-1));
-  document.querySelector('#next').addEventListener('click', () => show(1));
+
+  function selectChapter(choice) {
+    const name = choice.dataset.choice;
+    if (name === current.dataset.chapter) return;
+    let panel = panels.get(name);
+    if (panel instanceof HTMLTemplateElement) {
+      panel = panel.content.firstElementChild.cloneNode(true);
+      panels.set(name, panel);
+    }
+    current.replaceWith(panel);
+    current = panel;
+    choices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
+    story.querySelector('#chapter-status').textContent = 'Showing ' + choice.textContent.trim();
+  }
+
+  choices.forEach(button => button.addEventListener('click', () => selectChapter(button)));
+  picker.hidden = false;
+
+  const mouse = matchMedia('(hover: hover) and (pointer: fine) and (min-width:761px)');
+  let scheduled = 0;
+  let x = 0;
+  let y = 0;
+  function paintPosition() {
+    story.style.setProperty('--pan-x', x.toFixed(1) + 'px');
+    story.style.setProperty('--pan-y', y.toFixed(1) + 'px');
+    scheduled = 0;
+  }
+  story.addEventListener('pointermove', event => {
+    if (!mouse.matches || reduceMotion.matches) return;
+    const bounds = story.getBoundingClientRect();
+    x = ((event.clientX - bounds.left) / bounds.width - .5) * 9;
+    y = ((event.clientY - bounds.top) / bounds.height - .5) * 6;
+    if (!scheduled) scheduled = requestAnimationFrame(paintPosition);
+  }, {passive:true});
+  story.addEventListener('pointerleave', () => {
+    x = 0;
+    y = 0;
+    if (!scheduled) scheduled = requestAnimationFrame(paintPosition);
+  });
 }
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver(entries => {
@@ -60,21 +86,48 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       }
     }
   }, {threshold:.08});
-  document.querySelectorAll('.zone-card,.gallery-grid figure,.feature-copy,.notes article').forEach(el => observer.observe(el));
+  document.querySelectorAll('.zone-card,.gallery-grid figure,.feature-copy,.feature-picture,.notes article,.pass-ticket').forEach(el => observer.observe(el));
 }
 const film = document.querySelector('#park-film');
-const filmLink = document.querySelector('[data-film]');
 if (film && typeof film.showModal === 'function') {
   const player = film.querySelector('video');
-  filmLink.addEventListener('click', event => {
+  const filmPanel = film.querySelector('#tour-player');
+  const gallery = film.querySelector('#park-photos');
+  const mediaButtons = Array.from(film.querySelectorAll('[data-media]'));
+  const photos = Array.from(gallery.querySelectorAll('[data-park-photo]'));
+  let currentPhoto = 0;
+  let opener;
+
+  function setView(view) {
+    filmPanel.hidden = view !== 'film';
+    gallery.hidden = view !== 'photos';
+    mediaButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.media === view)));
+    if (filmPanel.hidden) player.pause();
+    else player.play().catch(() => {});
+  }
+  function advancePhoto(direction) {
+    photos[currentPhoto].hidden = true;
+    currentPhoto = (currentPhoto + direction + photos.length) % photos.length;
+    photos[currentPhoto].hidden = false;
+    gallery.querySelector('#photo-count').textContent = String(currentPhoto + 1).padStart(2, '0') +
+      ' / ' + String(photos.length).padStart(2, '0');
+  }
+  gallery.querySelector('#prev').addEventListener('click', () => advancePhoto(-1));
+  gallery.querySelector('#next').addEventListener('click', () => advancePhoto(1));
+  mediaButtons.forEach(button => button.addEventListener('click', () => setView(button.dataset.media)));
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('[data-film]');
+    if (!link) return;
     event.preventDefault();
+    opener = link;
     film.showModal();
-    player.play().catch(() => {});
+    setView('film');
   });
   film.querySelector('.film-close').addEventListener('click', () => film.close());
   film.addEventListener('close', () => {
     player.pause();
-    filmLink.focus();
+    opener?.focus();
   });
 }
 const amount = new Intl.NumberFormat('en-AE', {maximumFractionDigits: 0});

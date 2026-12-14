@@ -49,7 +49,7 @@ In the eight UAE organic results sampled for the existing domain, Semrush report
 | High | The public site’s general booking button leads to a birthday enquiry form. It asks for the celebrant’s details and a date. | General admission leads to prices or a call. Birthday calls to action open that existing form. [Enquiry destination](https://form.jotform.com/252362857505461) |
 | High | Published prices and package differences are concentrated in artwork. The first build transcribed the rates but still sent visitors to an image to compare inclusions. | Added HTML comparisons, a weekday/weekend party estimator and a height-based admission estimator. The full party chart remains available. [Tickets](https://readysetgo.ae/tickets/) · [Packages](https://readysetgo.ae/birthday/) |
 | High | The homepage and contact page disagree on Saturday’s opening time. | Show the shared 10pm closing time, offer a click-to-call link and omit Saturday from structured opening hours until confirmed. [Homepage](https://readysetgo.ae/) · [Contact page](https://readysetgo.ae/contact-us/) |
-| Medium | The former postcard hero showed one play moment. A moving strip repeated the navigation. | Replaced both with a venue photo carousel, a user-initiated park film and links to prices, hours, birthdays and directions. |
+| Medium | The former postcard hero showed one play moment. A moving strip repeated the navigation. | Visitors can switch between three illustrated experiences. The park tour opens a film and venue photo gallery. Shortcuts lead to prices, hours, birthdays and directions. |
 | Medium | The first zone directory had two sections. The four zone pages each had three, including the shared hours block. | Added photographs, planning details, zone-specific questions and a next activity on each detail page. |
 | Medium | The former café page asked visitors to open one menu image at a time. | Added priced kids’ meals, breakfast, pizza and coffee selections as readable HTML. Full menu artwork is still accessible by category. [Café menu](https://readysetgo.ae/cafe/) |
 | Medium | An event archive can look like a current timetable. | Event enquiries and past programmes have separate sections. No dated session or bookable inventory is inferred from an old poster. [Park events](https://readysetgo.ae/events/) |
@@ -60,7 +60,7 @@ Counts use sections inside the main content, including the hero and any opening-
 
 | Page | Before → after | Principal additions |
 | --- | ---: | --- |
-| Home | 4 → 8 | Park film, four quick planning links, café feature, pass options and family questions |
+| Home | 4 → 8 | Illustrated scenes, park film and photos, planning links, café feature, pass options and family questions |
 | Play zones | 2 → 6 | Four-zone directory, play-style guide and suggested visit sequence |
 | Jungle soft play | 3 → 6 | Climbing photos, first-lap guide, admission questions and next activity |
 | Trampoline | 3 → 6 | Floor gallery, first-bounce guidance and practical questions |
@@ -88,6 +88,6 @@ The local preview does not collect visitor analytics. A production review should
 
 ## Verification of the revised build
 
-The mobile Lighthouse run against the local homepage returned **100/100 for performance, 100/100 for accessibility and 100/100 for SEO**. Simulated Largest Contentful Paint was 1.5 s, and Cumulative Layout Shift was 0.001. These are laboratory measurements of the local build. Production hosting, devices and network conditions affect real visits.
+The mobile Lighthouse run against the local homepage returned **99/100 for performance, 100/100 for accessibility and 100/100 for SEO**. Simulated Largest Contentful Paint was 2.0 seconds, and Cumulative Layout Shift was zero. These are laboratory measurements of the local build. Production hosting, devices and network conditions affect real visits.
 
-All 12 pages were checked for horizontal overflow at widths of 320, 390, 768, 1,024 and 1,440 pixels. The automated WCAG A/AA scan found no violations in the tested page states. Checks also covered internal links and fragments, page titles, headings, responsive image files, mobile navigation, reduced motion, both price estimators and opening, playing and closing the park film. No party enquiry or waiver was submitted.
+All 12 pages were checked for horizontal overflow at nine widths from 320 to 1,920 pixels. The automated WCAG A/AA scan found no violations in the tested page states. Checks also covered internal links and fragments, page titles, headings, responsive image files, mobile navigation, reduced motion, both price estimators, all three illustrated scenes, browsing the photos, and opening, playing and closing the park film. No party enquiry or waiver was submitted.

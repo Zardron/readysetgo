@@ -4,6 +4,10 @@ const book='https://form.jotform.com/252362857505461';
 const map='https://goo.gl/maps/WvzEYbcYLCAgRKxQ9';
 const addr='Block D, Al Ghurair Warehouse Complex, 4th Street, Al Quoz Industrial Area 3, Dubai';
 const shapes={
+ paint:'<path d="M14 6 19 2c2-1 4 1 2 4l-9 10-4-4 6-6Z"/><path d="M8 14c-5-1-3 5-7 6 5 3 12-1 9-5"/>',
+ bounce:'<path d="M3 17c4 3 14 3 18 0M5 19l-1 3m15-3 1 3M12 14V3m-4 4 4-4 4 4"/>',
+ paws:'<path d="M7 14c1-2 2-4 5-4s4 2 5 4c4 5 0 7-3 6-1-1-3-1-4 0-4 1-7-2-3-6Z"/><ellipse cx="4" cy="11" rx="2" ry="3" transform="rotate(-25 4 11)"/><ellipse cx="9" cy="5" rx="2" ry="3"/><ellipse cx="16" cy="5" rx="2" ry="3"/><ellipse cx="21" cy="11" rx="2" ry="3" transform="rotate(25 21 11)"/>',
+ cup:'<path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6Zm13 1h2a3 3 0 0 1 0 6h-2M3 22h16M8 2v3m5-3v3"/>',
  play:'<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
  cake:'<path d="M3 12h18v8H3zm0 3q3 3 6 0 3 3 6 0 3 3 6 0M7 12V8m5 4V7m5 5V8M7 5l1-2m4 1 1-2m4 3 1-2"/>',
@@ -32,7 +36,14 @@ const zones=[
  ['Role play town','Dress up, make things and try a new role for the day.','role-play','Art supplies and activity tables in the role play area','/role-play/'],
  ['Ready Set Glow','See your colours light up under the blacklights.','glow-room','Neon jungle drawings on the walls of the glow room','/ready-set-glow/']
 ];
-const nav=`<header class="masthead"><div class="wrap topbar">${logo}<nav id="main-nav" aria-label="Main navigation"><details class="dropdown"><summary>Explore ${icon('down')}</summary><div>${[['All play zones','/play-zones/'],['About the park','/about-us/'],['Jungle Café','/cafe/']].map(x=>a(...x)).join('')}</div></details>${a('Birthday parties','/birthday/')}${a('What’s on','/events/')}${a('Plan your visit','/contact-us/')}</nav><div class="nav-actions">${btn('Tickets & passes','/tickets/','primary','ticket')}<button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation">${icon('menu')}</button></div></div></header>`;
+const exploreMenu = `<div class="explore-menu"><div class="explore-zones">${zones.map(([name,,file,,url])=>
+  a(`<img src="/assets/${file}-360.webp" width="52" height="42" loading="lazy" alt=""><span>${name}</span>`,url,'nav-zone')).join('')}</div>
+  <div class="explore-links">${a('All play zones','/play-zones/')}${a('About the park','/about-us/')}${a('Jungle Café','/cafe/')}</div></div>`;
+const nav = `<header class="masthead"><div class="wrap topbar">${logo}
+ <nav id="main-nav" aria-label="Main navigation"><details class="dropdown"><summary>Explore the park ${icon('down')}</summary>${exploreMenu}</details>
+ ${a('Birthday parties','/birthday/')}${a('What’s on','/events/')}${a('Plan your visit','/contact-us/')}</nav>
+ <div class="nav-actions">${btn('Tickets & passes','/tickets/','primary','ticket')}<button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation">${icon('menu')}</button></div>
+ </div></header>`;
 const phone='tel:+97142299989';
 const waiver=domain+'/rsg-park-waiver/';
 const mail='mailto:info@readysetgo.ae';
@@ -58,35 +69,124 @@ function faq(title,entries){
 }
 function rows(data){return '<dl class="rows">'+data.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')+'</dl>';}
 function gridNotes(data){return '<div class="notes">'+data.map(([t,d])=>`<article><h3>${t}</h3><p>${d}</p></article>`).join('')+'</div>';}
-const zoneTags=['Climb & slide','Jump & bounce','Make-believe','Neon play'];
-const card=z=>a(`<div class="card-image">${photo(z[2],z[3],'','(max-width:950px) 44vw, 22vw')}<span class="zone-label">${zoneTags[zones.indexOf(z)]}</span></div><div class="card-text"><h3>${z[0]}</h3><span class="round-arrow">${icon('diag')}</span></div><p>${z[1]}</p>`,z[4],'zone-card');
-const zoneCards=(set=zones)=>'<div class="cards">'+set.map(card).join('')+'</div>';
+const zoneStyles = [
+ {label:'Climb & slide', symbol:'leaf', tint:'canopy'},
+ {label:'Jump & bounce', symbol:'bounce', tint:'sunset'},
+ {label:'Make-believe', symbol:'paint', tint:'lagoon'},
+ {label:'Neon play', symbol:'spark', tint:'twilight'}
+];
+function card(zone, index) {
+ const [name, description, file, alt, url] = zone;
+ const style = zoneStyles[index];
+ return a(`<div class="card-image">${photo(file,alt,'','(max-width:950px) 44vw, 23vw')}</div>
+   <div class="card-body"><span class="zone-stamp" aria-hidden="true">${icon(style.symbol)}</span>
+   <span class="zone-label">${style.label}</span>
+   <div class="card-text"><h3>${name}</h3><span class="round-arrow">${icon('diag')}</span></div>
+   <p>${description}</p></div>`, url, 'zone-card ' + style.tint);
+}
+const zoneCards = () => '<div class="cards">' + zones.map(card).join('') + '</div>';
 function gallery(data){return '<div class="gallery-grid">'+data.map(([file,alt,title,desc])=>`<figure>${photo(file,alt)}<figcaption><h3>${title}</h3>${desc?'<p>'+desc+'</p>':''}</figcaption></figure>`).join('')+'</div>';}
 function feature(label,title,desc,file,alt,cta,url,theme='mint'){
- return `<section id="${idFor(title)}" class="feature ${theme}"><div class="wrap feature-grid"><div class="feature-copy">${kicker(label)}<h2>${title}</h2><p>${desc}</p>${btn(cta,url,'dark')}</div>${photo(file,alt)}</div></section>`;
+ return `<section id="${idFor(title)}" class="feature ${theme}">
+  <div class="wrap feature-grid"><div class="feature-copy">${kicker(label)}<h2>${title}</h2><p>${desc}</p>${btn(cta,url,'dark')}</div>
+  <div class="feature-picture">${photo(file,alt)}</div></div></section>`;
 }
 const hours=rows([['Monday – Thursday','10am – 8pm'],['Friday','10am – 10pm'],['Saturday','Closes 10pm · '+a('Confirm opening time',phone)],['Sunday','9am – 9pm']]);
 const visit=`<section id="hours-and-directions" class="visit"><div class="wrap visit-grid"><div>${kicker('Visit us')}<h2>Find us in <em>Al Quoz.</em></h2><p>${addr}.</p>${btn('Get directions',map,'primary','diag')}</div><div><h3>Opening hours</h3>${hours}<p class="small">Holiday and private booking hours may vary. ${a('Call the park',phone)}.</p></div></div></section>`;
-function subhero(label,title,desc,file,alt,cta,url){
- return `<section class="subhero"><div class="wrap sub-grid"><div><div class="crumbs">${a('Home','/')} <span>/</span> ${label}</div><h1>${title}</h1><p>${desc}</p>${btn(cta,url,'dark')}</div><figure>${photo(file,alt,'fetchpriority="high"').replace('loading="lazy"','loading="eager"')}</figure></div></section>`;
+function chapterPanel(key, eyebrow, title, description, actions, extraTitle='') {
+ const fullWidth = key === 'party' ? 1882 : 1881;
+ const art = '/assets/story/' + key;
+ return `<div class="chapter-panel chapter-${key}" data-chapter="${key}">
+   <picture class="chapter-art" aria-hidden="true">
+     <source type="image/avif" media="(max-width:760px)" srcset="${art}-mobile-520.avif 520w, ${art}-mobile-860.avif 860w" sizes="100vw">
+     <source media="(max-width:760px)" srcset="${art}-mobile-520.webp 520w, ${art}-mobile-860.webp 860w" sizes="100vw">
+     <img src="${art}-1600.webp" srcset="${art}-1000.webp 1000w, ${art}-1600.webp 1600w, ${art}-${fullWidth}.webp ${fullWidth}w"
+       sizes="100vw" width="${fullWidth}" height="836" alt="" fetchpriority="high">
+   </picture>
+   <div class="wrap chapter-inner"><div class="chapter-copy">
+     <div class="chapter-eyebrow">${eyebrow}</div><h1>${title}${extraTitle}</h1>
+     <p class="chapter-desc">${description}</p><div class="actions">${actions}</div>
+   </div></div>
+   <div class="canopy-air" aria-hidden="true"><i></i><i></i><i></i></div>
+ </div>`;
 }
-const tour= `<dialog id="park-film" aria-labelledby="film-title"><div class="film-head"><strong id="film-title">Inside Ready Set Go</strong><button class="film-close" aria-label="Close park film">${icon('close')}</button></div><video controls playsinline muted preload="none" aria-label="A visual tour through the play frames, slides and seating area"><source src="/assets/park-tour.mp4" type="video/mp4"></video><p>A 31-second walk through the jungle play frames, slides and seating area.</p></dialog>`;
-const hero=`<section class="cover" aria-label="Welcome to Ready Set Go"><img id="hero-photo" src="/assets/jump.webp" srcset="${sourceSet('jump')}" sizes="(max-width:760px) 100vw, 79vw" fetchpriority="high" width="1440" height="900" alt="A child jumping with arms outstretched in the trampoline park"><div class="shade"></div><div class="wrap cover-inner"><div class="cover-copy"><p class="location-pill">${icon('pin')} Al Quoz, Dubai</p><h1>Let them<br><em>run wild.</em><span class="sr"> at Ready Set Go indoor playground in Dubai</span></h1><p class="cover-desc">An indoor jungle for big jumps, little discoveries and birthdays worth roaring about.</p><div class="actions">${btn('Explore the park','#play-zones','primary')}<a class="film-link" href="/assets/park-tour.mp4" data-film><span>${icon('play')}</span> Watch park tour</a></div></div><div class="scene-control"><div class="scene-info"><span class="scene-count" id="photo-count">01 / 03</span><span id="photo-caption" aria-live="polite">Trampoline park</span></div><div class="scene-buttons"><button id="prev" aria-label="Previous park photo">${icon('prev')}</button><button id="next" aria-label="Next park photo">${icon('next')}</button></div></div></div></section>${tour}`;
+function subhero(label,title,desc,file,alt,cta,url){
+ const crumbs = `<span class="crumbs">${a('Home','/')} <span>/</span> ${label}</span>`;
+ if (file === 'birthday' || file === 'glow-room') {
+   const party = file === 'birthday';
+   const headline = party ? 'Birthday <em>adventures!</em>' : 'Ready Set <em>Glow!</em>';
+   return '<section class="story-stage sub-story">' +
+     chapterPanel(party ? 'party' : 'glow', crumbs, headline, desc, btn(cta,url,'dark')) + '</section>';
+ }
+ return `<section class="subhero"><div class="wrap sub-grid">
+  <div>${crumbs}<h1>${title}</h1><p>${desc}</p>${btn(cta,url,'dark')}</div>
+  <figure class="field-photo">${photo(file,alt,'fetchpriority="high"').replace('loading="lazy"','loading="eager"')}</figure>
+ </div></section>`;
+}
+const parkPhotos = [
+ ['jump','Trampoline park','A child jumping with arms outstretched on a trampoline'],
+ ['soft-play','Jungle soft play','Bridges and slides inside the jungle play frames'],
+ ['birthday','Tropical party room','A decorated birthday table in the tropical room']
+];
+const tour = `<dialog id="park-film" aria-labelledby="film-title">
+ <div class="film-head"><strong id="film-title">Inside Ready Set Go</strong><button class="film-close" aria-label="Close park tour">${icon('close')}</button></div>
+ <div class="media-picker" role="group" aria-label="Park media">
+   <button type="button" data-media="film" aria-pressed="true" aria-controls="tour-player">${icon('play')} Park film</button>
+   <button type="button" data-media="photos" aria-pressed="false" aria-controls="park-photos">${icon('camera')} Park photos</button>
+ </div>
+ <div id="tour-player"><video controls playsinline muted preload="none" aria-label="A visual tour through the play frames, slides and seating area"><source src="/assets/park-tour.mp4" type="video/mp4"></video>
+ <p>A 31-second walk through the jungle play frames, slides and seating area.</p></div>
+ <div id="park-photos" hidden>${parkPhotos.map(([file,caption,alt],index)=>
+   `<figure data-park-photo ${index?'hidden':''}>${photo(file,alt,'','(max-width:600px) 88vw, 475px')}<figcaption>${caption}</figcaption></figure>`).join('')}
+   <div class="gallery-controls"><button id="prev" aria-label="Previous park photo">${icon('prev')}</button>
+   <span id="photo-count" aria-live="polite">01 / 03</span><button id="next" aria-label="Next park photo">${icon('next')}</button></div>
+ </div></dialog>`;
+const chapterChoices = [
+ {key:'jungle', name:'Jungle play', symbol:'leaf', title:'Welcome to <em>the jungle!</em>',
+   desc:'Soft play, big bounces and birthday adventures for little explorers in Dubai.',
+   actions:btn('Explore play zones','#play-zones','dark') + `<a class="film-link" href="/assets/park-tour.mp4" data-film><span>${icon('play')}</span> Watch park tour</a>`},
+ {key:'party', name:'Birthdays', symbol:'cake', title:'Make a wish. <em>Go wild!</em>',
+   desc:'Gather the birthday crew for a themed room, a kids’ meal and playtime after the party.',
+   actions:btn('Explore birthdays','/birthday/','dark') + textLink('Party enquiry',book)},
+ {key:'glow', name:'Glow room', symbol:'spark', title:'Ready Set <em>Glow!</em>',
+   desc:'Discover jungle animals in neon colour and games under the blacklights.',
+   actions:btn('Inside the glow room','/ready-set-glow/','dark') + textLink('View tickets','/tickets/')}
+];
+const chapterLocation = icon('pin') + ' Al Quoz, Dubai';
+function homeChapter(choice) {
+ return chapterPanel(choice.key,chapterLocation,choice.title,choice.desc,choice.actions,
+   '<span class="sr"> at Ready Set Go indoor playground in Dubai</span>');
+}
+const hero = `<section class="story-stage" data-story aria-label="Featured park experiences">
+ ${homeChapter(chapterChoices[0])}
+ ${chapterChoices.slice(1).map(c=>`<template data-chapter-template="${c.key}">${homeChapter(c)}</template>`).join('')}
+ <div class="chapter-picker" role="group" aria-label="Choose a featured experience" hidden>
+ ${chapterChoices.map((c,i)=>`<button type="button" data-choice="${c.key}" aria-pressed="${i===0}">${icon(c.symbol)} ${c.name}</button>`).join('')}
+ </div><span class="sr" id="chapter-status" aria-live="polite"></span>
+ </section>${tour}`;
 const facts=`<div class="facts"><div class="wrap facts-grid">${[
  ['ticket','Day passes','From AED 80','/tickets/'],
  ['clock','Opening hours','Open daily','/contact-us/#hours-and-directions'],
  ['cake','Birthday parties','From AED 150 / child','/birthday/'],
  ['pin','Find the park','Al Quoz, Dubai',map]
 ].map(([i,t,s,url])=>a(`<span class="fact-icon">${icon(i)}</span><span><small>${t}</small><strong>${s}</strong></span>`,url)).join('')}</div></div>`;
-const passFacts=[['Day passes','AED 80 for children 89 cm and below. AED 169 for children 90 cm and above.'],['Group visits','Five children for AED 699 or ten for AED 1,299.'],['Memberships','Choose one, three or twelve months of play.']];
+const passOptions = [
+ {name:'Day pass', price:'80', unit:'from', info:'All-day admission for a child 89 cm and below. Day passes for children 90 cm and above are AED 169.', link:'Compare day passes', hash:'day-passes'},
+ {name:'Group visit', price:'699', unit:'for 5 children', info:'Bring five children of any height for AED 699, or ten children for AED 1,299.', link:'See group prices', hash:'coming-with-a-group'},
+ {name:'Membership', price:'399', unit:'from', info:'One month of play from AED 399 for a child 89 cm and below. Three- and twelve-month options are also available.', link:'Compare memberships', hash:'memberships'}
+];
+const ticketShelf = '<div class="ticket-shelf">' + passOptions.map(pass=>
+ `<article class="pass-ticket"><div class="pass-top">${icon('ticket')}<h3>${pass.name}</h3></div>
+ <p class="pass-price"><span>AED</span> ${pass.price} <small>${pass.unit}</small></p><p>${pass.info}</p>
+ <div class="pass-stub">${textLink(pass.link, '/tickets/#'+pass.hash)}</div></article>`).join('') + '</div>';
 const firstVisit=section('Your first visit',gridNotes([
  ['Choose a day pass','Entry is priced by your child’s height. '+textLink('Compare passes','/tickets/')],
  ['Come together','Each child needs an accompanying adult. You can read the park waiver before you arrive. '+textLink('Park waiver',waiver)],
  ['Find Block D','Head to the Al Ghurair Warehouse Complex on 4th Street. '+textLink('Map and hours','/contact-us/')]
 ]),{label:'Before you go',theme:'sand'});
-const home=hero+facts+section('Choose your <em>adventure.</em>',zoneCards(),{label:'Inside the park',action:textLink('All play zones','/play-zones/'),id:'play-zones'})+
+const home=hero+facts+section('Pick your <em>play zone.</em>',zoneCards(),{label:'Inside the park',action:textLink('All play zones','/play-zones/'),id:'play-zones',theme:'zone-trail'})+
  feature('Birthday parties','Make a wish.<br><em>Make it wild.</em>','A private room, a kids’ meal, entertainers and playtime after the party. Compare six themed settings and see what each package includes.','birthday','A decorated tropical birthday table at Ready Set Go','Explore birthday parties','/birthday/','apricot')+
- section('A pass for your family',gridNotes(passFacts),{label:'Tickets & memberships',action:textLink('See all prices','/tickets/')})+
+ section('A pass for your <em>family.</em>',ticketShelf,{label:'Tickets & memberships',action:textLink('See all prices','/tickets/'),theme:'pass-section'})+
  feature('Jungle Café','Time for a <em>pit stop.</em>','Pull up a chair for eggs on toast, pizza or a kids’ meal. The café menu includes coffee and fresh juices for a break between play zones.','park-seating','Tables beside the indoor jungle play area','View café menu','/cafe/')+
  firstVisit+faq('Families often ask',[
  ['Can we stay all day?','The day pass covers all-day admission. Check the opening hours for your chosen day.'],
@@ -94,7 +194,7 @@ const home=hero+facts+section('Choose your <em>adventure.</em>',zoneCards(),{lab
  ['How do I check birthday availability?','Use the '+a('birthday enquiry form',book)+' to send your preferred date and your child’s details to the party team.']
  ])+visit;
 const pages=[];
-function add(path,title,desc,body,image='jump'){pages.push({path,title,desc,body,image});}
+function add(path,title,desc,body,image='story/jungle-1600'){pages.push({path,title,desc,body,image});}
 add('','Indoor Jungle Playground in Dubai | Ready Set Go','Explore soft play, trampolines, role play and kids’ birthday parties in Al Quoz. Compare day passes, see the park and plan your family’s visit.',home);
 const admissionLink=textLink('See admission prices','/tickets/');
 const playStyles=[
@@ -177,13 +277,14 @@ function render(p,missing=false){
  const path='/'+(p.path?p.path+'/':''),url=domain+path;
  const web={'@type':'WebPage','@id':url+'#page',url,name:p.title,description:p.desc,about:{'@id':location['@id']}};
  const meta=p.title.replaceAll('&','&amp;');
+ const pageNav=nav.replaceAll('href="'+path+'"','href="'+path+'" aria-current="page"');
  const anchors=[...p.body.matchAll(/<section id="([^"]+)"[^>]*>.*?<h2>(.*?)<\/h2>/gs)].slice(0,5);
  const guide=p.path && !missing && anchors.length ? '<nav class="page-links" aria-label="On this page"><div class="wrap"><strong>On this page</strong>'+anchors.map(([,id,name])=>a(plain(name),'#'+id)).join('')+'</div></nav>' : '';
  const body=guide?p.body.replace('</section>','</section>'+guide):p.body;
  const graph=[location,web];
  if(p.path && !missing) graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:domain+'/'},{'@type':'ListItem',position:2,name:p.title.split('|')[0].trim(),item:url}]});
  return `<!doctype html>
-<html lang="en-AE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${meta}</title><meta name="description" content="${p.desc}"><meta name="theme-color" content="#faf8ee">${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}<meta property="og:type" content="website"><meta property="og:site_name" content="Ready Set Go Dubai"><meta property="og:title" content="${meta}"><meta property="og:description" content="${p.desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}/assets/${p.image || "trampolines"}.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/logo.webp"><link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script>${missing?'':'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph})+'</script>'}</head><body><a class="skip" href="#main">Skip to content</a>${nav}<main id="main">${body}</main>${footer}</body></html>`;
+<html lang="en-AE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${meta}</title><meta name="description" content="${p.desc}"><meta name="theme-color" content="#fff5db">${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}<meta property="og:type" content="website"><meta property="og:site_name" content="Ready Set Go Dubai"><meta property="og:title" content="${meta}"><meta property="og:description" content="${p.desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}/assets/${p.image || "trampolines"}.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/logo.webp"><link rel="preload" href="/assets/grandstander.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script>${missing?'':'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph})+'</script>'}</head><body data-page="${p.path || 'home'}"><a class="skip" href="#main">Skip to content</a>${pageNav}<main id="main">${body}</main>${footer}</body></html>`;
 }
 await mkdir('dist',{recursive:true});
 await cp('assets','dist/assets',{recursive:true});

@@ -1,5 +1,7 @@
 # Ready Set Go Dubai
 
+![The illustrated jungle homepage and four play zones](docs/homepage-preview.webp)
+
 Run `npm run dev` with Node.js 20 or newer and open http://localhost:5173. Run `npm run build` to generate the production site in `dist/`. No package installation is required.
 
 The page content and local business data are in `src/build.mjs`. Styles and interactions are in `src/style.css` and `src/site.js`. Rebuild after editing.
@@ -12,4 +14,4 @@ The birthday CTA uses the park’s existing birthday enquiry form. The general a
 
 ## Audit and media
 
-See [the business and website audit](BUSINESS-AUDIT.md) for the local venue comparison, UAE search estimates, page inventory and verification results. The park tour loads when a visitor opens it. Responsive park photos use locally hosted WebP files and the dimensions in `src/image-widths.json`.
+See [the business and website audit](BUSINESS-AUDIT.md) for the local venue comparison, UAE search estimates, page inventory and verification results. Visitors can switch between three illustrated park experiences. The artwork and generation prompts are documented in [the artwork notes](ARTWORK.md). The park film and venue photo gallery open together from the homepage. Responsive park photos use locally hosted WebP files and the dimensions in `src/image-widths.json`.
