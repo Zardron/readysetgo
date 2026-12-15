@@ -232,17 +232,22 @@ if (film && typeof film.showModal === 'function') {
   const player = film.querySelector('video');
   const filmPanel = film.querySelector('#tour-player');
   const gallery = film.querySelector('#park-photos');
-  const mediaButtons = Array.from(film.querySelectorAll('[data-media]'));
+  const loadError = film.querySelector('.tour-error');
   const photos = Array.from(gallery.querySelectorAll('[data-park-photo]'));
   let currentPhoto = 0;
   let opener;
 
   function setView(view) {
-    filmPanel.hidden = view !== 'film';
-    gallery.hidden = view !== 'photos';
-    mediaButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.media === view)));
-    if (filmPanel.hidden) player.pause();
-    else player.play().catch(() => {});
+    const showFilm = view === 'film';
+    filmPanel.hidden = !showFilm;
+    gallery.hidden = showFilm;
+    film.setAttribute('aria-labelledby', showFilm ? 'film-title' : 'tour-gallery-title');
+    if (showFilm) {
+      if (player.error) player.load();
+      player.play().catch(() => {});
+    } else {
+      player.pause();
+    }
   }
   function advancePhoto(direction) {
     photos[currentPhoto].hidden = true;
@@ -253,20 +258,41 @@ if (film && typeof film.showModal === 'function') {
   }
   gallery.querySelector('#prev').addEventListener('click', () => advancePhoto(-1));
   gallery.querySelector('#next').addEventListener('click', () => advancePhoto(1));
-  mediaButtons.forEach(button => button.addEventListener('click', () => setView(button.dataset.media)));
+  film.querySelectorAll('[data-media]').forEach(button => button.addEventListener('click', () => {
+    const view = button.dataset.media;
+    setView(view);
+    const panel = view === 'film' ? filmPanel : gallery;
+    panel.querySelector('[data-media]').focus({preventScroll:true});
+  }));
+  player.addEventListener('error', () => { loadError.hidden = false; });
+  player.addEventListener('loadstart', () => { loadError.hidden = true; });
 
   document.addEventListener('click', event => {
     const link = event.target.closest('[data-film]');
-    if (!link) return;
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     opener = link;
+    if (!player.hasAttribute('src')) {
+      player.poster = player.dataset.poster;
+      player.src = link.href;
+    }
     film.showModal();
     setView('film');
   });
-  film.querySelector('.film-close').addEventListener('click', () => film.close());
-  film.addEventListener('close', () => {
+  function closeTour() {
     player.pause();
-    opener?.focus();
+    film.close();
+  }
+  film.querySelector('.film-close').addEventListener('click', closeTour);
+  film.addEventListener('cancel', () => player.pause());
+  film.addEventListener('click', event => {
+    if (event.target === film) closeTour();
+  });
+  film.addEventListener('close', () => {
+    // A queued close event can arrive after a quick reopen with the keyboard.
+    if (film.open) return;
+    player.pause();
+    opener?.focus({preventScroll:true});
   });
 }
 const amount = new Intl.NumberFormat('en-AE', {maximumFractionDigits: 0});

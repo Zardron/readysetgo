@@ -16,4 +16,6 @@ The birthday CTA uses the park’s existing birthday enquiry form. The general a
 
 ## Audit and media
 
-See [the business and website audit](BUSINESS-AUDIT.md) for the local venue comparison, UAE search estimates, page inventory and verification results. Visitors can switch between three illustrated park experiences. The artwork and generation prompts are documented in [the artwork notes](ARTWORK.md). The park film and venue photo gallery open together from the homepage. Responsive park photos use locally hosted WebP files and the dimensions in `src/image-widths.json`.
+See [the business and website audit](BUSINESS-AUDIT.md) for the local venue comparison, UAE search estimates, page inventory and verification results. Visitors can switch between three illustrated park experiences. The artwork and generation prompts are documented in [the artwork notes](ARTWORK.md). Responsive park photos use locally hosted WebP files and the dimensions in `src/image-widths.json`.
+
+The homepage tour opens alongside the venue photo gallery. Its on-demand MP4 keeps the original portrait framing and 29.97 fps at 1080 × 1920. The video and poster both come from the park’s 2160 × 3840 master. [Original park film](https://readysetgo.ae/wp-content/uploads/2023/11/READY-SET-GO_f.mp4)

@@ -217,23 +217,39 @@ const parkPhotos = [
  ['soft-play','Jungle soft play','Bridges and slides inside the jungle play frames'],
  ['birthday','Tropical party room','A decorated birthday table in the tropical room']
 ];
+const tourFile = '/assets/park-tour.mp4?v=1080p';
 const tour = `<dialog id="park-film" aria-labelledby="film-title">
- <div class="film-head"><strong id="film-title">Inside Ready Set Go</strong><button class="film-close" aria-label="Close park tour">${icon('close')}</button></div>
- <div class="media-picker" role="group" aria-label="Park media">
-   <button type="button" data-media="film" aria-pressed="true" aria-controls="tour-player">${icon('play')} Park film</button>
-   <button type="button" data-media="photos" aria-pressed="false" aria-controls="park-photos">${icon('camera')} Park photos</button>
+ <button type="button" class="film-close" aria-label="Close park tour" autofocus>${icon('close')}</button>
+ <div id="tour-player" class="tour-film">
+   <header class="tour-intro">
+     <p class="tour-place">${icon('pin')} Al Quoz, Dubai</p>
+     <h2 id="film-title">Inside <em>Ready Set Go</em></h2>
+     <p class="tour-meta">${icon('clock')} 31 seconds <span>1080p</span></p>
+     <p id="tour-description">Fly through the jungle play frames, around the spiral slide and over the trampolines.</p>
+   </header>
+   <div class="tour-screen">
+     <video width="1080" height="1920" controls playsinline muted preload="none" data-poster="/assets/park-tour-poster.webp" aria-label="Ready Set Go park tour" aria-describedby="tour-description"></video>
+     <p class="tour-error" role="status" hidden>The film couldn’t load. ${a('Open the video',tourFile)}</p>
+   </div>
+   <button type="button" class="tour-album" data-media="photos" aria-controls="park-photos">
+     ${photo(parkPhotos[0][0],'','','(max-width:640px) 70px, 350px')}
+     <span>${icon('camera')} Park photos ${icon('arrow')}</span>
+   </button>
  </div>
- <div id="tour-player"><video controls playsinline muted preload="none" aria-label="A visual tour through the play frames, slides and seating area"><source src="/assets/park-tour.mp4" type="video/mp4"></video>
- <p>A 31-second walk through the jungle play frames, slides and seating area.</p></div>
- <div id="park-photos" hidden>${parkPhotos.map(([file,caption,alt],index)=>
-   `<figure data-park-photo ${index?'hidden':''}>${photo(file,alt,'','(max-width:600px) 88vw, 475px')}<figcaption>${caption}</figcaption></figure>`).join('')}
-   <div class="gallery-controls"><button id="prev" aria-label="Previous park photo">${icon('prev')}</button>
-   <span id="photo-count" aria-live="polite">01 / 03</span><button id="next" aria-label="Next park photo">${icon('next')}</button></div>
+ <div id="park-photos" class="tour-gallery" hidden>
+   <header><h2 id="tour-gallery-title">Park photos</h2>
+     <button type="button" class="tour-back" data-media="film" aria-controls="tour-player">${icon('play')} Park film</button>
+   </header>
+   ${parkPhotos.map(([file,caption,alt],index)=>
+     `<figure data-park-photo ${index?'hidden':''}>${photo(file,alt,'','(max-width:640px) 94vw, (max-width:900px) 82vw, 850px')}<figcaption>${caption}</figcaption></figure>`).join('')}
+   <div class="gallery-controls"><button type="button" id="prev" aria-label="Previous park photo">${icon('prev')}</button>
+     <span id="photo-count" aria-live="polite" aria-atomic="true">01 / ${String(parkPhotos.length).padStart(2,'0')}</span>
+     <button type="button" id="next" aria-label="Next park photo">${icon('next')}</button></div>
  </div></dialog>`;
 const chapterChoices = [
  {key:'jungle', name:'Jungle play', symbol:'leaf', title:'Welcome to <em>the jungle!</em>',
    desc:'Soft play, big bounces and birthday adventures for little explorers in Dubai.',
-   actions:btn('Explore play zones','#play-zones','dark') + `<a class="film-link" href="/assets/park-tour.mp4" data-film><span>${icon('play')}</span> Watch park tour</a>`},
+   actions:btn('Explore play zones','#play-zones','dark') + `<a class="film-link" href="${tourFile}" data-film aria-haspopup="dialog"><span>${icon('play')}</span> Watch park tour</a>`},
  {key:'party', name:'Birthdays', symbol:'cake', title:'Make a wish. <em>Go wild!</em>',
    desc:'Gather the birthday crew for a themed room, a kids’ meal and playtime after the party.',
    actions:btn('Explore birthdays','/birthday/','dark') + textLink('Party enquiry',book)},
