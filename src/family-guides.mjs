@@ -92,7 +92,7 @@ export function addFamilyGuides({ add, a, section, subhero, gridNotes, priceTabl
         ['Slime making', 'AED 35', 'Try a hands-on mixing activity.'],
         ['Foam bead colouring', 'AED 35', 'Choose a bead-colouring project.'],
         ['Acrylic drip painting', 'From AED 150', 'Check the size and price of the piece at the counter.']
-      ]) + note('These are activity prices. For a project with a starting price, ask the team to price the particular item your child chooses.')) +
+      ]) + note('For projects with a starting price, the final cost depends on the piece you choose. If your child prefers face paint or a makeover, see the ' + a('Jungle Beauty Salon price list', '/role-play/#jungle-beauty-salon') + '.')) +
         section('Three ways to budget', gridNotes([
           ['A small first project', 'For a child 89 cm and below, a day pass plus the least expensive ceramic option starts at ' + aed(dayPass.short + 15) + '.'],
           ['A canvas after play', 'For a child 90 cm and above, a day pass plus canvas painting starts at ' + aed(dayPass.tall + 20) + '.'],
@@ -193,6 +193,11 @@ export function addFamilyGuides({ add, a, section, subhero, gridNotes, priceTabl
           ['VIP Jungle and VIP Exclusive', 'Sky Rider is included at these levels. Ask how the 107 cm minimum affects your guest list.'],
           ['VIP Exclusive', 'A scheduled ceramic painting, slime or canvas painting activity is listed. Pick the included project before requesting another station.']
         ]), {theme: 'sand', action: textLink('View the package brochure', '/assets/party-packages.webp')}) +
+        section('Premium entertainment', gridNotes([
+          ['An experiment or an illusion', 'The party team lists science, Tesla, bubble and illusion shows. Ask how much time the performance needs in your chosen room.'],
+          ['Colour and movement', 'Neon paper, soft cubes and balloon shows are three more options. Check setup space and whether children can join in.'],
+          ['A character at the party', 'Singing princesses are on the premium entertainment menu. Ask which characters are available for your date and request a separate quote.']
+        ]), {theme: 'mint'}) +
         section('Build a quote for ten children', note('For ten children on Monday to Thursday, Explore starts at ' + aed(partyRates[0][1] * 10) + ' and Adventure at ' + aed(partyRates[1][1] * 10) + ' before optional extras. Ask for the price of your preferred show or craft alongside each package, any guest minimum and the room time. Include your date, guest count and first-choice ' + a('party room', guideUrl('birthday-party-rooms')) + ' in the enquiry.'), {action: textLink('Request a birthday quote', book)})
     }
   ];

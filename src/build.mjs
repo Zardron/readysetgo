@@ -11,6 +11,8 @@ const shapes={
  bounce:'<path d="M3 17c4 3 14 3 18 0M5 19l-1 3m15-3 1 3M12 14V3m-4 4 4-4 4 4"/>',
  paws:'<path d="M7 14c1-2 2-4 5-4s4 2 5 4c4 5 0 7-3 6-1-1-3-1-4 0-4 1-7-2-3-6Z"/><ellipse cx="4" cy="11" rx="2" ry="3" transform="rotate(-25 4 11)"/><ellipse cx="9" cy="5" rx="2" ry="3"/><ellipse cx="16" cy="5" rx="2" ry="3"/><ellipse cx="21" cy="11" rx="2" ry="3" transform="rotate(25 21 11)"/>',
  cup:'<path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6Zm13 1h2a3 3 0 0 1 0 6h-2M3 22h16M8 2v3m5-3v3"/>',
+ wifi:'<path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/>',
+ firstAid:'<rect x="2.5" y="7" width="19" height="14" rx="3"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M12 10.5v7m-3.5-3.5h7"/>',
  play:'<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
  phone:'<path d="m6.8 3 2.6 4.6-2.2 2.1a14.3 14.3 0 0 0 6.1 6.1l2.1-2.2 4.6 2.6c.8.5.9 1 .7 1.9l-.4 2c-.2.9-1 1.4-2 1.3C10 20.5 3.5 14 2.6 5.7c-.1-1 .4-1.8 1.3-2l2-.4c.4-.1.7-.2.9-.3Z"/>',
@@ -56,10 +58,14 @@ const nav = `<header class="masthead"><div class="topbar">${logo}
  </div>
  </div></header>`;
 const phone='tel:+97142299989';
+const mobile='tel:+971565114800';
+const whatsapp='https://wa.me/97142299989';
 const waiver=domain+'/rsg-park-waiver/';
 const mail='mailto:info@readysetgo.ae';
 const instagram='https://www.instagram.com/readysetgouae/';
 const facebook='https://www.facebook.com/readysetgouae/';
+const youtube='https://www.youtube.com/@readysetgouae';
+const tiktok='https://www.tiktok.com/@readysetgouae';
 function parkFooter(showPlanner) {
  return `<footer class="park-footer" id="park-footer">
   ${showPlanner ? visit : ''}
@@ -70,6 +76,7 @@ function parkFooter(showPlanner) {
         <address aria-label="Contact Ready Set Go">
           ${a(icon('phone')+'+971 4 229 9989',phone)}
           ${a(icon('mail')+'info@readysetgo.ae',mail)}
+          ${a('Message the park on WhatsApp '+icon('diag'),whatsapp)}
         </address>
       </div>
     </div>
@@ -88,7 +95,7 @@ function parkFooter(showPlanner) {
   </div>
   <div class="wrap footer-legal"><small>Ready Set Go Kids Amusement Arcade</small>
     ${a('Privacy policy',domain+'/privacy-policy/')}
-    <div class="footer-social">${a('Instagram '+icon('diag'),instagram)}${a('Facebook '+icon('diag'),facebook)}</div>
+    <div class="footer-social">${[['Instagram',instagram],['Facebook',facebook],['YouTube',youtube],['TikTok',tiktok]].map(([name,url])=>a(name+' '+icon('diag'),url)).join('')}</div>
     ${a('Back to top '+icon('arrow'),'#top','footer-top')}</div>
 </footer>`;
 }
@@ -262,11 +269,30 @@ const firstVisit=section('Your first visit',gridNotes([
  ['Come together','Each child needs an accompanying adult. You can read the park waiver before you arrive. '+textLink('Park waiver',waiver)],
  ['Find Block D','Head to the Al Ghurair Warehouse Complex on 4th Street. '+textLink('Map and hours','/contact-us/')]
 ]),{label:'Before you go',theme:'sand',action:textLink('Browse family guides',guideUrl())});
+const familyVisits = `<section id="family-visits" class="block family-visits">
+  <div class="wrap family-spread">
+    <div class="family-quote">
+      ${kicker('From visiting families')}
+      <h2>Through a <em>parent’s eyes.</em></h2>
+      <blockquote><p>“My child especially enjoyed the Role Play area where imagination runs wild and creativity is encouraged.”</p>
+        <footer>Alimath Sahanaz</footer></blockquote>
+      ${textLink('Step inside role play town','/role-play/')}
+    </div>
+    <div class="facility-sheet">
+      <h3>Between play zones</h3>
+      <ul>
+        <li>${icon('cup')}<div><strong>Jungle Café</strong><p>Stop for a family meal or coffee. ${a('Browse the menu','/cafe/')}.</p></div></li>
+        <li>${icon('wifi')}<div><strong>Wi-Fi</strong><p>Ask the team how to connect during your visit.</p></div></li>
+        <li>${icon('firstAid')}<div><strong>First aid room</strong><p>A park team member can show you the way.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>`;
 const home=hero+facts+section('Pick your <em>play zone.</em>',zoneCards(),{label:'Inside the park',action:textLink('All play zones','/play-zones/'),id:'play-zones',theme:'zone-trail'})+
  feature('Birthday parties','Make a wish.<br><em>Make it wild.</em>','A private room, a kids’ meal, entertainers and playtime after the party. Compare six themed settings and see what each package includes.','birthday','A decorated tropical birthday table at Ready Set Go','Explore birthday parties','/birthday/','apricot')+
  section('A pass for your <em>family.</em>',ticketShelf,{label:'Tickets & memberships',action:textLink('See all prices','/tickets/'),theme:'pass-section'})+
  feature('Jungle Café','Time for a <em>pit stop.</em>','Pull up a chair for eggs on toast, pizza or a kids’ meal. The café menu includes coffee and fresh juices for a break between play zones.','park-seating','Tables beside the indoor jungle play area','View café menu','/cafe/')+
- firstVisit+faq('Families often ask',[
+ familyVisits+firstVisit+faq('Families often ask',[
  ['Can we stay all day?','The day pass covers all-day admission. Check the opening hours for your chosen day.'],
  ['Are there activities besides climbing?','Visit the role play town for creative activities or step into the blacklight glow room. The Sky Rider has its own ride prices and a 107 cm minimum height.'],
  ['How do I check birthday availability?','Use the '+a('birthday enquiry form',book)+' to send your preferred date and your child’s details to the party team.']
@@ -284,10 +310,19 @@ add('play-zones','Kids’ Play Zones in Al Quoz, Dubai | Ready Set Go','Compare 
  section('Explore the play zones',zoneCards(),{id:'zones'})+
  section('Where to start',gridNotes(playStyles),{label:'Pick a play style',theme:'sand'})+
  section('Build a playday',rows([['Start with movement','Climb through soft play or head to the trampoline floor.'],['Switch the pace','Take a seated craft break in role play or share a meal at the café.'],['Try an extra','Compare '+a('Sky Rider and day pass prices','/tickets/')+' before adding a ride to your visit.']]),{action:textLink('Follow the two-hour play itinerary',guideUrl('indoor-play-itinerary'))})+firstVisit,'soft-play');
+const salonMenu = `<section id="jungle-beauty-salon" class="block salon-section">
+  <div class="wrap salon-layout">
+    <figure class="salon-photo">${photo('salon','Round mirrors, styling stations and a dress-up rail in the purple salon')}</figure>
+    <div>${kicker('Role play town')}<h2>Jungle <em>Beauty Salon.</em></h2>
+      <p class="salon-intro">Choose a little colour or a full character makeover. Salon activities are priced separately from park entry.</p>
+      ${rows([['Mini face painting','AED 20'],['Full face painting','AED 40'],['Manicure','AED 25'],['Pedicure','AED 25'],['Princess makeover','AED 150'],['Superhero makeover','AED 150']])}
+    </div>
+  </div>
+</section>`;
 const zoneContent=[
  {title:'Jungle <em>soft play.</em>',intro:'A maze of climbing frames, bridges and slides, with a new route to try each time your explorer reaches the top.',lead:'Through the climbing frames',images:[['soft-play',zones[0][3],'Explore the levels','Spot bridges and slides from the floor before choosing a route.'],['jungle-hangout','A child hanging from the climbing frame','Climb at your own pace','There are places to climb up, hang out and take another turn.']],plan:'A first lap around the jungle',action:textLink('Visiting with a toddler',guideUrl('toddler-play')),steps:[['Look for a starting point','Walk around the outside together and let your child point out a slide or bridge they want to reach.'],['Follow the route','Choose one stretch of the frame, then meet back at floor level before trying another.'],['Make time for a break','The Jungle Café is an option for lunch or a drink between climbs.']],qa:[['How is admission priced?','Day pass prices depend on height. Children 89 cm and below are AED 80, and children 90 cm and above are AED 169.'],['Is Sky Rider a separate activity?','Yes. It has separate ride prices and a minimum height of 107 cm.']],next:1},
  {title:'Trampoline <em>park.</em>',intro:'An interconnected floor of trampolines beside the jungle frames. Stop by for a first bounce or make it the main event of your day.',lead:'On the trampoline floor',images:[['bounce-floor','The linked red and black trampoline beds','Connected jump beds','See how the trampoline beds fit together across the floor.'],['jump','A jumper in the air at Ready Set Go','Room to bounce','Ask the floor team where your child should start.']],plan:'Before the first bounce',steps:[['Find the floor team','Check in with the team at the trampoline entrance for the current instructions.'],['Ask about equipment','Contact the park before your visit if you need details about footwear or suitability for your child.'],['Pick the next stop','Soft play offers climbing and slides. Role play gives children time to draw or dress up.']],qa:[['Can a grown-up leave a child at the park?','Each child needs an accompanying adult during the visit.'],['Where can we take a break?','The Jungle Café serves kids’ meals, breakfast and drinks.']],next:0},
- {title:'Role play <em>town.</em>',intro:'Trade the climbing frame for a fire engine, a police uniform or a paintbrush. Children can choose the part they want to play.',lead:'Around the town',images:[['fire-station','Miniature fire engine in the fire station','Fire station','Find the firetruck and imagine the next rescue.'],['police-station','Children’s police station play area','Police station','Use the props to act out a detective story.'],['salon','Furnishings in the Jungle Beauty Salon','Jungle Beauty Salon','Ask the salon team about face painting and makeovers.']],plan:'At the craft tables',action:textLink('Compare all craft prices',guideUrl('arts-and-crafts')),steps:[['Ceramic colouring','From AED 15. Pick a ceramic piece and choose the colours.'],['Canvas painting','From AED 20. Start with a blank canvas at the art table.'],['Plush making','Plush toys and plush bags each start at AED 30. Ask which materials are available that day.']],qa:[['Are all creative activities included in admission?','Some art and salon activities have their own prices. Confirm your selection at the activity counter.'],['Is there another creative room?','Ready Set Glow has blacklight artwork, games and music.']],next:3},
+ {title:'Role play <em>town.</em>',intro:'Trade the climbing frame for a fire engine, a police uniform or a paintbrush. Children can choose the part they want to play.',lead:'Around the town',images:[['fire-station','Miniature fire engine in the fire station','Fire station','Find the firetruck and imagine the next rescue.'],['police-station','Children’s police station play area','Police station','Use the props to act out a detective story.'],['role-play','Supplies at the role play art counter','Art studio','Choose a craft and pick your colours at the activity counter.']],plan:'At the craft tables',extra:salonMenu,action:textLink('Compare all craft prices',guideUrl('arts-and-crafts')),steps:[['Ceramic colouring','From AED 15. Pick a ceramic piece and choose the colours.'],['Canvas painting','From AED 20. Start with a blank canvas at the art table.'],['Plush making','Plush toys and plush bags each start at AED 30. Ask which materials are available that day.']],qa:[['Are all creative activities included in admission?','Some art and salon activities have their own prices. Confirm your selection at the activity counter.'],['Is there another creative room?','Ready Set Glow has blacklight artwork, games and music.']],next:3},
  {title:'Ready Set <em>Glow.</em>',intro:'Step into a blacklight room of glowing jungle art, neon colours and music. Ask the team what’s happening inside on your visit.',lead:'Under the blacklights',images:[['glow-art','Glowing jungle outlines on the walls','Neon jungle','See the animal outlines glow against the dark walls.'],['glow-table','Tables arranged inside the glow room','Creative space','Look for the activity tables beneath the blacklights.']],plan:'Choosing a glow-room visit',steps:[['Preview the setting','The photographs show the dim room and brightly lit artwork. Share them with your child before you go.'],['Check the activity','Ask the team which games or creative activities are available on the day.'],['Explore in daylight','The role play town offers a different setting for children who enjoy painting and making things.']],qa:[['Is the glow room the same as a Glow Party?','The room is a park play space. A themed event has its own date and booking details, which the events team can confirm.'],['Who can answer questions about the lighting or sound?','Call the park team on '+a('+971 4 229 9989',phone)+' before your visit to discuss your child’s preferences.']],next:2}
 ];
 zones.forEach((z,i)=>{
@@ -295,7 +330,7 @@ zones.forEach((z,i)=>{
  add(z[4].slice(1,-1),z[0]+' in Dubai | Ready Set Go',d.intro,
  subhero('Play zones',d.title,d.intro,z[2],z[3],'View tickets','/tickets/')+
  section(d.lead,gallery(d.images),{label:'Inside this zone'})+
- section(d.plan,gridNotes(d.steps),{theme:'sand',action:d.action})+faq('Before you visit',d.qa)+
+ section(d.plan,gridNotes(d.steps),{theme:'sand',action:d.action})+(d.extra || '')+faq('Before you visit',d.qa)+
  feature('Explore another zone',next[0],next[1],next[2],next[3],'Explore this zone',next[4]),z[2]);
 });
 function priceTable(headers,records,label=headers.join(', ')){
@@ -365,10 +400,31 @@ add('tickets','Day Passes, Group Tickets & Memberships | Ready Set Go Dubai','Co
  section('Memberships',priceTable(['Pass','Duration','89 cm and below','90 cm and above'],memberships.map(pass=>[pass.name,pass.duration,aed(pass.short),aed(pass.tall)])),{theme:'sand',action:textLink('Compare the cost per visit',guideUrl('play-memberships'))})+
  section('Coming with a group?',rows(groupPasses.map(pass=>[pass.children+' children',aed(pass.price)+', all heights']))+'<p class="table-note">For five children 90 cm and above, individual day passes total AED 845. For five children 89 cm and below, they total AED 400. See '+a('worked examples for mixed-height groups',guideUrl('group-tickets'))+' before choosing a pass.</p>',{action:textLink('Call about group tickets',phone)})+
  faq('Ticket questions',[['Does the day pass have a time limit?','It covers the day of the visit within park opening hours.'],['Can I book a birthday with a group pass?','Birthday packages include party services and have separate prices. '+a('Compare party packages','/birthday/#party-packages')+'.'],['How do I confirm admission or a discount?','Call '+a('+971 4 229 9989',phone)+' for the current terms and any adult admission charges.']]),'trike-track');
+const birthdayCoverage = `<section id="what-every-package-includes" class="block birthday-coverage">
+  <div class="wrap birthday-spread">
+    <div class="birthday-intro">
+      ${kicker('Birthday parties')}<h2>What every <em>package includes.</em></h2>
+      ${textLink('Plan shows and party extras',guideUrl('birthday-party-extras'))}
+    </div>
+    <figure class="birthday-film">
+      <video controls playsinline preload="none" width="480" height="854" poster="/assets/birthday-film-poster.webp"
+        aria-label="A birthday at Ready Set Go" aria-describedby="birthday-film-caption" src="/assets/birthday-highlights.mp4">
+        ${a('Open the birthday film','/assets/birthday-highlights.mp4')}
+      </video>
+      <figcaption id="birthday-film-caption"><strong>Birthday highlights</strong><span>28 seconds · Silent film</span>
+        Children play, meet the mascots and gather around the birthday cake.</figcaption>
+    </figure>
+    <dl class="birthday-inclusions">
+      <div><dt>${icon('cake')}A room of their own</dt><dd>A private room with lights and sound, digital invitations and a visit from a jungle mascot.</dd></div>
+      <div><dt>${icon('spark')}Two party entertainers</dt><dd>The hosts lead a programme of activities for the children.</dd></div>
+      <div><dt>${icon('paws')}Food and playtime</dt><dd>Each child gets a kids’ meal and time to explore the park after the party.</dd></div>
+    </dl>
+  </div>
+</section>`;
 add('birthday','Kids’ Birthday Parties & Package Prices in Dubai | Ready Set Go','Compare six party settings and five birthday packages, estimate the cost per group and enquire about your preferred date in Al Quoz.',
  subhero('Birthday parties','Their day to <em>go wild.</em>','Pick a party room, compare the weekday and weekend rates, then send your date to the birthday team. Packages start at AED 150 per child.','birthday','Tropical party setting with balloons','Enquire about a party',book)+
  section('Choose a party setting',gallery(partyRooms.map(([name,file,alt])=>[file,alt,name,''])),{label:'Party rooms & settings',action:textLink('Compare the six settings',guideUrl('birthday-party-rooms'))})+
- section('What every package includes',gridNotes([['A room of their own','A private party room with lights and sound, digital invitations and a jungle mascot appearance.'],['People to host the fun','Two party entertainers and a planned entertainment programme for the children.'],['Food and playtime','A kids’ meal for each child, followed by playtime in the park after the party.']]),{theme:'sand',action:textLink('Plan shows and party extras',guideUrl('birthday-party-extras'))})+
+ birthdayCoverage+
  section('Party packages',priceTable(['Per child','Mon – Thu','Fri – Sun','Package details'],partyRates.map(([name,weekday,weekend,,details])=>[name,aed(weekday),aed(weekend),details])),{action:textLink('Full inclusions','/assets/party-packages.webp')})+
  section('Estimate your <em>party budget.</em>',partyCalc,{id:'estimate-your-party-budget',theme:'party-budget',action:textLink('Compare package inclusions','#party-packages')})+
  section('Send a party enquiry',gridNotes([['Choose your date','The enquiry form asks when you would like to celebrate. Have a second date in mind if you are flexible.'],['Share your details','Enter the birthday child’s name and age, plus a phone number and email for the organiser.'],['Plan with the team','Ask about your chosen room, guest numbers, timings and any extra activities.']]),{action:textLink('Open enquiry form',book)})+
@@ -378,28 +434,66 @@ add('about-us','About the Ready Set Go Indoor Playground | Al Quoz, Dubai','Meet
  section('A look around',gallery([['soft-play',zones[0][3],'The play floor','Bridges, climbing routes and slides wind around the jungle.'],['mascots','Children greeting a Ready Set Go mascot','The jungle crew','Mascot appearances are part of the birthday packages.']]))+
  section('For the whole family',gridNotes([['Jungle Café','Kids’ meals, full breakfasts, fresh juices and coffee are on the menu.'],['Wi-Fi','The park lists Wi-Fi among its visitor facilities.'],['First aid room','The park has a first aid room. Speak to a team member if you need assistance.']]),{theme:'sand'})+
  feature('Celebrate together','A place for <em>parties.</em>','Party settings range from a tropical jungle to an underwater room. Each birthday package combines the celebration with time to explore.','underwater-party','Underwater-themed birthday room','See party rooms','/birthday/')+firstVisit,'park-families');
+const eventAlbum = [
+ ['fourth-anniversary','Guests and staff around the anniversary cake on a confetti-covered floor','Fourth anniversary','Families gathered around the cake to celebrate four years of Ready Set Go.'],
+ ['national-day','Performers in a wooden boat on stage with a fishing net and UAE-coloured balloons','UAE National Day 2025','A boat and fishing net set the scene for a performance on the park stage.'],
+ ['eid-celebration','Crescent moon, lanterns and green and gold balloons around an Eid Al Adha greeting','Eid Al Adha 2025','A crescent moon and balloon arch welcomed families to the Eid celebration.']
+];
+const pastShows = [
+ ['Magic show','5Lr0YbC1u5U'],['Bubble show','1t0w2a7ahYA'],['Science show','5w9NtgihfUc'],
+ ['Puppet show','zlxJGH4rAME'],['Juggling show','rHqJNFe2O9Q'],['Tanoura show','0_AumDfPmJw']
+];
 add('events','Kids’ Events, Camps & Shows in Dubai | Ready Set Go','Explore the types of camps, shows and special events hosted at Ready Set Go. Contact the park for dates, age guidance and availability.',
  subhero('What’s on','Beyond the <em>playground.</em>','The park has hosted holiday camps, themed parties and family shows. Get the latest dates and session details directly from the events team.','events','Children gathered around a colourful play parachute','Ask about dates',mail+'?subject=Event%20dates')+
  section('Ask about themed events',gridNotes([['Glow Party','Ask about the next glow-themed session, its admission price and activities.'],['K-Pop','Contact the team for dates, timings and availability for the K-Pop event.']]),{label:'From the park’s event listings',action:textLink('Call for availability',phone)})+
  section('From past camps',gallery([['camp-crafts','Children doing crafts at a camp table','Creative sessions','Seasonal camps have included hands-on group activities.'],['sensory','A sensory play activity in the indoor jungle','Sensory play','The park’s event archive includes nature-inspired sensory sessions.']]),{theme:'sand',action:textLink('Read the toddler and sensory play guide',guideUrl('toddler-play'))})+
- section('On the park stage',gridNotes([['Magic and bubbles','Magic and bubble shows feature in the park’s past programme.'],['Science and puppets','Science demonstrations and puppet shows have also been hosted here.'],['Seasonal celebrations','Families have gathered at the park for Eid, UAE National Day and Halloween events.']]))+
+ section('Celebrations at <em>the park.</em>',gallery(eventAlbum),{id:'celebrations-at-the-park',label:'From the photo archive',theme:'event-album'})+
+ section('On the park stage','<p class="stage-intro">Watch the park’s recordings of past performances on YouTube.</p><ul class="stage-films">'+
+   pastShows.map(([name,id])=>'<li>'+a(icon('play')+name+icon('diag'),'https://www.youtube.com/shorts/'+id)+'</li>').join('')+'</ul>')+
  faq('Planning an event visit',[['What should I ask before booking?','Confirm the date, start and finish times, age guidance, price and whether park admission is included.'],['Can I organise a private birthday instead?','Yes. See the '+a('birthday packages','/birthday/')+' for themed rooms and per-child prices.']]),'events');
 const menuNames=['Breakfast','Appetizers','Salads','Burgers','Wraps','Mains','Mains-2','Pizzas','Pastas','Kids-Meal','Milkshakes','Fresh-Juices','Hot-Drinks'];
+const kidsMenu = [
+ ['With fries and juice',[
+   ['Jungle Adventure Combo','Four nuggets and a mini pizza',45],
+   ['Monkey Munch Nuggets','Six chicken nuggets',40],
+   ['Mighty Gorilla Pizza','Mini pizza',35],
+   ['Panda Power Slider','Chicken or beef slider',40],
+   ['Sleepy Safari Dog','Chicken or beef hot dog',30],
+   ['Tiger Claws','Four chicken fingers',40]
+ ]],
+ ['Pasta bowls',[
+   ['Sloth’s Creamy Pasta','Choice of pasta with pink sauce',30],
+   ['Chichi’s Pasta','Alfredo sauce',30],
+   ['Rocky’s Pasta','Pomodoro sauce',30],
+   ['Tiger’s Pasta','Bolognese sauce',30],
+   ['Panda Cheesy Mac','Macaroni and cheese',30]
+ ]]
+];
+const kidsMenuSpread = '<div class="kids-menu-spread">'+kidsMenu.map(([category,dishes])=>
+  '<article><h3>'+category+'</h3><dl>'+dishes.map(([dish,detail,price])=>
+    '<div><dt><strong>'+dish+'</strong><span>'+detail+'</span></dt><dd>'+aed(price)+'</dd></div>'
+  ).join('')+'</dl></article>'
+).join('')+'</div>';
 add('cafe','Jungle Café Menu, Kids’ Meals & Prices | Ready Set Go Dubai','Browse kids’ meals, breakfast, pizza and coffee prices at the Jungle Café in Al Quoz. Open the full café menu by category.',
  subhero('Jungle Café','A break between <em>adventures.</em>','Take a seat for a family meal or stop for a coffee between play zones. Browse the kids’ favourites and the full menu below.','park-seating','Seating beside the play structures','Browse the full menu','#full-menu')+
- section('For little appetites',priceTable(['Kids’ meal','On the plate','Price'],[['Jungle Adventure Combo','Nuggets, mini pizza, fries and juice','AED 45'],['Monkey Munch Nuggets','Six nuggets, fries and juice','AED 40'],['Mighty Gorilla Pizza','Mini pizza, fries and juice','AED 35'],['Panda Cheesy Mac','Macaroni and cheese','AED 30']]),{label:'From the kids’ menu'})+
+ section('For little appetites',kidsMenuSpread,{label:'From the kids’ menu',action:textLink('Open the illustrated menu','/assets/menu-Kids-Meal.webp')})+
  section('Breakfast, lunch and a coffee',gridNotes([['Breakfast','Eggs on sourdough with greens are AED 35. French toast with berries and mascarpone is AED 40.'],['Pizza to share','The tomato and cheese pizza is AED 50. Chicken and four-cheese pizzas are AED 55 each.'],['At the coffee counter','An espresso is AED 14, an americano is AED 18, and a latte, cappuccino or flat white is AED 20.']]),{theme:'sand'})+
+ section('Juices, smoothies and shakes',gridNotes([
+   ['Fresh juices','Apple, carrot and orange juices are AED 25 each. Mint lemonade is AED 20.'],
+   ['Smoothies','The açaí smoothie, Mango Paradise and Caribbean Kiss are AED 30 each.'],
+   ['Milkshakes','Banana is AED 25. Mango and avocado are AED 35 each. Vanilla, chocolate and strawberry are AED 39 each.']
+ ]),{theme:'mint'})+
  section('The full menu','<div class="menu-links">'+menuNames.map(n=>textLink(n.replace('-2',' (continued)').replaceAll('-',' '),'/assets/menu-'+n+'.webp')).join('')+'</div>',{id:'full-menu'})+
  faq('Café questions',[['Where can I check ingredients or allergies?','Speak with the café team about the ingredients and preparation of your chosen dish before ordering.'],['Is a meal included at a birthday party?','Each birthday package includes a kids’ meal. Ask the party team about menu choices when planning your celebration.']]),'park-seating');
 add('contact-us','Plan Your Visit, Opening Hours & Directions | Ready Set Go Dubai','Find Ready Set Go at Block D in Al Quoz, check opening times, plan a first visit and contact the right team.',
  subhero('Plan your visit','Visit <em>Ready Set Go.</em>','Look for the Ready Set Go sign at Block D in the Al Ghurair Warehouse Complex. The entrance is on 4th Street in Al Quoz Industrial Area 3.','park-exterior','The Ready Set Go sign along the warehouse exterior','Open in Maps',map)+visit+
  firstVisit+
- section('Contact the right team',rows([['Tickets and opening hours',a('+971 4 229 9989',phone)],['Events and general enquiries',a('info@readysetgo.ae',mail)],['Birthday availability',a('Send your date to the party team ↗',book)]]))+
+ section('Contact the right team',rows([['Park reception',a('+971 4 229 9989',phone)],['Park mobile',a('+971 56 511 4800',mobile)],['WhatsApp',a('Message Ready Set Go ↗',whatsapp)],['Events and general enquiries',a('info@readysetgo.ae',mail)],['Birthday availability',a('Send your date to the party team ↗',book)]]))+
  section('At the park',gridNotes([['Time for lunch','Review the '+a('Jungle Café menu','/cafe/')+' for meals, drinks and kids’ options.'],['Help during your visit','The team can direct you to the first aid room and answer questions about each play zone.'],['Things to do','Browse the '+a('play zone guide','/play-zones/')+' to choose where to start with your child.']]),{theme:'sand'})+
  faq('Before setting off',[['Can hours change?','Holidays and private bookings can affect hours. Call the park before visiting on those dates.'],['Can I check access arrangements in advance?','Call the park with questions about arrival, step-free access or specific requirements so the team can advise for your visit.']]),'park-exterior');
 addFamilyGuides({add,a,section,subhero,gridNotes,priceTable,gallery,photo,textLink,icon,phone,book,waiver,partyRates});
 
-const location={'@type':'EntertainmentBusiness','@id':domain+'/#park',name:'Ready Set Go',url:domain+'/',image:domain+'/assets/soft-play.webp',telephone:'+97142299989',email:'info@readysetgo.ae',address:{'@type':'PostalAddress',streetAddress:'4th Street, Al Ghurair Warehouse Complex, Block D, Al Quoz Industrial Area 3',addressLocality:'Dubai',addressCountry:'AE'},hasMap:map,openingHoursSpecification:parkHours.map(({dayOfWeek,opens,closes})=>({'@type':'OpeningHoursSpecification',dayOfWeek,opens,closes})),sameAs:[instagram,facebook]};
+const location={'@type':'EntertainmentBusiness','@id':domain+'/#park',name:'Ready Set Go',url:domain+'/',image:domain+'/assets/soft-play.webp',telephone:'+97142299989',email:'info@readysetgo.ae',address:{'@type':'PostalAddress',streetAddress:'4th Street, Al Ghurair Warehouse Complex, Block D, Al Quoz Industrial Area 3',addressLocality:'Dubai',addressCountry:'AE'},hasMap:map,openingHoursSpecification:parkHours.map(({dayOfWeek,opens,closes})=>({'@type':'OpeningHoursSpecification',dayOfWeek,opens,closes})),sameAs:[instagram,facebook,youtube,tiktok]};
 // Warm a local HTML destination only after the browser detects intent to follow its link.
 const navHints = '<script type="speculationrules">'+JSON.stringify({
  prefetch:[{where:{selector_matches:"a[href^='/']:not([href^='//']):not([href^='/assets/']):not([download])"},eagerness:'moderate'}]

@@ -103,3 +103,38 @@ Semrush estimated 210 monthly UAE searches for “toddler activities dubai”, 5
 - **Birthday planning.** Six venue photos help parents shortlist a setting. The extras guide compares optional shows, stations and cake-time activities with package inclusions. [Park birthday rooms and packages](https://readysetgo.ae/birthday/), [entertainment options](https://readysetgo.ae/wp-content/uploads/2025/01/Shows-1024x576.png), [activity stations](https://readysetgo.ae/wp-content/uploads/2025/01/Stations-1024x576.png)
 
 The directory is reachable from the main navigation and footer. Each guide has a direct link from a relevant original page, an individual search title and description, a canonical URL, a three-level breadcrumb and a sitemap entry.
+
+## Original-site layout and content audit · 15 December 2026
+
+Reviewed 11 public pages on the original site against the 21-page rebuild. The review included the rendered section boundaries, room and event galleries, video destinations, price artwork, footer contacts, the WhatsApp widget destination and the booking and waiver routes.
+
+### How the original joins its sections
+
+On the homepage, a brush wave cuts from the opening photograph into lime green. The same page uses a mountain ridge above a later section and cloud shapes around another. The birthday page uses a brush edge under its hero, soft clouds around the rooms and another painted edge at the packages. At a 1,250-pixel viewport the original homepage dividers ranged from 52 to 125 pixels high. On the rebuild’s inner pages, a shallow version of the hero brush leaves room for the jump menu. [Original homepage](https://readysetgo.ae/) · [Original birthday page](https://readysetgo.ae/birthday/)
+
+The rebuild uses three small, locally hosted shapes. The brush has broken strokes through which the preceding picture shows. Two overlapping silhouettes give the ridges and clouds depth. Sections share an edge colour with their own background, including the birthday estimator’s gradient. On phones the edges become shallower. Shortcuts and jump links get the smallest cuts so labels and tap targets stay clear. The same rules cover the homepage, venue pages, family guides and the join into the visit ticket and footer.
+
+![Brush waves and cloud edges on the original site and the rebuilt birthday and events pages](docs/section-layout-preview.webp)
+
+### What carried across
+
+| Original material | Where families can use it in the rebuild |
+| --- | --- |
+| A parent singled out the role-play area. The homepage also listed Wi-Fi, the café and a first aid room. | The homepage pairs the attributed review excerpt with a link into role play town and puts all three facilities together. The excerpt retains the original wording. [Original homepage](https://readysetgo.ae/) |
+| The party page has a portrait film as well as its six room galleries. A fourth add-on poster lists premium entertainment. | The package-inclusions section pairs a 28-second silent edit from the park’s film with the room, hosts and meal details. Its caption describes the action. The birthday extras guide now covers science, Tesla, illusion, neon paper and other premium shows and identifies what to request in a quote. [Original birthday page](https://readysetgo.ae/birthday/) · [Park film](https://readysetgo.ae/wp-content/uploads/2025/01/WhatsApp-Video-2025-01-03-at-15.15.08.mp4) · [Premium entertainment menu](https://readysetgo.ae/wp-content/uploads/2025/01/Premium-Entertainment--1024x576.png) |
+| The role-play page publishes six salon services alongside seven craft activities. | A venue photograph and HTML price list show mini and full face painting at AED 20 and 40, manicure and pedicure at AED 25 each, and princess and superhero makeovers at AED 150 each. The craft guide links directly to the salon menu. [Original role-play page](https://readysetgo.ae/role-play/) |
+| The events archive groups photographs under named celebrations and links to recordings of specific stage acts. | The events page shows actual pictures from the fourth anniversary, Eid Al Adha and UAE National Day. Six individual links open the park’s recordings of magic, bubbles, science, puppets, juggling and Tanoura. Current-date enquiries appear separately above the archive. [Original events archive](https://readysetgo.ae/events/) |
+| The contact page lists a second telephone number and a general message form. Its WhatsApp widget uses the reception number. | The visit page offers reception, the park mobile at +971 56 511 4800, email, WhatsApp and the birthday enquiry form. The footer links directly to WhatsApp at +971 4 229 9989 and to the park’s four social channels. [Original contact page](https://readysetgo.ae/contact-us/) |
+
+### Checks on the remaining original pages
+
+- **Tickets and memberships.** The first-party height bands, day rates, group sizes, memberships and Sky Rider options already have HTML prices and calculators or worked examples in the rebuild. The revised ticket page uses the new section cuts between those decisions. [Original tickets page](https://readysetgo.ae/tickets/)
+- **About and trampolines.** The About page repeats the family facilities and testimonials. The trampoline feature describes interconnected beds. Existing activity photos, descriptions and first-visit guidance already cover that floor. The About and Trampoline pages both receive the new layouts at their section boundaries. [About the park](https://readysetgo.ae/about-us/) · [Trampoline floor](https://readysetgo.ae/trampoline/)
+- **Café.** The original groups menu artwork by course. Seven of its eleven kids’ meals and the cold-drink prices were available only inside pictures in the rebuild. The café now lists every kids’ meal with its price and sides or sauce, plus prices for juices, smoothies and shakes. All 13 illustrated menu sheets are still available. [Kids’ menu](https://readysetgo.ae/wp-content/uploads/2026/08/Kids-Meal-724x1024.jpg) · [Juices and smoothies](https://readysetgo.ae/wp-content/uploads/2026/08/Fresh-Juics-724x1024.jpg) · [Milkshakes](https://readysetgo.ae/wp-content/uploads/2026/08/Milkshakes-724x1024.jpg)
+- **Waiver, privacy and hours.** The waiver submits to the venue’s existing service, and the privacy page is the operator’s policy. Both stay linked at their original addresses. The displayed timetable and business structured data use the operator-confirmed hours, including 10:00 AM to 10:00 PM on both Friday and Saturday. [Park waiver](https://readysetgo.ae/rsg-park-waiver/) · [Privacy policy](https://readysetgo.ae/privacy-policy/) · [Original homepage timetable](https://readysetgo.ae/)
+
+### Verification of the revised layout
+
+The local build contains 129 shaped joins across 21 indexable pages. Chromium and WebKit checks covered phone, tablet and desktop layouts, with tested widths from 320 to 2,238 pixels. All pages fit the viewport. The layout also cleared the text of expanded FAQ answers. Automated WCAG A/AA checks found no violations in the page states tested at 390 and 1,440 pixels.
+
+The static HTML retained individual titles, descriptions, canonicals, breadcrumbs and working internal links. Playback and seeking worked in the birthday film in both browsers. Each of the six show links resolved to the matching title on the park’s YouTube channel. Both estimators, the supplied timetable, scroll-direction navigation and reduced-motion page changes passed their interaction checks.
