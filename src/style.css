@@ -79,10 +79,11 @@ h3 { font: 760 clamp(21px, 1.9vw, 30px)/1.09 var(--head); letter-spacing: -.04em
 
 /* The hero runs behind the navigation. Only the floating controls catch pointer events. */
 .masthead {
+  --nav-offscreen: calc(-100% - var(--nav-top) - 28px);
   position: fixed; z-index: 10; inset: var(--nav-top) 0 auto; pointer-events: none;
-  color: #fff9e6;
+  color: #fff9e6; transform: translateY(0);
 }
-.masthead.nav-hidden { transform: translateY(calc(-100% - var(--nav-top) - 36px)); }
+.masthead.nav-hidden { transform: translateY(var(--nav-offscreen)); }
 .topbar {
   position: relative; width: max-content; max-width: calc(100% - 28px); height: var(--nav-height);
   margin-inline: auto; padding: 5px 7px 5px 0; gap: 10px; pointer-events: auto;
@@ -158,8 +159,7 @@ summary::-webkit-details-marker { display: none; }
 .ticket-link:hover { background: #ffbd94; }
 .menu-toggle { display: none; }
 @media (prefers-reduced-motion:no-preference) {
-  .masthead { transition: transform .21s cubic-bezier(.22,.7,.28,1); }
-  .masthead:has(:focus-visible) { transition: none; }
+  .masthead { will-change: transform; }
   .ticket-link > .icon { transition: transform .18s ease-out; }
   .ticket-link:hover > .icon { transform: translateX(2px); }
   .dropdown[open] > .explore-menu, #main-nav.open { animation: nav-arrive .19s ease-out; }

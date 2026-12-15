@@ -40,23 +40,42 @@ function pageScrollY() {
   const root = document.documentElement;
   return Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
 }
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// Play one transform animation in either direction, preserving its position on a reversal.
+const navSlide = masthead.animate?.(
+  [{ transform: 'translateY(0)' }, { transform: 'translateY(var(--nav-offscreen))' }],
+  { duration: 360, easing: 'cubic-bezier(.38, 0, .65, .86)' }
+);
+navSlide?.cancel();
+reduceMotion.addEventListener('change', () => navSlide?.cancel());
+
 let navScrollOrigin = pageScrollY();
-function setNavHidden(hidden, y) {
-  masthead.classList.toggle('nav-hidden', hidden);
+function setNavHidden(hidden, y, immediate = false) {
   navScrollOrigin = y;
+  const changed = masthead.classList.contains('nav-hidden') !== hidden;
+  masthead.classList.toggle('nav-hidden', hidden);
+  if (immediate || reduceMotion.matches) {
+    navSlide?.cancel();
+  } else if (changed && navSlide) {
+    navSlide.updatePlaybackRate(hidden ? 1 : -1);
+    navSlide.play();
+  }
 }
-const revealNav = () => setNavHidden(false, pageScrollY());
-masthead.addEventListener('focusin', revealNav);
-masthead.addEventListener('click', revealNav);
-window.addEventListener('pageshow', event => {
-  if (event.persisted) revealNav();
+masthead.addEventListener('focusin', event => {
+  setNavHidden(false, pageScrollY(), event.target.matches(':focus-visible'));
 });
-window.addEventListener('scroll', () => {
+masthead.addEventListener('click', () => setNavHidden(false, pageScrollY()));
+window.addEventListener('pageshow', event => {
+  if (event.persisted) setNavHidden(false, pageScrollY(), true);
+});
+let navScrollFrame = 0;
+function updateNavOnScroll() {
+  navScrollFrame = 0;
   const y = pageScrollY();
   const focused = document.activeElement;
-  if (y === 0 || dropdown.open || nav.classList.contains('open') ||
-      (masthead.contains(focused) && focused.matches(':focus-visible'))) {
-    setNavHidden(false, y);
+  const keyboardFocus = masthead.contains(focused) && focused.matches(':focus-visible');
+  if (y === 0 || dropdown.open || nav.classList.contains('open') || keyboardFocus) {
+    setNavHidden(false, y, keyboardFocus);
     return;
   }
 
@@ -65,9 +84,11 @@ window.addEventListener('scroll', () => {
   navScrollOrigin = hidden ? Math.max(navScrollOrigin, y) : Math.min(navScrollOrigin, y);
   const shouldSwitch = hidden ? navScrollOrigin - y >= 6 : y - navScrollOrigin >= 14;
   if (shouldSwitch) setNavHidden(!hidden, y);
+}
+window.addEventListener('scroll', () => {
+  if (!navScrollFrame) navScrollFrame = requestAnimationFrame(updateNavOnScroll);
 }, {passive:true});
 
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const story = document.querySelector('[data-story]');
 if (story) {
   const picker = story.querySelector('.chapter-picker');
