@@ -12,7 +12,7 @@ toggle.addEventListener('click', () => {
   const open = nav.classList.toggle('open');
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  if (open) dropdown.querySelector('summary').focus({ preventScroll: true });
+  if (open) nav.querySelector('.nav-item').focus({ preventScroll: true });
 });
 function dismissOutsideNav(e) {
   if (!dropdown.contains(e.target)) dropdown.open = false;
@@ -34,7 +34,7 @@ document.addEventListener('keydown', e => {
     toggle.focus();
   }
 });
-matchMedia('(max-width:51em)').addEventListener('change', closeNav);
+matchMedia('(max-width:47.5em)').addEventListener('change', closeNav);
 
 function pageScrollY() {
   const root = document.documentElement;

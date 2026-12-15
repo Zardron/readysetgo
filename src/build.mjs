@@ -16,6 +16,7 @@ const shapes={
  firstAid:'<rect x="2.5" y="7" width="19" height="14" rx="3"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M12 10.5v7m-3.5-3.5h7"/>',
  play:'<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/>',
  phone:'<path d="m6.8 3 2.6 4.6-2.2 2.1a14.3 14.3 0 0 0 6.1 6.1l2.1-2.2 4.6 2.6c.8.5.9 1 .7 1.9l-.4 2c-.2.9-1 1.4-2 1.3C10 20.5 3.5 14 2.6 5.7c-.1-1 .4-1.8 1.3-2l2-.4c.4-.1.7-.2.9-.3Z"/>',
  mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
  cake:'<path d="M3 12h18v8H3zm0 3q3 3 6 0 3 3 6 0 3 3 6 0M7 12V8m5 4V7m5 5V8M7 5l1-2m4 1 1-2m4 3 1-2"/>',
@@ -45,19 +46,26 @@ const zones=[
 ];
 const exploreMenu = `<div class="explore-menu">${zones.map(([name,,file,,url])=>
   a(`<img src="/assets/${file}-360.webp" width="182" height="78" loading="lazy" alt=""><span>${name}${icon('next')}</span>`,url,'nav-zone')).join('')}</div>`;
+function navItem(label, href, symbol, name=label) {
+ return `<a class="nav-item" href="${href}" aria-label="${name}">${icon(symbol)}<span>${label}</span></a>`;
+}
 const nav = `<header class="masthead"><div class="topbar">${logo}
  <nav id="main-nav" aria-label="Main navigation">
-  <details class="dropdown"><summary class="nav-item nav-explore">${icon('compass')}Explore the park ${icon('down')}</summary>${exploreMenu}</details>
-  ${a(icon('leaf')+'All play zones','/play-zones/','nav-item')}
-  ${a(icon('cake')+'Birthday parties','/birthday/','nav-item nav-birthday')}
-  ${a(icon('spark')+'What’s on','/events/','nav-item nav-events')}
-  ${a(icon('paws')+'About the park','/about-us/','nav-item')}
-  ${a(icon('cup')+'Jungle Café','/cafe/','nav-item')}
-  ${a(icon('book')+'Family guides',guideUrl(),'nav-item')}
-  ${a(icon('pin')+'Plan your visit','/contact-us/','nav-item nav-visit')}
+  <div class="nav-play">
+    ${navItem('Play zones','/play-zones/','leaf','All play zones')}
+    <details class="dropdown"><summary class="zone-toggle"><span class="sr">Choose a play zone</span>${icon('down')}</summary>${exploreMenu}</details>
+  </div>
+  ${navItem('Birthdays','/birthday/','cake')}
+  ${navItem('Events','/events/','spark')}
+  ${navItem('Visit','/contact-us/','pin','Plan your visit')}
+  <div class="nav-shortcuts">
+    ${navItem('About','/about-us/','info','About the park')}
+    ${navItem('Café','/cafe/','cup','Jungle Café')}
+    ${navItem('Guides',guideUrl(),'book','Family guides')}
+  </div>
  </nav>
  <div class="nav-actions">
-  ${a('<span class="ticket-label">Tickets &amp; passes</span>'+icon('arrow'),'/tickets/','ticket-link')}
+  <a class="ticket-link" href="/tickets/" aria-label="Tickets and passes">${icon('ticket')}<span class="ticket-label">Tickets</span></a>
   <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation">${icon('menu')}${icon('close')}</button>
  </div>
  </div></header>`;
