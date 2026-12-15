@@ -58,7 +58,7 @@ const exploreMenu = `<div class="explore-menu">${zones.map(([name,,file,,url])=>
 function navItem(label, href, symbol, name=label) {
  return `<a class="nav-item" href="${href}" aria-label="${name}">${icon(symbol)}<span>${label}</span></a>`;
 }
-const nav = `<header class="masthead"><div class="topbar">${logo}
+const nav = `<header class="masthead"><div class="topbar wrap">${logo}
  <nav id="main-nav" aria-label="Main navigation">
   <div class="nav-play">
     ${navItem('Play zones','/play-zones/','leaf','All play zones')}
@@ -67,14 +67,12 @@ const nav = `<header class="masthead"><div class="topbar">${logo}
   ${navItem('Birthdays','/birthday/','cake')}
   ${navItem('Events','/events/','spark')}
   ${navItem('Visit','/contact-us/','pin','Plan your visit')}
-  <div class="nav-shortcuts">
-    ${navItem('About','/about-us/','info','About the park')}
-    ${navItem('Café','/cafe/','cup','Jungle Café')}
-    ${navItem('Guides',guideUrl(),'book','Family guides')}
-  </div>
+  ${navItem('About','/about-us/','info','About the park')}
+  ${navItem('Café','/cafe/','cup','Jungle Café')}
+  ${navItem('Guides',guideUrl(),'book','Family guides')}
  </nav>
  <div class="nav-actions">
-  <a class="ticket-link" href="/tickets/" aria-label="Tickets and passes">${icon('ticket')}<span class="ticket-label">Tickets</span></a>
+  <a class="ticket-link" href="/tickets/" aria-label="Tickets and passes"><span>Tickets</span>${icon('arrow')}</a>
   <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation">${icon('menu')}${icon('close')}</button>
  </div>
  </div></header>`;
@@ -633,7 +631,11 @@ function render(p,missing=false){
  const path='/'+(p.path?p.path+'/':''),url=domain+path;
  const web={'@type':p.path==='family-guides'?'CollectionPage':'WebPage','@id':url+'#page',url,name:p.title,description:p.desc,about:{'@id':location['@id']}};
  const meta=attr(p.title),description=attr(p.desc);
- const pageNav=nav.replaceAll('href="'+path+'"','href="'+path+'" aria-current="page"');
+ const pageNav=nav.replace(/href="([^"]+)"/g,(attribute,href)=>{
+  if(path===href) return attribute+' aria-current="page"';
+  if(href!=='/' && path.startsWith(href)) return attribute+' aria-current="location"';
+  return attribute;
+ });
  const guide=p.path && !missing ? sectionNavigation(p.body) : '';
  const body=guide?p.body.replace('</section>','</section>'+guide):p.body;
  const graph=[location,web];
@@ -652,7 +654,7 @@ function render(p,missing=false){
    graph.push({'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:trail.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});
  }
  return `<!doctype html>
-<html lang="en-AE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${meta}</title><meta name="description" content="${description}"><meta name="theme-color" content="#143f30">${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}<meta property="og:type" content="website"><meta property="og:site_name" content="Ready Set Go Dubai"><meta property="og:title" content="${meta}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}/assets/${p.image || "trampolines"}.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/logo.webp"><link rel="preload" href="/assets/grandstander.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/dm.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script>${navHints}${missing?'':'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph})+'</script>'}</head><body id="top" data-page="${p.path || 'home'}"><a class="skip" href="#main">Skip to content</a>${pageNav}<main id="main">${body}</main>${parkFooter(p.path !== 'contact-us')}</body></html>`;
+<html lang="en-AE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${meta}</title><meta name="description" content="${description}"><meta name="theme-color" content="#fffbee">${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}<meta property="og:type" content="website"><meta property="og:site_name" content="Ready Set Go Dubai"><meta property="og:title" content="${meta}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}/assets/${p.image || "trampolines"}.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/logo.webp"><link rel="preload" href="/assets/grandstander.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/dm.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script>${navHints}${missing?'':'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph})+'</script>'}</head><body id="top" data-page="${p.path || 'home'}"><a class="skip" href="#main">Skip to content</a>${pageNav}<main id="main">${body}</main>${parkFooter(p.path !== 'contact-us')}</body></html>`;
 }
 await mkdir('dist',{recursive:true});
 await cp('assets','dist/assets',{recursive:true});
