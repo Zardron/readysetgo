@@ -306,8 +306,57 @@ function estimator(kind,fields,initial,note){
 }
 const quantity=(name,label,initial,min,price)=>`<label>${label}<input type="number" name="${name}" value="${initial}" min="${min}" placeholder="${min}" step="1" inputmode="numeric"${price === undefined ? '' : ' data-price="'+price+'"'}></label>`;
 const ticketsCalc=estimator('tickets',quantity('short','Children 89 cm and below',1,0,dayPass.short)+quantity('tall','Children 90 cm and above',0,0,dayPass.tall),dayPass.short,'Base admission for children. Discounts and optional activities are excluded. Ask the park about adult entry.');
-const partyRates=[['Explore',150,170],['Adventure',170,190],['Wild',200,220],['VIP Jungle',250,275],['VIP Exclusive',279,299]];
-const partyCalc=estimator('party',`<label>Package<select name="package">${partyRates.map(([n,w,e])=>`<option value="${w},${e}">${n}</option>`).join('')}</select></label><label>Party day<select name="day"><option value="0">Monday – Thursday</option><option value="1">Friday – Sunday</option></select></label>`+quantity('guests','Number of children',10,1),'1,500','Package rate × number of children. Ask the party team about minimum numbers, extras and availability.');
+const partyRates = [
+ ['Explore', 150, 170, 'compass', 'Room, meal, entertainers and play'],
+ ['Adventure', 170, 190, 'leaf', 'Adds decoration, water and a piñata'],
+ ['Wild', 200, 220, 'paws', 'Popcorn, balloons and confetti'],
+ ['VIP Jungle', 250, 275, 'spark', 'Includes Sky Rider access'],
+ ['VIP Exclusive', 279, 299, 'cake', 'Includes a scheduled creative activity']
+];
+const initialGuests = 10;
+const packageChoices = partyRates.map(([name, weekday, weekend, symbol], index) => `
+  <label class="package-choice">
+    <input type="radio" name="package" value="${weekday},${weekend}" ${index === 0 ? 'checked' : ''}>
+    <span class="package-face">
+      <span class="package-symbol">${icon(symbol)}</span>
+      <span class="package-name">${name}</span>
+      <span class="package-price"><span class="weekday-rate">${aed(weekday)}</span><span class="weekend-rate">${aed(weekend)}</span></span>
+      <span class="package-check" aria-hidden="true"></span>
+    </span>
+  </label>`).join('');
+const partyCalc = `<form hidden novalidate class="estimator party-planner" data-estimator="party" aria-label="Birthday party budget">
+  <div class="party-controls">
+    <fieldset class="package-picker"><legend>Party package <small>Price per child</small></legend>
+      <div class="package-choices">${packageChoices}</div>
+    </fieldset>
+    <div class="party-settings">
+      <fieldset class="party-days"><legend>Party day</legend>
+        <div class="day-choices">
+          <label><input type="radio" name="day" value="0" checked><span><span class="day-full">Monday – Thursday</span><abbr class="day-short" title="Monday to Thursday">Mon – Thu</abbr></span></label>
+          <label><input type="radio" name="day" value="1"><span><span class="day-full">Friday – Sunday</span><abbr class="day-short" title="Friday to Sunday">Fri – Sun</abbr></span></label>
+        </div>
+      </fieldset>
+      <div class="party-guests">
+        <label for="party-guests">Number of children</label>
+        <div class="guest-stepper">
+          <button type="button" data-guest-step="-1" aria-label="Remove one child">−</button>
+          <input id="party-guests" name="guests" type="number" inputmode="numeric" min="1" step="1" placeholder="1" value="${initialGuests}">
+          <button type="button" data-guest-step="1" aria-label="Add one child">+</button>
+        </div>
+      </div>
+    </div>
+    <p class="party-note">The party team can confirm minimum guest numbers, extras and availability.</p>
+  </div>
+  <div class="party-receipt">
+    <img class="receipt-art" src="/assets/story/party-mobile-520.webp" width="520" height="308" loading="lazy" decoding="async" alt="">
+    <div class="receipt-body">
+      <p id="party-total-label">Estimated total</p>
+      <output aria-labelledby="party-total-label" aria-live="polite" aria-atomic="true">${aed(partyRates[0][1] * initialGuests)}</output>
+      <p class="receipt-breakdown" data-party-breakdown>${initialGuests} children × ${aed(partyRates[0][1])}</p>
+      ${a('Enquire about a party '+icon('diag'), book, 'receipt-enquiry')}
+    </div>
+  </div>
+</form><noscript><p>Multiply the rate in the ${a('party package table','#party-packages')} by your guest count to estimate your total.</p></noscript>`;
 add('tickets','Day Passes, Group Tickets & Memberships | Ready Set Go Dubai','Compare height-based day pass prices, estimate family admission and find group, Sky Rider and membership rates for Ready Set Go Dubai.',
  subhero('Tickets & passes','A day in <em>the jungle.</em>','Admission is based on your child’s height. Compare an all-day visit with group tickets and memberships.','trike-track','Children riding trikes in the park','Compare day passes','#day-passes')+
  section('Day passes',priceTable(['Child’s height','All-day admission'],[['89 cm and below',aed(dayPass.short)],['90 cm and above',aed(dayPass.tall)]])+'<p class="table-note">Each child must be accompanied by an adult. The park lists a 10% sibling discount on day passes.</p>',{label:'Admission'})+
@@ -320,8 +369,8 @@ add('birthday','Kids’ Birthday Parties & Package Prices in Dubai | Ready Set G
  subhero('Birthday parties','Their day to <em>go wild.</em>','Pick a party room, compare the weekday and weekend rates, then send your date to the birthday team. Packages start at AED 150 per child.','birthday','Tropical party setting with balloons','Enquire about a party',book)+
  section('Choose a party setting',gallery(partyRooms.map(([name,file,alt])=>[file,alt,name,''])),{label:'Party rooms & settings',action:textLink('Compare the six settings',guideUrl('birthday-party-rooms'))})+
  section('What every package includes',gridNotes([['A room of their own','A private party room with lights and sound, digital invitations and a jungle mascot appearance.'],['People to host the fun','Two party entertainers and a planned entertainment programme for the children.'],['Food and playtime','A kids’ meal for each child, followed by playtime in the park after the party.']]),{theme:'sand',action:textLink('Plan shows and party extras',guideUrl('birthday-party-extras'))})+
- section('Party packages',priceTable(['Per child','Mon – Thu','Fri – Sun','Package details'],partyRates.map(([n,w,e],i)=>[n,'AED '+w,'AED '+e,['Room, meal, entertainers and play','Adds decoration, water and a piñata','Popcorn, balloons and confetti','Includes Sky Rider access','Includes a scheduled creative activity'][i]])),{action:textLink('Full inclusions','/assets/party-packages.webp')})+
- section('Estimate your party budget',partyCalc,{theme:'apricot'})+
+ section('Party packages',priceTable(['Per child','Mon – Thu','Fri – Sun','Package details'],partyRates.map(([name,weekday,weekend,,details])=>[name,aed(weekday),aed(weekend),details])),{action:textLink('Full inclusions','/assets/party-packages.webp')})+
+ section('Estimate your <em>party budget.</em>',partyCalc,{id:'estimate-your-party-budget',theme:'party-budget',action:textLink('Compare package inclusions','#party-packages')})+
  section('Send a party enquiry',gridNotes([['Choose your date','The enquiry form asks when you would like to celebrate. Have a second date in mind if you are flexible.'],['Share your details','Enter the birthday child’s name and age, plus a phone number and email for the organiser.'],['Plan with the team','Ask about your chosen room, guest numbers, timings and any extra activities.']]),{action:textLink('Open enquiry form',book)})+
  faq('Party questions',[['Do rates change at the weekend?','Yes. Friday through Sunday use the weekend rates shown in the package table.'],['Which package includes arts and crafts?','VIP Exclusive lists a choice of ceramic painting, slime making or canvas painting. Ask about the activity schedule for your date.'],['Does an enquiry reserve my date?','The form sends a request to the party team. Contact the team to confirm the room and date.']]),'birthday');
 add('about-us','About the Ready Set Go Indoor Playground | Al Quoz, Dubai','Meet the indoor jungle playground in Al Quoz and explore its play spaces, family facilities, themed birthdays and café.',

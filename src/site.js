@@ -201,6 +201,8 @@ function childCount(input) {
 for (const form of document.querySelectorAll('[data-estimator]')) {
   const fields = form.elements;
   const output = form.querySelector('output');
+  const breakdown = form.querySelector('[data-party-breakdown]');
+  const removeGuest = form.querySelector('[data-guest-step="-1"]');
   function calculate() {
     let total;
     if (form.dataset.estimator === 'tickets') {
@@ -210,12 +212,29 @@ for (const form of document.querySelectorAll('[data-estimator]')) {
       total = shortRate * childCount(fields.short) + tallRate * childCount(fields.tall);
     } else {
       const prices = fields.package.value.split(',').map(Number);
-      total = prices[Number(fields.day.value)] * childCount(fields.guests);
+      const day = Number(fields.day.value);
+      const rate = prices[day];
+      const guests = childCount(fields.guests);
+      total = rate * guests;
+      if (breakdown) {
+        form.classList.toggle('weekend-prices', day === 1);
+        breakdown.textContent = Number.isSafeInteger(total)
+          ? amount.format(guests) + (guests === 1 ? ' child' : ' children') + ' × AED ' + amount.format(rate)
+          : 'AED ' + amount.format(rate) + ' per child';
+        removeGuest.disabled = guests <= Number(fields.guests.min);
+      }
     }
     const estimate = Number.isSafeInteger(total) ? 'AED ' + amount.format(total) : 'Contact the park';
     if (output.value !== estimate) output.value = estimate;
   }
 
+  for (const button of form.querySelectorAll('[data-guest-step]')) {
+    button.addEventListener('click', () => {
+      const input = fields.guests;
+      input.value = String(Math.max(Number(input.min), childCount(input) + Number(button.dataset.guestStep)));
+      calculate();
+    });
+  }
   form.addEventListener('input', calculate);
   form.addEventListener('change', ({target}) => {
     // An empty field stays editable until the visitor commits the new count.
@@ -223,6 +242,8 @@ for (const form of document.querySelectorAll('[data-estimator]')) {
     calculate();
   });
   form.addEventListener('submit', e => { e.preventDefault(); calculate(); });
+  // History navigation can restore the form values after the page script has run.
+  window.addEventListener('pageshow', () => requestAnimationFrame(calculate));
   calculate();
   form.hidden = false;
 }
