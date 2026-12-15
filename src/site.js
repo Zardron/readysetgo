@@ -36,6 +36,16 @@ document.addEventListener('keydown', e => {
 });
 matchMedia('(max-width:47.5em)').addEventListener('change', closeNav);
 
+const footerGroups = document.querySelectorAll('.footer-nav details');
+const wideFooter = matchMedia('(min-width:48em)');
+function setFooterColumns() {
+  for (const group of footerGroups) {
+    group.open = wideFooter.matches || group.contains(document.activeElement);
+  }
+}
+setFooterColumns();
+wideFooter.addEventListener('change', setFooterColumns);
+
 function pageScrollY() {
   const root = document.documentElement;
   return Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));

@@ -18,6 +18,11 @@ const shapes={
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/>',
  phone:'<path d="m6.8 3 2.6 4.6-2.2 2.1a14.3 14.3 0 0 0 6.1 6.1l2.1-2.2 4.6 2.6c.8.5.9 1 .7 1.9l-.4 2c-.2.9-1 1.4-2 1.3C10 20.5 3.5 14 2.6 5.7c-.1-1 .4-1.8 1.3-2l2-.4c.4-.1.7-.2.9-.3Z"/>',
+ chat:'<path d="M21 11.5a9 9 0 0 1-13.4 7.9L3 20.7l1.3-4.5A9 9 0 1 1 21 11.5Z"/><path d="m8.8 7.1 1.4 2.4-1.1 1.1a8.5 8.5 0 0 0 3.7 3.7l1.1-1.1 2.4 1.4c-.2 1-1 1.7-2 1.7-3.6 0-7-3.5-7-7.1 0-.9.5-1.7 1.5-2.1Z" fill="currentColor" stroke="none"/>',
+ instagram:'<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.7" r="1.1" fill="currentColor" stroke="none"/>',
+ facebook:'<path fill="currentColor" stroke="none" d="M13.8 22v-9h3l.5-3.5h-3.5V7.3c0-1 .3-1.7 1.8-1.7h1.9v-3c-.8-.1-1.7-.2-2.8-.2-2.9 0-4.8 1.8-4.8 5v2.1H7V13h2.9v9z"/>',
+ youtube:'<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5.5 3-5.5 3z" fill="currentColor" stroke="none"/>',
+ tiktok:'<path fill="currentColor" stroke="none" d="M14 2h3a5.2 5.2 0 0 0 4.4 4.7v3.1a8.3 8.3 0 0 1-4.4-1.6v7.4a6.2 6.2 0 1 1-6.2-6.2h.8v3.3a3 3 0 1 0 2.4 2.9z"/>',
  mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
  cake:'<path d="M3 12h18v8H3zm0 3q3 3 6 0 3 3 6 0 3 3 6 0M7 12V8m5 4V7m5 5V8M7 5l1-2m4 1 1-2m4 3 1-2"/>',
  close:'<path d="m5 5 14 14M19 5 5 19"/>',
@@ -81,34 +86,41 @@ const tiktok='https://www.tiktok.com/@readysetgouae';
 function parkFooter(showPlanner) {
  return `<footer class="park-footer" id="park-footer">
   ${showPlanner ? visit : ''}
-  <div class="wrap footer-directory" data-reveal-group>
-    <div class="footer-brand">
-      ${logo}
-      <div><p>Indoor jungle playground</p>
-        <address aria-label="Contact Ready Set Go">
-          ${a(icon('phone')+'+971 4 229 9989',phone)}
-          ${a(icon('mail')+'info@readysetgo.ae',mail)}
-          ${a('Message the park on WhatsApp '+icon('diag'),whatsapp)}
-        </address>
+  <div class="footer-info"><div class="wrap footer-directory" id="park-contact" data-reveal-group>
+    <div class="footer-contact">
+      <div class="footer-brand">
+        ${logo}
+        <div><h2>Get in touch</h2><p>Al Quoz, Dubai</p></div>
       </div>
+      <address aria-label="Contact Ready Set Go">
+        <a class="footer-whatsapp" href="${whatsapp}" aria-label="Message the park on WhatsApp">${icon('chat')}WhatsApp</a>
+        ${a(icon('phone')+'+971 4 229 9989',phone,'footer-phone')}
+        ${a(icon('mail')+'info@readysetgo.ae',mail,'footer-email')}
+      </address>
     </div>
     <nav class="footer-nav" aria-label="Footer navigation">
-      <div><h3>The park</h3><ul>
+      <details><summary>${icon('compass')}The park${icon('down')}</summary><ul>
         <li>${a('Play zones','/play-zones/')}</li><li>${a('Events','/events/')}</li>
         <li>${a('Jungle Café','/cafe/')}</li><li>${a('About us','/about-us/')}</li>
         ${showPlanner ? '' : `<li>${a('Birthday parties','/birthday/')}</li>`}
-      </ul></div>
-      <div><h3>Your visit</h3><ul>
+      </ul></details>
+      <details><summary>${icon('ticket')}Your visit${icon('down')}</summary><ul>
         <li>${showPlanner ? a('Visit guide','/contact-us/') : a('Get directions',map)}</li><li>${a('Opening hours','/contact-us/#hours-and-directions')}</li>
         <li>${a('Family guides',guideUrl())}</li><li>${a('Day pass prices','/tickets/#day-passes')}</li><li>${a('Park waiver',waiver)}</li>
         ${showPlanner ? '' : `<li>${a('Tickets &amp; passes','/tickets/')}</li>`}
-      </ul></div>
+      </ul></details>
     </nav>
+    <nav class="footer-follow" aria-label="Follow Ready Set Go">
+      <h3>Follow us</h3>
+      <div class="footer-social">${[['Instagram',instagram],['Facebook',facebook],['YouTube',youtube],['TikTok',tiktok]].map(([name,url])=>
+        `<a href="${url}" aria-label="${name}" title="${name}">${icon(name.toLowerCase())}</a>`).join('')}</div>
+    </nav>
+  </div></div>
+  <div class="wrap footer-legal">
+    <small>Ready Set Go Kids Amusement Arcade</small>
+    ${a('Privacy policy',domain+'/privacy-policy/','footer-privacy')}
+    <a class="footer-top" href="#top" aria-label="Back to top" title="Back to top"><span>Back to top</span>${icon('arrow')}</a>
   </div>
-  <div class="wrap footer-legal"><small>Ready Set Go Kids Amusement Arcade</small>
-    ${a('Privacy policy',domain+'/privacy-policy/')}
-    <div class="footer-social">${[['Instagram',instagram],['Facebook',facebook],['YouTube',youtube],['TikTok',tiktok]].map(([name,url])=>a(name+' '+icon('diag'),url)).join('')}</div>
-    ${a('Back to top '+icon('arrow'),'#top','footer-top')}</div>
 </footer>`;
 }
 const widths = JSON.parse(await readFile(new URL('./image-widths.json', import.meta.url),'utf8'));
