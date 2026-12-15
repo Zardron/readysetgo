@@ -1,5 +1,4 @@
 const nav = document.querySelector('#main-nav');
-const masthead = nav.closest('.masthead');
 const toggle = document.querySelector('.menu-toggle');
 const dropdown = nav.querySelector('details');
 function closeNav() {
@@ -89,90 +88,7 @@ if (cafeMenu) {
   window.addEventListener('hashchange', markCategory);
 }
 
-function pageScrollY() {
-  const root = document.documentElement;
-  return Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
-}
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const navHideDistance = 14;
-// Play one transform animation in either direction, preserving its position on a reversal.
-const navSlide = masthead.animate?.(
-  [{ transform: 'translateY(0)' }, { transform: 'translateY(var(--nav-offscreen))' }],
-  { duration: 360, easing: 'cubic-bezier(.38, 0, .65, .86)' }
-);
-navSlide?.cancel();
-reduceMotion.addEventListener('change', () => navSlide?.cancel());
-
-let navScrollOrigin = pageScrollY();
-function setNavHidden(hidden, y, immediate = false) {
-  navScrollOrigin = y;
-  const changed = masthead.classList.contains('nav-hidden') !== hidden;
-  masthead.classList.toggle('nav-hidden', hidden);
-  if (immediate || reduceMotion.matches) {
-    navSlide?.cancel();
-  } else if (changed && navSlide) {
-    navSlide.updatePlaybackRate(hidden ? 1 : -1);
-    navSlide.play();
-  }
-}
-masthead.addEventListener('focusin', event => {
-  setNavHidden(false, pageScrollY(), event.target.matches(':focus-visible'));
-});
-masthead.addEventListener('click', () => setNavHidden(false, pageScrollY()));
-let navScrollFrame = 0;
-function updateNavOnScroll() {
-  navScrollFrame = 0;
-  const y = pageScrollY();
-  const focused = document.activeElement;
-  const keyboardFocus = masthead.contains(focused) && focused.matches(':focus-visible');
-  if (y === 0 || dropdown.open || nav.classList.contains('open') || keyboardFocus) {
-    setNavHidden(false, y, keyboardFocus);
-    return;
-  }
-
-  // Measure from the last high or low point so even slow, small scrolls accumulate.
-  const hidden = masthead.classList.contains('nav-hidden');
-  navScrollOrigin = hidden ? Math.max(navScrollOrigin, y) : Math.min(navScrollOrigin, y);
-  const shouldSwitch = hidden ? navScrollOrigin - y >= 6 : y - navScrollOrigin >= navHideDistance;
-  if (shouldSwitch) setNavHidden(!hidden, y);
-}
-function scheduleNavUpdate() {
-  if (!navScrollFrame) navScrollFrame = requestAnimationFrame(updateNavOnScroll);
-}
-function startNavTracking(y = pageScrollY()) {
-  const inUse = dropdown.open || nav.classList.contains('open') || masthead.querySelector(':focus-visible');
-  setNavHidden(y >= navHideDistance && !inUse, y, true);
-  delete document.documentElement.dataset.navRestore;
-  window.addEventListener('scroll', scheduleNavUpdate, {passive:true});
-}
-if (document.documentElement.hasAttribute('data-nav-restore')) {
-  const pending = new AbortController();
-  const resume = y => {
-    if (pending.signal.aborted) return;
-    pending.abort();
-    startNavTracking(y);
-    scheduleNavUpdate();
-  };
-  // A wheel event can reach JavaScript after its scroll has already reached the compositor.
-  window.addEventListener('scroll', () => { navScrollOrigin = pageScrollY(); }, {passive:true, signal:pending.signal});
-  const onInput = () => resume(navScrollOrigin);
-  for (const type of ['wheel', 'pointerdown', 'keydown']) {
-    window.addEventListener(type, onInput, {capture:true, passive:true, signal:pending.signal});
-  }
-  // Some browsers restore the viewport immediately after pageshow.
-  window.addEventListener('pageshow', () => requestAnimationFrame(() => resume(pageScrollY())), {once:true, signal:pending.signal});
-} else {
-  startNavTracking();
-}
-window.addEventListener('pagehide', () => {
-  try {
-    sessionStorage.setItem('rsg-scrolled-page', pageScrollY() >= navHideDistance ? location.href : '');
-  } catch { /* The restored scroll position also works when tab storage is unavailable. */ }
-});
-window.addEventListener('pageshow', event => {
-  if (event.persisted) requestAnimationFrame(() => startNavTracking());
-});
-
 const story = document.querySelector('[data-story]');
 if (story) {
   const picker = story.querySelector('.chapter-picker');
@@ -225,7 +141,12 @@ if (story) {
 if ('IntersectionObserver' in window) {
   const motion = matchMedia('screen and (prefers-reduced-motion: no-preference)');
   const remaining = new Set(document.querySelectorAll('[data-reveal], [data-reveal-group] > *'));
-  let restoringBelowTop = document.documentElement.dataset.navRestore === 'hidden';
+  const positionKey = 'rsg-reveal:' + location.pathname + location.search;
+  const navigationType = performance.getEntriesByType('navigation')[0]?.type;
+  let restoringBelowTop = false;
+  if (navigationType === 'reload' || navigationType === 'back_forward') {
+    try { restoringBelowTop = sessionStorage.getItem(positionKey) === 'scrolled'; } catch {}
+  }
   let initialView = true;
 
   const observer = new IntersectionObserver(entries => {
@@ -251,7 +172,7 @@ if ('IntersectionObserver' in window) {
   function startReveals() {
     if (!motion.matches) return;
     // WebKit can restore a scrolled page after pageshow and the first animation frame.
-    if (restoringBelowTop && pageScrollY() === 0) {
+    if (restoringBelowTop && window.scrollY <= 0) {
       window.addEventListener('scroll', startReveals, {once:true, passive:true});
       return;
     }
@@ -276,7 +197,11 @@ if ('IntersectionObserver' in window) {
   motion.addEventListener('change', () => motion.matches ? startReveals() : stopReveals());
   window.addEventListener('pageshow', () => requestAnimationFrame(startReveals));
   window.addEventListener('pagehide', () => {
-    restoringBelowTop = pageScrollY() > 0;
+    restoringBelowTop = window.scrollY > 0;
+    try {
+      if (restoringBelowTop) sessionStorage.setItem(positionKey, 'scrolled');
+      else sessionStorage.removeItem(positionKey);
+    } catch {}
     stopReveals();
   });
 }

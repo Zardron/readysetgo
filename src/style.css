@@ -99,16 +99,11 @@ h3 { font: 760 clamp(21px, 1.9vw, 30px)/1.09 var(--head); letter-spacing: -.04em
 .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .text-link:hover .icon { transform: translateX(3px); }
 
-/* The hero runs behind the navigation. Only the floating controls catch pointer events. */
+/* Keep the bar pinned while letting the hero start at the top of the page. */
 .masthead {
-  --nav-offscreen: calc(-100% - var(--nav-top) - 28px);
-  position: fixed; z-index: 10; inset: var(--nav-top) 0 auto; pointer-events: none;
-  color: #fff9e6; transform: translateY(0);
+  position: fixed; inset: var(--nav-top) 0 auto; z-index: 10;
+  color: #fff9e6; pointer-events: none;
 }
-/* Let the browser restore the reading position before pinning the header to the viewport. */
-:root[data-nav-restore] { scroll-behavior: auto; overflow-anchor: none; }
-[data-nav-restore] .masthead { position: absolute; }
-[data-nav-restore="hidden"] .masthead, .masthead.nav-hidden { transform: translateY(var(--nav-offscreen)); }
 .topbar {
   --nav-surface: #183e31;
   position: relative; width: max-content; max-width: calc(100% - 28px); height: var(--nav-height);
@@ -187,7 +182,6 @@ summary::-webkit-details-marker { display: none; }
 .ticket-link:hover { --ticket-paper: #ffe6a2; }
 .menu-toggle { display: none; }
 @media (prefers-reduced-motion:no-preference) {
-  .masthead { will-change: transform; }
   .ticket-link > .icon { transition: transform .18s ease-out; }
   .ticket-link:hover > .icon { transform: rotate(4deg); }
   .dropdown[open] > .explore-menu, #main-nav.open { animation: nav-arrive .19s ease-out; }

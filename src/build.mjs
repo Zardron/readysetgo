@@ -565,16 +565,6 @@ add('contact-us','Plan Your Visit, Opening Hours & Directions | Ready Set Go Dub
 addFamilyGuides({add,a,section,fieldNotes,subhero,gridNotes,priceTable,gallery,photo,textLink,icon,phone,book,waiver,partyRates,parkHours,parkTime});
 
 const location={'@type':'EntertainmentBusiness','@id':domain+'/#park',name:'Ready Set Go',url:domain+'/',image:domain+'/assets/soft-play.webp',telephone:'+97142299989',email:'info@readysetgo.ae',address:{'@type':'PostalAddress',streetAddress:'4th Street, Al Ghurair Warehouse Complex, Block D, Al Quoz Industrial Area 3',addressLocality:'Dubai',addressCountry:'AE'},hasMap:map,openingHoursSpecification:parkHours.map(({dayOfWeek,opens,closes})=>({'@type':'OpeningHoursSpecification',dayOfWeek,opens,closes})),sameAs:[instagram,facebook,youtube,tiktok]};
-// Set the reload state before the header can paint, even if site.js is still downloading.
-const navRestore = `<script>
-if (['reload', 'back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type)) {
-  const root = document.documentElement;
-  root.dataset.navRestore = 'pending';
-  try {
-    if (sessionStorage.getItem('rsg-scrolled-page') === location.href) root.dataset.navRestore = 'hidden';
-  } catch {}
-}
-</script>`;
 // Warm a local HTML destination only after the browser detects intent to follow its link.
 const navHints = '<script type="speculationrules">'+JSON.stringify({
  prefetch:[{where:{selector_matches:"a[href^='/']:not([href^='//']):not([href^='/assets/']):not([download])"},eagerness:'moderate'}]
@@ -612,7 +602,7 @@ function render(p,missing=false){
    graph.push({'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:trail.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});
  }
  return `<!doctype html>
-<html lang="en-AE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${meta}</title><meta name="description" content="${description}"><meta name="theme-color" content="#143f30">${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}<meta property="og:type" content="website"><meta property="og:site_name" content="Ready Set Go Dubai"><meta property="og:title" content="${meta}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}/assets/${p.image || "trampolines"}.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/logo.webp"><link rel="preload" href="/assets/grandstander.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/dm.woff2" as="font" type="font/woff2" crossorigin>${navRestore}<link rel="stylesheet" href="/style.css"><script defer src="/site.js" onerror="delete document.documentElement.dataset.navRestore"></script>${navHints}${missing?'':'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph})+'</script>'}</head><body id="top" data-page="${p.path || 'home'}"><a class="skip" href="#main">Skip to content</a>${pageNav}<main id="main">${body}</main>${parkFooter(p.path !== 'contact-us')}</body></html>`;
+<html lang="en-AE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${meta}</title><meta name="description" content="${description}"><meta name="theme-color" content="#143f30">${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}<meta property="og:type" content="website"><meta property="og:site_name" content="Ready Set Go Dubai"><meta property="og:title" content="${meta}"><meta property="og:description" content="${description}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}/assets/${p.image || "trampolines"}.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/logo.webp"><link rel="preload" href="/assets/grandstander.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/dm.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script>${navHints}${missing?'':'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph})+'</script>'}</head><body id="top" data-page="${p.path || 'home'}"><a class="skip" href="#main">Skip to content</a>${pageNav}<main id="main">${body}</main>${parkFooter(p.path !== 'contact-us')}</body></html>`;
 }
 await mkdir('dist',{recursive:true});
 await cp('assets','dist/assets',{recursive:true});
