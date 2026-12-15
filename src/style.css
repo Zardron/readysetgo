@@ -363,13 +363,17 @@ summary::-webkit-details-marker { display: none; }
 .visit .kicker::before { background: var(--sun); }
 .visit h2 em { color: var(--sun); }
 .visit-grid > div:first-child > p:not(.kicker) { max-width: 480px; margin: 16px 0 21px; color: #f1f4df; }
-.visit-grid > div:last-child { border-radius: 28px 12px 28px 12px; padding: 24px 28px; background: #fcf2c9; color: var(--ink); }
+.visit-grid > div:last-child { container: opening-hours / inline-size; border-radius: 28px 12px 28px 12px; padding: 24px 28px; background: #fcf2c9; color: var(--ink); }
 .visit h3 { font-size: 25px; }
 .rows { margin-top: 12px; }
 .rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .rows dt { font-weight: 700; }
 .rows dd { text-align: right; }
 .visit .rows > div { padding: 7px 0; border-color: #c8c8ac; font-size: 14px; }
+@container opening-hours (max-width: 18.5rem) {
+  .visit .rows > div { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .visit .rows dd { max-width: none; text-align: left; }
+}
 .small, .table-note { font-size: 14px; line-height: 1.5; }
 .visit .small { margin-top: 12px; font-size: 12px; }
 footer { background: #f6edcf; }

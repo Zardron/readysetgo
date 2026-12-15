@@ -48,7 +48,7 @@ In the eight UAE organic results sampled for the existing domain, Semrush report
 | --- | --- | --- |
 | High | The public site’s general booking button leads to a birthday enquiry form. It asks for the celebrant’s details and a date. | General admission leads to prices or a call. Birthday calls to action open that existing form. [Enquiry destination](https://form.jotform.com/252362857505461) |
 | High | Published prices and package differences are concentrated in artwork. The first build transcribed the rates but still sent visitors to an image to compare inclusions. | Added HTML comparisons, a weekday/weekend party estimator and a height-based admission estimator. The full party chart remains available. [Tickets](https://readysetgo.ae/tickets/) · [Packages](https://readysetgo.ae/birthday/) |
-| High | The homepage and contact page disagree on Saturday’s opening time. | Show the shared 10pm closing time, offer a click-to-call link and omit Saturday from structured opening hours until confirmed. [Homepage](https://readysetgo.ae/) · [Contact page](https://readysetgo.ae/contact-us/) |
+| High | The original homepage and contact page listed different Saturday opening times. [Homepage](https://readysetgo.ae/) · [Contact page](https://readysetgo.ae/contact-us/) | Updated the hours card and local business structured data with the confirmed Friday and Saturday hours of 10:00 AM to 10:00 PM. |
 | Medium | The former postcard hero showed one play moment. A moving strip repeated the navigation. | Visitors can switch between three illustrated experiences. The park tour opens a film and venue photo gallery. Shortcuts lead to prices, hours, birthdays and directions. |
 | Medium | The first zone directory had two sections. The four zone pages each had three, including the shared hours block. | Added photographs, planning details, zone-specific questions and a next activity on each detail page. |
 | Medium | The former café page asked visitors to open one menu image at a time. | Added priced kids’ meals, breakfast, pizza and coffee selections as readable HTML. Full menu artwork is still accessible by category. [Café menu](https://readysetgo.ae/cafe/) |
@@ -84,7 +84,7 @@ The static build retains the principal existing public page paths, unique titles
 | Are activity searches reaching the right pages? | In Search Console, review UAE impressions, clicks and landing pages for branded, trampoline, soft-play and birthday searches separately. |
 | Does the redesign stay fast on visitors’ phones? | Review production field Core Web Vitals when enough traffic is available. Track the hero image and layout shift when replacing photos. |
 
-The local preview does not collect visitor analytics. A production review should establish a pre-launch baseline, confirm Saturday opening and adult admission terms with the park, and verify that the waiver submission still reaches its existing backend.
+The local preview does not collect visitor analytics. A production review should establish a pre-launch baseline, confirm adult admission terms with the park, and verify that the waiver submission still reaches its existing backend.
 
 ## Verification of the revised build
 

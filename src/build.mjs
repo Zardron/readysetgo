@@ -98,7 +98,17 @@ function feature(label,title,desc,file,alt,cta,url,theme='mint'){
   <div class="wrap feature-grid"><div class="feature-copy">${kicker(label)}<h2>${title}</h2><p>${desc}</p>${btn(cta,url,'dark')}</div>
   <div class="feature-picture">${photo(file,alt)}</div></div></section>`;
 }
-const hours=rows([['Monday – Thursday','10am – 8pm'],['Friday','10am – 10pm'],['Saturday','Closes 10pm · '+a('Confirm opening time',phone)],['Sunday','9am – 9pm']]);
+const parkHours = [
+ { label: 'Monday – Thursday', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday'], opens: '10:00', closes: '20:00' },
+ { label: 'Friday &amp; Saturday', dayOfWeek: ['Friday','Saturday'], opens: '10:00', closes: '22:00' },
+ { label: 'Sunday', dayOfWeek: ['Sunday'], opens: '09:00', closes: '21:00' }
+];
+function parkTime(value) {
+ const [hours, minutes] = value.split(':');
+ const hour = Number(hours);
+ return `<time datetime="${value}">${hour % 12 || 12}:${minutes} ${hour < 12 ? 'AM' : 'PM'}</time>`;
+}
+const hours = rows(parkHours.map(({label, opens, closes}) => [label, `${parkTime(opens)} – ${parkTime(closes)}`]));
 const visit=`<section id="hours-and-directions" class="visit"><div class="wrap visit-grid"><div>${kicker('Visit us')}<h2>Find us in <em>Al Quoz.</em></h2><p>${addr}.</p>${btn('Get directions',map,'primary','diag')}</div><div><h3>Opening hours</h3>${hours}<p class="small">Holiday and private booking hours may vary. ${a('Call the park',phone)}.</p></div></div></section>`;
 function chapterPanel(key, eyebrow, title, description, actions, extraTitle='') {
  const fullWidth = key === 'party' ? 1882 : 1881;
@@ -278,8 +288,8 @@ add('contact-us','Plan Your Visit, Opening Hours & Directions | Ready Set Go Dub
  firstVisit+
  section('Contact the right team',rows([['Tickets and opening hours',a('+971 4 229 9989',phone)],['Events and general enquiries',a('info@readysetgo.ae',mail)],['Birthday availability',a('Send your date to the party team ↗',book)]]))+
  section('At the park',gridNotes([['Time for lunch','Review the '+a('Jungle Café menu','/cafe/')+' for meals, drinks and kids’ options.'],['Help during your visit','The team can direct you to the first aid room and answer questions about each play zone.'],['Things to do','Browse the '+a('play zone guide','/play-zones/')+' to choose where to start with your child.']]),{theme:'sand'})+
- faq('Before setting off',[['Can hours change?','Holidays and private bookings can affect hours. Call before travelling on those dates or for Saturday’s opening time.'],['Can I check access arrangements in advance?','Call the park with questions about arrival, step-free access or specific requirements so the team can advise for your visit.']]),'park-exterior');
-const location={'@type':'EntertainmentBusiness','@id':domain+'/#park',name:'Ready Set Go',url:domain+'/',image:domain+'/assets/soft-play.webp',telephone:'+97142299989',email:'info@readysetgo.ae',address:{'@type':'PostalAddress',streetAddress:'4th Street, Al Ghurair Warehouse Complex, Block D, Al Quoz Industrial Area 3',addressLocality:'Dubai',addressCountry:'AE'},hasMap:map,openingHoursSpecification:[[['Monday','Tuesday','Wednesday','Thursday'],'10:00','20:00'],[['Friday'],'10:00','22:00'],[['Sunday'],'09:00','21:00']].map(([dayOfWeek,opens,closes])=>({'@type':'OpeningHoursSpecification',dayOfWeek,opens,closes})),sameAs:['https://www.instagram.com/readysetgouae/','https://www.facebook.com/readysetgouae/']};
+ faq('Before setting off',[['Can hours change?','Holidays and private bookings can affect hours. Call the park before visiting on those dates.'],['Can I check access arrangements in advance?','Call the park with questions about arrival, step-free access or specific requirements so the team can advise for your visit.']]),'park-exterior');
+const location={'@type':'EntertainmentBusiness','@id':domain+'/#park',name:'Ready Set Go',url:domain+'/',image:domain+'/assets/soft-play.webp',telephone:'+97142299989',email:'info@readysetgo.ae',address:{'@type':'PostalAddress',streetAddress:'4th Street, Al Ghurair Warehouse Complex, Block D, Al Quoz Industrial Area 3',addressLocality:'Dubai',addressCountry:'AE'},hasMap:map,openingHoursSpecification:parkHours.map(({dayOfWeek,opens,closes})=>({'@type':'OpeningHoursSpecification',dayOfWeek,opens,closes})),sameAs:['https://www.instagram.com/readysetgouae/','https://www.facebook.com/readysetgouae/']};
 function render(p,missing=false){
  const path='/'+(p.path?p.path+'/':''),url=domain+path;
  const web={'@type':'WebPage','@id':url+'#page',url,name:p.title,description:p.desc,about:{'@id':location['@id']}};
