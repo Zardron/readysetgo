@@ -1,4 +1,5 @@
 export const dayPass = { short: 80, tall: 169 };
+export const siblingDiscountPercent = 10;
 export const groupPasses = [
   { children: 5, price: 699 },
   { children: 10, price: 1299 }
@@ -18,4 +19,5 @@ export const skyRider = {
   combined: 199
 };
 const number = new Intl.NumberFormat('en-AE');
-export const aed = value => 'AED ' + number.format(value);
+const fractionalPrice = new Intl.NumberFormat('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const aed = value => 'AED ' + (Number.isInteger(value) ? number : fractionalPrice).format(value);

@@ -148,6 +148,14 @@ const drinks = [
 
 const text = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
 
+const menuCategories = [...food, ...drinks];
+
+export function cafePrice(category, name) {
+  const item = menuCategories.find(group => group.id === category)?.items.find(([dish]) => dish === name);
+  if (!item) throw new Error('Unknown café menu item: ' + category + ' / ' + name);
+  return item[1];
+}
+
 function categoryLinks(group, categories) {
   return `<div class="menu-index-group"><h3>${group}</h3><ul>${categories.map(({id, title}) =>
     `<li><a href="#menu-${id}">${text(title)}</a></li>`).join('')}</ul></div>`;
@@ -172,7 +180,7 @@ export function cafeMenu(icon) {
         <div class="menu-index-list">${categoryLinks('Food', food)}${categoryLinks('Drinks', drinks)}</div>
       </details>
     </nav>
-    <div class="cafe-menu-pages">${[...food, ...drinks].map(menuPage).join('')}
+    <div class="cafe-menu-pages">${menuCategories.map(menuPage).join('')}
       <a class="menu-index-return" href="#menu-categories">${icon('book')}All categories</a>
     </div>
   </div>`;

@@ -46,6 +46,19 @@ function setFooterColumns() {
 setFooterColumns();
 wideFooter.addEventListener('change', setFooterColumns);
 
+const pageContents = document.querySelector('.page-contents');
+if (pageContents) {
+  pageContents.addEventListener('click', event => {
+    if (event.target.closest('a') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) pageContents.open = false;
+  });
+  pageContents.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && pageContents.open) {
+      pageContents.open = false;
+      pageContents.querySelector('summary').focus();
+    }
+  });
+}
+
 const cafeMenu = document.querySelector('.cafe-menu');
 if (cafeMenu) {
   const list = cafeMenu.querySelector('.cafe-index details');

@@ -332,6 +332,21 @@ summary::-webkit-details-marker { display: none; }
 .section-heading { justify-content: space-between; gap: 20px; margin-bottom: 29px; }
 .section-heading h2 em { color: #346c3f; }
 .section-heading > .text-link { flex: none; align-self: flex-end; margin-bottom: 5px; }
+.field-notes.mint { --surface: #e1eddb; }
+.field-notes.sand { --surface: #f9e7c1; }
+.field-layout { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: clamp(28px, 6vw, 96px); align-items: start; }
+.field-intro h2 { max-width: 18ch; font-size: clamp(34px, 3.65vw, 57px); text-wrap: balance; }
+.field-intro p, .comparison-intro { color: var(--muted); font-size: clamp(16px, 1.2vw, 19px); line-height: 1.55; }
+.field-intro p { margin-top: 16px; max-width: 50ch; }
+.field-illustration { margin-top: 20px; width: min(100%, 31rem); height: clamp(145px, 14vw, 215px); object-fit: cover; border-radius: 10px 28px 12px 24px; }
+.field-entries { border-block: 2px solid #859a70; }
+.field-entries > div { padding: clamp(17px, 2vw, 28px) 0; }
+.field-entries > div + div { border-top: 1px dashed #9daa8e; }
+.field-entries dt { font: 750 clamp(19px, 1.6vw, 26px)/1.2 var(--head); }
+.field-entries dd { margin-top: 7px; max-width: 65ch; color: #334d3e; line-height: 1.6; }
+.field-notes.sand .field-entries { border-color: #a68c56; }
+.field-notes a, .comparison-intro a { text-underline-offset: .16em; }
+.comparison-intro { max-width: 75ch; margin-bottom: 20px; }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: clamp(15px,1.8vw,26px); }
 .zone-card {
   --card-colour: #e2edbc; --stamp: #a9ce6a;
@@ -795,9 +810,20 @@ body[data-page=tickets] { --page-bg: #ffeca9; --page-accent: #934414; --page-lay
   --surface: #234b3b;
   padding-bottom: clamp(7px, 1.05vw, 14px); color: #fffae9;
 }
-.page-links .wrap { display: flex; align-items: center; gap: 17px; padding-block: 12px; flex-wrap: wrap; font-size: 13px; }
-.page-links strong { font-size: 12px; color: #ffdb79; border-right: 1px solid #9bb4a0; padding-right: 16px; }
-.page-links a:focus-visible { outline-color: #ffdb79; }
+.page-links .wrap { display: flex; align-items: center; gap: 22px; padding-block: 6px 9px; font-size: 14px; }
+.page-contents { flex: none; }
+.page-contents summary { display: flex; align-items: center; gap: 9px; min-height: 44px; width: fit-content; color: #ffe49c; font-weight: 750; }
+.page-contents summary::-webkit-details-marker { display: none; }
+.page-contents summary .icon { width: 18px; height: 18px; }
+.page-contents summary .icon:last-child { width: 14px; }
+.page-contents[open] { flex-basis: 100%; }
+.page-contents[open] summary .icon:last-child { transform: rotate(180deg); }
+.page-contents[open] + .section-shortcuts { display: none; }
+.page-contents ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 22px; margin: 0; padding: 0 0 12px; list-style: none; }
+.page-contents li { border-top: 1px solid #a4c8a55e; }
+.page-contents li a, .section-shortcuts a { display: flex; min-height: 44px; align-items: center; padding-block: 6px; }
+.section-shortcuts { display: flex; flex-wrap: wrap; gap: 0 18px; border-left: 1px solid #99b196; padding-left: 20px; }
+.page-links :is(a, summary):focus-visible { outline-color: #ffdb79; }
 .page-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .gallery-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 25px 20px; }
 .gallery-grid:has(figure:nth-child(2):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -1409,7 +1435,12 @@ html:has(dialog[open]) { overflow: hidden; }
   }
   .field-photo { flex: 1 0 7.5rem; height: auto; max-height: clamp(14rem, 45vw, 19rem); width: 96%; }
   .field-photo img { position: absolute; inset: 0; border-width: 4px; }
-  .page-links .wrap { width: 100%; flex-wrap: nowrap; overflow-x: auto; padding: 11px 5%; gap: 15px; white-space: nowrap; }
+  .field-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .field-intro h2 { max-width: 22ch; }
+  .field-illustration { max-width: 100%; height: clamp(135px, 35vw, 200px); }
+  .section-shortcuts { display: none; }
+  .page-contents, .page-contents summary { width: 100%; }
+  .page-contents summary .icon:last-child { margin-left: auto; }
   .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px; }
   .notes { gap: 14px; }
   .table-scroll th, .table-scroll td { padding: 12px; font-size: 14px; }

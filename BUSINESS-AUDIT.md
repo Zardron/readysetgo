@@ -54,7 +54,7 @@ In the eight UAE organic results sampled for the existing domain, Semrush report
 | Medium | The former café page asked visitors to open one menu image at a time. | Each category now opens its dishes, descriptions and AED prices within the café page. [Café menu](https://readysetgo.ae/cafe/) |
 | Medium | An event archive can look like a current timetable. | Event enquiries and past programmes have separate sections. No dated session or bookable inventory is inferred from an old poster. [Park events](https://readysetgo.ae/events/) |
 
-## Page-by-page delivery
+## Initial delivery on the 12 core pages
 
 Counts use sections inside the main content, including the hero and any opening-hours section. Navigation and the footer are excluded.
 
@@ -138,3 +138,17 @@ The rebuild uses three small, locally hosted shapes. The brush has broken stroke
 The local build contains 129 shaped joins across 21 indexable pages. Chromium and WebKit checks covered phone, tablet and desktop layouts, with tested widths from 320 to 2,238 pixels. All pages fit the viewport. The layout also cleared the text of expanded FAQ answers. Automated WCAG A/AA checks found no violations in the page states tested at 390 and 1,440 pixels.
 
 The static HTML retained individual titles, descriptions, canonicals, breadcrumbs and working internal links. Playback and seeking worked in the birthday film in both browsers. Each of the six show links resolved to the matching title on the park’s YouTube channel. Both estimators, the supplied timetable, scroll-direction navigation and reduced-motion page changes passed their interaction checks.
+
+## Search topics added across all 21 pages · 15 December 2026
+
+The 12 core pages gained 25 sections. The family guides directory and its eight guides gained 18. Each page gained two sections, with a third on the café page. The menu remains the first stop after the café introduction. Each inner page has an expandable contents list linking to its sections.
+
+| Visitor search | Where the new sections answer it | Source |
+| --- | --- | --- |
+| Indoor playgrounds and toddler activities in Dubai | The homepage covers a Sunday morning in Al Quoz. The toddler guide explains the Play on Tray session and how to plan a visit with an older sibling. The itinerary offers one-hour and evening routes. | [Park homepage](https://readysetgo.ae/) · [Sensory session poster](https://readysetgo.ae/wp-content/uploads/2026/10/IMG_1622.jpg) |
+| Kids’ birthday party packages and entertainment | The birthday page compares the five packages by mascot visits, decorations and activities. The extras guide covers booking stations and fitting the show around cake time. | [Package chart](https://readysetgo.ae/wp-content/uploads/2026/07/Party-Packages-1024x975.png) · [Party stations](https://readysetgo.ae/wp-content/uploads/2025/01/Stations-1024x576.png) |
+| Kids’ cafés in Dubai | Breakfast and coffee pairings, lunches for two children and a drinks guide link to the exact category in the HTML menu. Worked totals use the same prices as the menu. | [Jungle Café menu](https://readysetgo.ae/cafe/) |
+| Kids’ summer camps in Dubai | The events page identifies previously held camps and gives parents the details to request for their preferred school break. | [Park events archive](https://readysetgo.ae/events/) |
+| Group tickets and indoor playground memberships | The group guide compares one ten-child pass with two five-child passes. The membership guide compares three monthly passes with a quarterly pass and calculates annual costs per visit. | [Group ticket prices](https://readysetgo.ae/wp-content/uploads/2026/10/IMG_2100.png) · [Membership prices](https://readysetgo.ae/wp-content/uploads/2026/10/IMG_1628.jpg) |
+
+The UAE keyword check returned estimated monthly searches of 170 for “kids summer camp dubai”, 30 for “kids cafe dubai” and 30 for “kids party entertainment dubai”. These estimates informed topic selection. After launch, Search Console impressions and clicks by landing page can show which searches actually reach these sections. [Semrush UAE keyword report](https://www.semrush.com/analytics/keywordoverview/?db=ae&q=kids%20summer%20camp%20dubai%3Bkids%20cafe%20dubai%3Bkids%20party%20entertainment%20dubai)
