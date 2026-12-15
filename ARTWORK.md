@@ -4,6 +4,18 @@ The homepage chapters, dusk visit ticket, sunset footer and botanical accent use
 
 ## Generation prompts
 
+### Hanging entrance signs
+
+The sticky navigation uses two transparent WebP illustrations from the built-in ImageGen tool. The beam spans the entrance. Each destination has its own HTML label on a wooden sign. [Crossbeam](assets/story/entrance-beam.webp) · [Hanging sign](assets/story/entrance-sign.webp)
+
+**Sign prompt**
+
+> Create a single blank hanging timber sign for the navigation of an illustrated children's jungle adventure park. One isolated front-facing sign, orthographic and level, centered on a genuinely TRANSPARENT background. The horizontally elongated wooden board is about 2.8 times wider than its face is tall. It is one stout honey-colored tropical hardwood plank with softly hewn, slightly chipped corners, a narrow rich umber bottom edge and gentle horizontal gouache woodgrain. The central eighty percent is even, light golden tan and almost unmarked for dark live HTML lettering. Exactly two short straight upright pieces of braided flax rope rise from neatly drilled holes at about 18% and 82% of the width and stop at the SAME height in mid-air. The visible ropes above the board are about a quarter of the board's height; both ropes are vertical and separate, never a triangle or a loop across the top. Friendly high-quality hand-painted storybook gouache, tactile brushwork, soft daylight, graceful confident shapes. Fill the width with the whole object and both ropes uncropped. All areas outside the object are true alpha. Empty sign face. No writing, letters, symbols, logos, pictures, nails across the center, vines, leaves, posts, shadows on a floor, background scene or border.
+
+**Crossbeam prompt**
+
+> Create one isolated, very wide and shallow horizontal timber crossbeam for the top of a children's jungle park entrance, front elevation, level and perfectly horizontal. A single long golden-brown weathered tropical timber, darker than honey, with gouache grain highlights, hewn ends and a narrow shaded underside. A small wrap of tan rope binds each extreme end. Small clusters of rich jade and emerald tropical leaves drape down slightly at the far LEFT and RIGHT tips only, part of the silhouette. The middle 85% of the beam is uninterrupted straight timber. The entire timber is visible, both ends in frame. Proportions are essential: the length of the beam is about THIRTY times its central thickness. Including the short drooping leaves at the extreme ends, the entire silhouette is at least TEN times wider than tall. Compose it as a slender horizontal strip floating in ample TRANSPARENT alpha in the middle of a landscape canvas. Hand-painted gouache storybook illustration, warm daylight, tactile wood and painted greenery. The beam will support interactive hanging signs added by the website. Draw only the crossbeam, its lashings and small leaf tips. No upright posts, signs, lettering, lights, backdrop, animals, floor or cast shadow. Genuine transparent background.
+
 ### jungle
 
 > Use case: illustration-story. Create the finished full-bleed landscape artwork for the homepage of Ready Set Go, a jungle-themed indoor play park for families in Dubai. Wide panoramic art, ideally 2304 by 1024. The design is a high-end contemporary illustrated children's adventure poster printed in gouache and cut paper: sweeping confident shapes, subtle tactile grain, rich saturated tropical colours, crisp silhouettes, beautiful shape rhythm, a magical inviting world.
