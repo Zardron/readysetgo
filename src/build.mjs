@@ -10,6 +10,8 @@ const shapes={
  cup:'<path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6Zm13 1h2a3 3 0 0 1 0 6h-2M3 22h16M8 2v3m5-3v3"/>',
  play:'<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+ phone:'<path d="m6.8 3 2.6 4.6-2.2 2.1a14.3 14.3 0 0 0 6.1 6.1l2.1-2.2 4.6 2.6c.8.5.9 1 .7 1.9l-.4 2c-.2.9-1 1.4-2 1.3C10 20.5 3.5 14 2.6 5.7c-.1-1 .4-1.8 1.3-2l2-.4c.4-.1.7-.2.9-.3Z"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
  cake:'<path d="M3 12h18v8H3zm0 3q3 3 6 0 3 3 6 0 3 3 6 0M7 12V8m5 4V7m5 5V8M7 5l1-2m4 1 1-2m4 3 1-2"/>',
  close:'<path d="m5 5 14 14M19 5 5 19"/>',
 
@@ -29,7 +31,6 @@ function icon(name){return '<svg aria-hidden="true" class="icon" viewBox="0 0 24
 const a=(label,href,css='')=>`<a class="${css}" href="${href}">${label}</a>`;
 const btn=(label,href,kind='primary',sym='arrow')=>a(label+' '+icon(sym),href,'btn '+kind);
 const logo=a('<img width="245" height="200" alt="Ready Set Go! Home" src="/assets/logo.webp">','/','logo');
-const footer=`<footer><div class="wrap foot"><div>${logo}<p>Indoor jungle playground<br>Al Quoz, Dubai</p></div><div><strong>The park</strong>${a('About us','/about-us/')}${a('Play zones','/play-zones/')}${a('Events','/events/')}${a('Jungle Café','/cafe/')}</div><div><strong>Your visit</strong>${a('Tickets & passes','/tickets/')}${a('Birthday parties','/birthday/')}${a('Plan your visit','/contact-us/')}${a('Park waiver',domain+'/rsg-park-waiver/')}</div><div><strong>Get in touch</strong>${a('+971 4 229 9989','tel:+97142299989')}${a('info@readysetgo.ae','mailto:info@readysetgo.ae')}${a('Instagram ↗','https://www.instagram.com/readysetgouae/')}</div></div><div class="wrap copyright">Ready Set Go Kids Amusement Arcade ${a('Privacy policy',domain+'/privacy-policy/')}</div></footer>`;
 const zones=[
  ['Jungle soft play','Climb, crawl and find a new route through the jungle.','soft-play','Jungle play frames with bridges and green slides','/soft-play/'],
  ['Trampoline park','Find your bounce on a whole floor of trampolines.','trampolines','Children jumping on the red and black trampolines','/trampoline/'],
@@ -54,6 +55,45 @@ const nav = `<header class="masthead"><div class="topbar">${logo}
 const phone='tel:+97142299989';
 const waiver=domain+'/rsg-park-waiver/';
 const mail='mailto:info@readysetgo.ae';
+const instagram='https://www.instagram.com/readysetgouae/';
+const facebook='https://www.facebook.com/readysetgouae/';
+const footer = `<footer class="park-footer" id="park-footer">
+  <div class="footer-scene">
+    <picture class="footer-art" aria-hidden="true">
+      <source media="(max-width:600px)" srcset="/assets/story/footer-dusk-mobile.webp">
+      <img src="/assets/story/footer-dusk.webp" width="1600" height="800" loading="lazy" decoding="async" fetchpriority="low" alt="">
+    </picture>
+    <div class="wrap footer-invitation">
+      <h2>Plan your <em>playday.</em></h2>
+      <div class="footer-actions">${btn('Tickets &amp; passes','/tickets/','primary','ticket')}
+        ${a('Birthday parties '+icon('arrow'),'/birthday/','footer-party')}</div>
+    </div>
+  </div>
+  <div class="wrap footer-directory">
+    <div class="footer-brand">
+      <div class="footer-signature">${logo}<div><p>Indoor jungle playground</p>
+        ${a(icon('pin')+'Al Quoz, Dubai',map,'footer-place')}</div></div>
+      <div class="footer-social">${a('Instagram '+icon('diag'),instagram)}${a('Facebook '+icon('diag'),facebook)}</div>
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <div><h3>The park</h3><ul>
+        <li>${a('Play zones','/play-zones/')}</li><li>${a('Events','/events/')}</li>
+        <li>${a('Jungle Café','/cafe/')}</li><li>${a('About us','/about-us/')}</li>
+      </ul></div>
+      <div><h3>Your visit</h3><ul>
+        <li>${a('Plan your visit','/contact-us/')}</li><li>${a('Opening hours','/contact-us/#hours-and-directions')}</li>
+        <li>${a('Day pass prices','/tickets/#day-passes')}</li><li>${a('Park waiver',waiver)}</li>
+      </ul></div>
+    </nav>
+    <div class="footer-contact"><h3>Get in touch</h3><address>
+      ${a(icon('phone')+'+971 4 229 9989',phone)}
+      ${a(icon('mail')+'info@readysetgo.ae',mail)}
+    </address></div>
+  </div>
+  <div class="wrap footer-legal"><small>Ready Set Go Kids Amusement Arcade</small>
+    ${a('Privacy policy',domain+'/privacy-policy/')}
+    ${a('Back to top '+icon('arrow'),'#top','footer-top')}</div>
+</footer>`;
 const widths = JSON.parse(await readFile(new URL('./image-widths.json', import.meta.url),'utf8'));
 function sourceSet(file) {
  const full = widths[file];
@@ -289,7 +329,7 @@ add('contact-us','Plan Your Visit, Opening Hours & Directions | Ready Set Go Dub
  section('Contact the right team',rows([['Tickets and opening hours',a('+971 4 229 9989',phone)],['Events and general enquiries',a('info@readysetgo.ae',mail)],['Birthday availability',a('Send your date to the party team ↗',book)]]))+
  section('At the park',gridNotes([['Time for lunch','Review the '+a('Jungle Café menu','/cafe/')+' for meals, drinks and kids’ options.'],['Help during your visit','The team can direct you to the first aid room and answer questions about each play zone.'],['Things to do','Browse the '+a('play zone guide','/play-zones/')+' to choose where to start with your child.']]),{theme:'sand'})+
  faq('Before setting off',[['Can hours change?','Holidays and private bookings can affect hours. Call the park before visiting on those dates.'],['Can I check access arrangements in advance?','Call the park with questions about arrival, step-free access or specific requirements so the team can advise for your visit.']]),'park-exterior');
-const location={'@type':'EntertainmentBusiness','@id':domain+'/#park',name:'Ready Set Go',url:domain+'/',image:domain+'/assets/soft-play.webp',telephone:'+97142299989',email:'info@readysetgo.ae',address:{'@type':'PostalAddress',streetAddress:'4th Street, Al Ghurair Warehouse Complex, Block D, Al Quoz Industrial Area 3',addressLocality:'Dubai',addressCountry:'AE'},hasMap:map,openingHoursSpecification:parkHours.map(({dayOfWeek,opens,closes})=>({'@type':'OpeningHoursSpecification',dayOfWeek,opens,closes})),sameAs:['https://www.instagram.com/readysetgouae/','https://www.facebook.com/readysetgouae/']};
+const location={'@type':'EntertainmentBusiness','@id':domain+'/#park',name:'Ready Set Go',url:domain+'/',image:domain+'/assets/soft-play.webp',telephone:'+97142299989',email:'info@readysetgo.ae',address:{'@type':'PostalAddress',streetAddress:'4th Street, Al Ghurair Warehouse Complex, Block D, Al Quoz Industrial Area 3',addressLocality:'Dubai',addressCountry:'AE'},hasMap:map,openingHoursSpecification:parkHours.map(({dayOfWeek,opens,closes})=>({'@type':'OpeningHoursSpecification',dayOfWeek,opens,closes})),sameAs:[instagram,facebook]};
 function render(p,missing=false){
  const path='/'+(p.path?p.path+'/':''),url=domain+path;
  const web={'@type':'WebPage','@id':url+'#page',url,name:p.title,description:p.desc,about:{'@id':location['@id']}};
@@ -301,7 +341,7 @@ function render(p,missing=false){
  const graph=[location,web];
  if(p.path && !missing) graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:domain+'/'},{'@type':'ListItem',position:2,name:p.title.split('|')[0].trim(),item:url}]});
  return `<!doctype html>
-<html lang="en-AE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${meta}</title><meta name="description" content="${p.desc}"><meta name="theme-color" content="#143f30">${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}<meta property="og:type" content="website"><meta property="og:site_name" content="Ready Set Go Dubai"><meta property="og:title" content="${meta}"><meta property="og:description" content="${p.desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}/assets/${p.image || "trampolines"}.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/logo.webp"><link rel="preload" href="/assets/grandstander.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script>${missing?'':'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph})+'</script>'}</head><body data-page="${p.path || 'home'}"><a class="skip" href="#main">Skip to content</a>${pageNav}<main id="main">${body}</main>${footer}</body></html>`;
+<html lang="en-AE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${meta}</title><meta name="description" content="${p.desc}"><meta name="theme-color" content="#143f30">${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}<meta property="og:type" content="website"><meta property="og:site_name" content="Ready Set Go Dubai"><meta property="og:title" content="${meta}"><meta property="og:description" content="${p.desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}/assets/${p.image || "trampolines"}.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/logo.webp"><link rel="preload" href="/assets/grandstander.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script>${missing?'':'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph})+'</script>'}</head><body id="top" data-page="${p.path || 'home'}"><a class="skip" href="#main">Skip to content</a>${pageNav}<main id="main">${body}</main>${footer}</body></html>`;
 }
 await mkdir('dist',{recursive:true});
 await cp('assets','dist/assets',{recursive:true});

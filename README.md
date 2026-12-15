@@ -2,7 +2,7 @@
 
 ![The illustrated jungle homepage and four play zones](docs/homepage-preview.webp)
 
-[View the mobile homepage](docs/mobile-homepage-preview.webp)
+[View the mobile homepage](docs/mobile-homepage-preview.webp) · [View the footer](docs/footer-preview.webp)
 
 Run `npm run dev` with Node.js 20 or newer and open http://localhost:5173. Run `npm run build` to generate the production site in `dist/`. No package installation is required.
 

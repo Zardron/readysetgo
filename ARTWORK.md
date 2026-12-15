@@ -1,6 +1,6 @@
 # Illustrated park scenes
 
-The website uses four original illustrations made with the built-in ImageGen tool. The three chapter panoramas are served from `assets/story/` in responsive desktop and mobile sizes. The botanical accent uses `assets/story/foliage.webp` with transparency. Park photos, prices and the park film are separate venue materials.
+The website uses five original illustrations made with the built-in ImageGen tool. The three chapter panoramas and the footer scene are served from `assets/story/` in desktop and mobile sizes. The botanical accent uses `assets/story/foliage.webp` with transparency. Park photos, prices and the park film are separate venue materials.
 
 ## Generation prompts
 
@@ -23,3 +23,9 @@ The website uses four original illustrations made with the built-in ImageGen too
 ### foliage
 
 > Use case: illustration-story. A single decorative botanical corner asset on a genuinely transparent background for the same hand-painted jungle play park storybook website as the reference. Create one compact, lush asymmetrical spray of large curved palm fronds, split monstera leaves, an elegant broad banana leaf, small warm yellow leaves and one coral hibiscus. Art direction: confident gouache brushstrokes and layered cut-paper shapes with delicate printed grain, deep emerald, jade, turquoise and fresh lime, matching the foliage from the reference. Branches all flow out from one corner at the lower RIGHT and fan toward the upper LEFT. Well-defined silhouette, leaf tips intact. Only this botanical spray, isolated on transparent alpha, no square of coloured sky, no pot, no ground, no animals, no writing or frame. A charming illustrated flourish to crop against the edges of a webpage.
+
+### Footer at dusk
+
+The built-in ImageGen tool used the daytime jungle illustration as its visual reference. The finished scene is available in two sizes. [Desktop artwork](assets/story/footer-dusk.webp) · [Mobile artwork](assets/story/footer-dusk-mobile.webp) · [Reference](assets/story/jungle-1000.webp)
+
+> Use case: style-transfer. Repaint the reference daytime playground as the closing scene of the same children's picture book, a wide full-bleed jungle panorama at dusk for the footer of Ready Set Go in Dubai. Keep the recognisable golden leopard cub with rounded ears, spotted fur, large kind eyes and cream muzzle, and the hand-painted gouache shapes and subtle paper grain. On the right, the cub leans on a wooden treehouse railing, lifting one paw in a friendly goodbye. Warm amber lanterns line a rope bridge behind it. Layer peacock-teal palms, petrol-blue hills, a few coral hibiscus and a distant apricot glow beneath a small crescent moon. Use a panoramic 2.5:1 composition. Place the cub’s face and raised paw around x=76%, y=49%, with enough room above and below for a shallow banner crop. Keep the left 44% quiet, deep twilight teal with only soft distant silhouettes, suitable for light HTML type. Let the lower edge fall into deep ink teal. Luminous, welcoming colour and crisp silhouettes. Edge-to-edge illustration, with no text, lettering, numbers, signs, frames, logos or watermarks.
