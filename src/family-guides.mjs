@@ -44,7 +44,7 @@ export function addFamilyGuides({ add, a, section, subhero, gridNotes, priceTabl
       image: 'jungle-hangout', alt: 'A child hanging upside down inside the jungle climbing frame',
       cta: ['Follow the route', '#two-hours-at-the-park'],
       body: section('Two hours at the park',
-        '<ol class="play-route">' + [
+        '<ol class="play-route" data-reveal-group>' + [
           ['First 15 minutes', 'Get your bearings', 'Check in together, pick a meeting point and look at the frames from the floor. Let each child choose one thing they want to do before lunch.'],
           ['Next 40 minutes', 'Pick a movement stop', 'Choose the ' + a('jungle climbing frames', '/soft-play/') + ' for bridges and slides or the ' + a('trampoline floor', '/trampoline/') + ' for bouncing. Ask the floor team which area suits each child.'],
           ['Next 30 minutes', 'Let the children lead a story', 'Try the fire station or police station in ' + a('role play town', '/role-play/') + '. For children who like making things, choose one craft and check its price before settling in.'],
@@ -203,7 +203,7 @@ export function addFamilyGuides({ add, a, section, subhero, gridNotes, priceTabl
   ];
 
   function cards(group) {
-    return '<ul class="guide-cards">' + guides.filter(guide => guide.group === group).map(guide =>
+    return '<ul class="guide-cards" data-reveal-group>' + guides.filter(guide => guide.group === group).map(guide =>
       '<li>' + a(photo(guide.image, '', '', '(max-width:500px) 76px, 108px') +
         '<div><h3>' + guide.name + '</h3><p>' + guide.summary + '</p></div>' + icon('next'), guideUrl(guide.slug), 'guide-card') + '</li>'
     ).join('') + '</ul>';

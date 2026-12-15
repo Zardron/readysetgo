@@ -73,7 +73,7 @@ const tiktok='https://www.tiktok.com/@readysetgouae';
 function parkFooter(showPlanner) {
  return `<footer class="park-footer" id="park-footer">
   ${showPlanner ? visit : ''}
-  <div class="wrap footer-directory">
+  <div class="wrap footer-directory" data-reveal-group>
     <div class="footer-brand">
       ${logo}
       <div><p>Indoor jungle playground</p>
@@ -118,13 +118,13 @@ const idFor=title=>plain(title).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace
 const textLink=(s,url)=>a(s+' '+icon('arrow'),url,'text-link');
 function section(title,body,settings={}){
  const {label='',id=idFor(title),action='',theme=''}=settings;
- return `<section id="${id}" class="block ${theme}"><div class="wrap">${label?kicker(label):''}<div class="section-heading"><h2>${title}</h2>${action}</div>${body}</div></section>`;
+ return `<section id="${id}" class="block ${theme}"><div class="wrap">${label?kicker(label):''}<div class="section-heading" data-reveal><h2>${title}</h2>${action}</div>${body}</div></section>`;
 }
 function faq(title,entries){
  return section(title,`<div class="accordions">${entries.map(([q,r])=>`<details><summary>${q}<span aria-hidden="true"></span></summary><p>${r}</p></details>`).join('')}</div>`,{theme:'faq'});
 }
 function rows(data){return '<dl class="rows">'+data.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')+'</dl>';}
-function gridNotes(data){return '<div class="notes">'+data.map(([t,d])=>`<article><h3>${t}</h3><p>${d}</p></article>`).join('')+'</div>';}
+function gridNotes(data){return '<div class="notes" data-reveal-group>'+data.map(([t,d])=>`<article><h3>${t}</h3><p>${d}</p></article>`).join('')+'</div>';}
 const zoneStyles = [
  {label:'Climb & slide', symbol:'leaf', tint:'canopy'},
  {label:'Jump & bounce', symbol:'bounce', tint:'sunset'},
@@ -140,11 +140,11 @@ function card(zone, index) {
    <div class="card-text"><h3>${name}</h3><span class="round-arrow">${icon('diag')}</span></div>
    <p>${description}</p></div>`, url, 'zone-card ' + style.tint);
 }
-const zoneCards = () => '<div class="cards">' + zones.map(card).join('') + '</div>';
-function gallery(data){return '<div class="gallery-grid">'+data.map(([file,alt,title,desc])=>`<figure>${photo(file,alt)}<figcaption><h3>${title}</h3>${desc?'<p>'+desc+'</p>':''}</figcaption></figure>`).join('')+'</div>';}
+const zoneCards = () => '<div class="cards" data-reveal-group>' + zones.map(card).join('') + '</div>';
+function gallery(data){return '<div class="gallery-grid" data-reveal-group>'+data.map(([file,alt,title,desc])=>`<figure>${photo(file,alt)}<figcaption><h3>${title}</h3>${desc?'<p>'+desc+'</p>':''}</figcaption></figure>`).join('')+'</div>';}
 function feature(label,title,desc,file,alt,cta,url,theme='mint'){
  return `<section id="${idFor(title)}" class="feature ${theme}">
-  <div class="wrap feature-grid"><div class="feature-copy">${kicker(label)}<h2>${title}</h2><p>${desc}</p>${btn(cta,url,'dark')}</div>
+  <div class="wrap feature-grid" data-reveal-group><div class="feature-copy">${kicker(label)}<h2>${title}</h2><p>${desc}</p>${btn(cta,url,'dark')}</div>
   <div class="feature-picture">${photo(file,alt)}</div></div></section>`;
 }
 const parkHours = [
@@ -158,7 +158,7 @@ function parkTime(value) {
  return `<time datetime="${value}">${hour % 12 || 12}:${minutes} ${hour < 12 ? 'AM' : 'PM'}</time>`;
 }
 const hours = rows(parkHours.map(({label, opens, closes}) => [label, `${parkTime(opens)} – ${parkTime(closes)}`]));
-const visit = `<section id="hours-and-directions" class="visit" aria-label="Hours and directions"><div class="wrap visit-grid">
+const visit = `<section id="hours-and-directions" class="visit" aria-label="Hours and directions"><div class="wrap visit-grid" data-reveal>
   <div class="visit-scene">
     <picture class="visit-art">
       <source media="(max-width:600px)" srcset="/assets/story/footer-dusk-mobile.webp">
@@ -264,7 +264,7 @@ const passOptions = [
  {name:'Group visit', price:'699', unit:'for 5 children', info:'Bring five children of any height for AED 699, or ten children for AED 1,299.', link:'See group prices', hash:'coming-with-a-group'},
  {name:'Membership', price:'399', unit:'from', info:'One month of play from AED 399 for a child 89 cm and below. Three- and twelve-month options are also available.', link:'Compare memberships', hash:'memberships'}
 ];
-const ticketShelf = '<div class="ticket-shelf">' + passOptions.map(pass=>
+const ticketShelf = '<div class="ticket-shelf" data-reveal-group>' + passOptions.map(pass=>
  `<article class="pass-ticket"><div class="pass-top">${icon('ticket')}<h3>${pass.name}</h3></div>
  <p class="pass-price"><span>AED</span> ${pass.price} <small>${pass.unit}</small></p><p>${pass.info}</p>
  <div class="pass-stub">${textLink(pass.link, '/tickets/#'+pass.hash)}</div></article>`).join('') + '</div>';
@@ -274,7 +274,7 @@ const firstVisit=section('Your first visit',gridNotes([
  ['Find Block D','Head to the Al Ghurair Warehouse Complex on 4th Street. '+textLink('Map and hours','/contact-us/')]
 ]),{label:'Before you go',theme:'sand',action:textLink('Browse family guides',guideUrl())});
 const familyVisits = `<section id="family-visits" class="block family-visits">
-  <div class="wrap family-spread">
+  <div class="wrap family-spread" data-reveal-group>
     <div class="family-quote">
       ${kicker('From visiting families')}
       <h2>Through a <em>parent’s eyes.</em></h2>
@@ -315,7 +315,7 @@ add('play-zones','Kids’ Play Zones in Al Quoz, Dubai | Ready Set Go','Compare 
  section('Where to start',gridNotes(playStyles),{label:'Pick a play style',theme:'sand'})+
  section('Build a playday',rows([['Start with movement','Climb through soft play or head to the trampoline floor.'],['Switch the pace','Take a seated craft break in role play or share a meal at the café.'],['Try an extra','Compare '+a('Sky Rider and day pass prices','/tickets/')+' before adding a ride to your visit.']]),{action:textLink('Follow the two-hour play itinerary',guideUrl('indoor-play-itinerary'))})+firstVisit,'soft-play');
 const salonMenu = `<section id="jungle-beauty-salon" class="block salon-section">
-  <div class="wrap salon-layout">
+  <div class="wrap salon-layout" data-reveal-group>
     <figure class="salon-photo">${photo('salon','Round mirrors, styling stations and a dress-up rail in the purple salon')}</figure>
     <div>${kicker('Role play town')}<h2>Jungle <em>Beauty Salon.</em></h2>
       <p class="salon-intro">Choose a little colour or a full character makeover. Salon activities are priced separately from park entry.</p>
@@ -405,7 +405,7 @@ add('tickets','Day Passes, Group Tickets & Memberships | Ready Set Go Dubai','Co
  section('Coming with a group?',rows(groupPasses.map(pass=>[pass.children+' children',aed(pass.price)+', all heights']))+'<p class="table-note">For five children 90 cm and above, individual day passes total AED 845. For five children 89 cm and below, they total AED 400. See '+a('worked examples for mixed-height groups',guideUrl('group-tickets'))+' before choosing a pass.</p>',{action:textLink('Call about group tickets',phone)})+
  faq('Ticket questions',[['Does the day pass have a time limit?','It covers the day of the visit within park opening hours.'],['Can I book a birthday with a group pass?','Birthday packages include party services and have separate prices. '+a('Compare party packages','/birthday/#party-packages')+'.'],['How do I confirm admission or a discount?','Call '+a('+971 4 229 9989',phone)+' for the current terms and any adult admission charges.']]),'trike-track');
 const birthdayCoverage = `<section id="what-every-package-includes" class="block birthday-coverage">
-  <div class="wrap birthday-spread">
+  <div class="wrap birthday-spread" data-reveal-group>
     <div class="birthday-intro">
       ${kicker('Birthday parties')}<h2>What every <em>package includes.</em></h2>
       ${textLink('Plan shows and party extras',guideUrl('birthday-party-extras'))}
@@ -473,7 +473,7 @@ const kidsMenu = [
    ['Panda Cheesy Mac','Macaroni and cheese',30]
  ]]
 ];
-const kidsMenuSpread = '<div class="kids-menu-spread">'+kidsMenu.map(([category,dishes])=>
+const kidsMenuSpread = '<div class="kids-menu-spread" data-reveal-group>'+kidsMenu.map(([category,dishes])=>
   '<article><h3>'+category+'</h3><dl>'+dishes.map(([dish,detail,price])=>
     '<div><dt><strong>'+dish+'</strong><span>'+detail+'</span></dt><dd>'+aed(price)+'</dd></div>'
   ).join('')+'</dl></article>'

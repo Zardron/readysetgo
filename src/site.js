@@ -169,16 +169,63 @@ if (story) {
     if (!scheduled) scheduled = requestAnimationFrame(paintPosition);
   });
 }
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if ('IntersectionObserver' in window) {
+  const motion = matchMedia('screen and (prefers-reduced-motion: no-preference)');
+  const remaining = new Set(document.querySelectorAll('[data-reveal], [data-reveal-group] > *'));
+  let restoringBelowTop = document.documentElement.dataset.navRestore === 'hidden';
+  let initialView = true;
+
   const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('enter');
-        observer.unobserve(entry.target);
-      }
+    const rows = new Map();
+    for (const { target, isIntersecting, boundingClientRect } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      remaining.delete(target);
+      if (initialView || !motion.matches || target.matches(':focus-within') || target.closest('section:target')) continue;
+
+      // Only cards entering in the same row wait for one another.
+      const group = target.parentElement;
+      const top = Math.round(boundingClientRect.top);
+      const previous = rows.get(group);
+      const index = previous?.top === top ? previous.index + 1 : 0;
+      rows.set(group, {top, index});
+      if (index) target.style.setProperty('--reveal-delay', Math.min(index, 3) * 65 + 'ms');
+      target.classList.add('is-revealing');
     }
-  }, {threshold:.08});
-  document.querySelectorAll('.zone-card,.gallery-grid figure,.feature-copy,.feature-picture,.notes article,.pass-ticket').forEach(el => observer.observe(el));
+    initialView = false;
+  }, {rootMargin: '8px 0px'});
+
+  function startReveals() {
+    if (!motion.matches) return;
+    // WebKit can restore a scrolled page after pageshow and the first animation frame.
+    if (restoringBelowTop && pageScrollY() === 0) {
+      window.addEventListener('scroll', startReveals, {once:true, passive:true});
+      return;
+    }
+    restoringBelowTop = false;
+    initialView = true;
+    remaining.forEach(target => observer.observe(target));
+  }
+  function clearReveal(target) {
+    target.classList.remove('is-revealing');
+    target.style.removeProperty('--reveal-delay');
+  }
+  function stopReveals() {
+    window.removeEventListener('scroll', startReveals);
+    observer.disconnect();
+    document.querySelectorAll('.is-revealing').forEach(clearReveal);
+  }
+  function finishReveal(event) {
+    if (event.animationName === 'scroll-reveal') clearReveal(event.target);
+  }
+  document.addEventListener('animationend', finishReveal);
+  document.addEventListener('animationcancel', finishReveal);
+  motion.addEventListener('change', () => motion.matches ? startReveals() : stopReveals());
+  window.addEventListener('pageshow', () => requestAnimationFrame(startReveals));
+  window.addEventListener('pagehide', () => {
+    restoringBelowTop = pageScrollY() > 0;
+    stopReveals();
+  });
 }
 const film = document.querySelector('#park-film');
 if (film && typeof film.showModal === 'function') {

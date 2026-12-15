@@ -253,8 +253,19 @@ summary::-webkit-details-marker { display: none; }
 .chapter-glow .canopy-air i { width: 4px; height: 4px; border-radius: 50%; background: #d8ffb8; box-shadow: 0 0 6px 2px #79ffd3; }
 @keyframes drift { 0% { opacity: 0; transform: translate(5px,-12px) rotate(0); } 16% { opacity: .9; } 62% { transform: translate(-17px,32px) rotate(45deg); } 100% { opacity: 0; transform: translate(-30px,68px) rotate(120deg); } }
 @keyframes headline-arrive { from { transform: translateY(10px) rotate(.6deg); } to { transform: none; } }
-@keyframes pop-in { from { transform: translateY(12px) scale(.985); } to { transform: none; } }
-.enter { animation: pop-in .5s cubic-bezier(.2,.72,.28,1) both; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .section-heading { --reveal-rise: 16px; }
+  .gallery-grid > figure, .feature-picture, .salon-photo { --reveal-scale: .97; }
+  .is-revealing {
+    animation: scroll-reveal 600ms cubic-bezier(.2,.75,.25,1) var(--reveal-delay, 0ms) backwards;
+  }
+  .is-revealing:focus-within { animation: none; }
+  @keyframes scroll-reveal {
+    from { opacity: 0; transform: translateY(var(--reveal-rise, clamp(16px, 2vw, 26px))) scale(var(--reveal-scale, 1)); }
+    to { opacity: 1; transform: none; }
+  }
+}
 
 /* The incoming section paints its top edge into the space above it. Only this
    decorative strip is masked so links, focus rings and text stay unobstructed. */
