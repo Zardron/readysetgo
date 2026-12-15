@@ -11,6 +11,7 @@ const shapes={
  bounce:'<path d="M3 17c4 3 14 3 18 0M5 19l-1 3m15-3 1 3M12 14V3m-4 4 4-4 4 4"/>',
  paws:'<path d="M7 14c1-2 2-4 5-4s4 2 5 4c4 5 0 7-3 6-1-1-3-1-4 0-4 1-7-2-3-6Z"/><ellipse cx="4" cy="11" rx="2" ry="3" transform="rotate(-25 4 11)"/><ellipse cx="9" cy="5" rx="2" ry="3"/><ellipse cx="16" cy="5" rx="2" ry="3"/><ellipse cx="21" cy="11" rx="2" ry="3" transform="rotate(25 21 11)"/>',
  cup:'<path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6Zm13 1h2a3 3 0 0 1 0 6h-2M3 22h16M8 2v3m5-3v3"/>',
+ book:'<path d="M12 6c-3-2-6-2.5-10-2v14c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v14"/>',
  wifi:'<path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/>',
  firstAid:'<rect x="2.5" y="7" width="19" height="14" rx="3"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M12 10.5v7m-3.5-3.5h7"/>',
  play:'<path d="m8 5 11 7-11 7z" fill="currentColor" stroke="none"/>',
@@ -42,14 +43,17 @@ const zones=[
  ['Role play town','Dress up, make things and try a new role for the day.','role-play','Art supplies and activity tables in the role play area','/role-play/'],
  ['Ready Set Glow','See your colours light up under the blacklights.','glow-room','Neon jungle drawings on the walls of the glow room','/ready-set-glow/']
 ];
-const exploreMenu = `<div class="explore-menu"><div class="explore-zones">${zones.map(([name,,file,,url])=>
-  a(`<img src="/assets/${file}-360.webp" width="182" height="78" loading="lazy" alt=""><span>${name}${icon('next')}</span>`,url,'nav-zone')).join('')}</div>
-  <div class="explore-links">${a('All play zones','/play-zones/')}${a('About the park','/about-us/')}${a('Jungle Café','/cafe/')}${a('Family guides',guideUrl())}</div></div>`;
+const exploreMenu = `<div class="explore-menu">${zones.map(([name,,file,,url])=>
+  a(`<img src="/assets/${file}-360.webp" width="182" height="78" loading="lazy" alt=""><span>${name}${icon('next')}</span>`,url,'nav-zone')).join('')}</div>`;
 const nav = `<header class="masthead"><div class="topbar">${logo}
  <nav id="main-nav" aria-label="Main navigation">
   <details class="dropdown"><summary class="nav-item nav-explore">${icon('compass')}Explore the park ${icon('down')}</summary>${exploreMenu}</details>
+  ${a(icon('leaf')+'All play zones','/play-zones/','nav-item')}
   ${a(icon('cake')+'Birthday parties','/birthday/','nav-item nav-birthday')}
   ${a(icon('spark')+'What’s on','/events/','nav-item nav-events')}
+  ${a(icon('paws')+'About the park','/about-us/','nav-item')}
+  ${a(icon('cup')+'Jungle Café','/cafe/','nav-item')}
+  ${a(icon('book')+'Family guides',guideUrl(),'nav-item')}
   ${a(icon('pin')+'Plan your visit','/contact-us/','nav-item nav-visit')}
  </nav>
  <div class="nav-actions">

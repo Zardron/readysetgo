@@ -34,7 +34,7 @@ document.addEventListener('keydown', e => {
     toggle.focus();
   }
 });
-matchMedia('(min-width:761px)').addEventListener('change', closeNav);
+matchMedia('(max-width:51em)').addEventListener('change', closeNav);
 
 function pageScrollY() {
   const root = document.documentElement;
