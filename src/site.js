@@ -280,6 +280,52 @@ if ('IntersectionObserver' in window) {
     stopReveals();
   });
 }
+const stage = document.querySelector('.stage-recordings');
+if (stage) {
+  const choices = stage.querySelectorAll('.stage-films a');
+  const caption = stage.querySelector('figcaption');
+  const poster = stage.querySelector('.stage-poster');
+  const play = stage.querySelector('.stage-play');
+  let player = stage.querySelector('iframe');
+
+  function selectRecording(choice) {
+    const name = choice.querySelector('span').textContent;
+    for (const link of choices) {
+      if (link === choice) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    player.title = name + ' at Ready Set Go';
+    caption.querySelector('strong').textContent = name;
+    caption.querySelector('a').href = choice.dataset.watchUrl;
+  }
+  function playRecording(choice) {
+    // Replace the browsing context so switching shows stops playback and adds no iframe history entries.
+    const next = player.cloneNode(false);
+    next.hidden = false;
+    next.src = choice.href;
+    player.replaceWith(next);
+    player = next;
+    poster.hidden = true;
+    play.hidden = true;
+    selectRecording(choice);
+    player.focus({preventScroll: true});
+    const bounds = player.getBoundingClientRect();
+    if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+      player.scrollIntoView({block: 'center', behavior: reduceMotion.matches ? 'instant' : 'smooth'});
+    }
+  }
+  selectRecording(choices[0]);
+  player.hidden = true;
+  play.hidden = false;
+  caption.hidden = false;
+  play.addEventListener('click', () => playRecording(choices[0]));
+  stage.querySelector('.stage-films').addEventListener('click', event => {
+    const choice = event.target.closest('a');
+    if (!choice || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    playRecording(choice);
+  });
+}
 const film = document.querySelector('#park-film');
 if (film && typeof film.showModal === 'function') {
   const player = film.querySelector('video');

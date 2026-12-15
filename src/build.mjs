@@ -42,6 +42,7 @@ const shapes={
  prev:'<path d="m14 5-7 7 7 7"/>',next:'<path d="m10 5 7 7-7 7"/>'
 };
 function icon(name){return '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+shapes[name]+'</svg>';}
+const attr = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const a=(label,href,css='')=>`<a class="${css}" href="${href}">${label}</a>`;
 const btn=(label,href,kind='primary',sym='arrow')=>a(label+' '+icon(sym),href,'btn '+kind);
 const logo=a('<img width="245" height="200" alt="Ready Set Go! Home" src="/assets/logo.webp">','/','logo');
@@ -519,13 +520,37 @@ const pastShows = [
  ['Magic show','5Lr0YbC1u5U'],['Bubble show','1t0w2a7ahYA'],['Science show','5w9NtgihfUc'],
  ['Puppet show','zlxJGH4rAME'],['Juggling show','rHqJNFe2O9Q'],['Tanoura show','0_AumDfPmJw']
 ];
+function stageRecordings(shows) {
+ const embed = id => 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+ const watch = id => 'https://www.youtube.com/shorts/' + id;
+ const thumbnail = name => '/assets/stage-shows/' + idFor(name) + '.webp';
+ const [first, firstId] = shows[0];
+ return `<section id="on-the-park-stage" class="block stage-recordings"><div class="wrap stage-layout">
+  <div class="stage-programme"><div data-reveal><h2>On the park <em>stage.</em></h2>
+   <p>Watch six performances from our Al Quoz stage.</p></div>
+   <ul class="stage-films" aria-label="Recorded shows">${shows.map(([name, id]) =>
+    `<li><a href="${attr(embed(id))}" target="stage-player" aria-controls="stage-player" data-watch-url="${watch(id)}" referrerpolicy="strict-origin-when-cross-origin">
+     <img src="${thumbnail(name)}" width="64" height="64" loading="lazy" alt=""><span>${name}</span>${icon('play')}</a></li>`
+   ).join('')}</ul>
+  </div>
+  <figure class="stage-reel">
+   <div class="stage-screen">
+    <img class="stage-poster" src="${thumbnail(first)}" width="648" height="1152" loading="lazy" alt="">
+    <iframe id="stage-player" name="stage-player" title="Ready Set Go stage recordings" width="315" height="560"
+     allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <button type="button" class="stage-play" aria-label="Play ${first}" aria-controls="stage-player" hidden>${icon('play')}</button>
+   </div>
+   <figcaption hidden><strong aria-live="polite">${first}</strong>
+    <a href="${watch(firstId)}">Watch on YouTube ${icon('diag')}</a></figcaption>
+  </figure>
+ </div></section>`;
+}
 add('events','Kids’ Events, Camps & Shows in Dubai | Ready Set Go','See photos from past school holiday camps in Al Quoz, watch the park’s stage shows and ask about dates and fees for the next programme.',
  subhero('What’s on','Beyond the <em>playground.</em>','The park has hosted holiday camps, themed parties and family shows. Get the latest dates and session details directly from the events team.','events','Children gathered around a colourful play parachute','Ask about dates',mail+'?subject=Event%20dates')+
  section('Ask about themed events',gridNotes([['Glow Party','Ask about the next glow-themed session, its admission price and activities.'],['K-Pop','Contact the team for dates, timings and availability for the K-Pop event.']]),{label:'From the park’s event listings',action:textLink('Call for availability',phone)})+
  topics.camps+section('From past camps',gallery([['camp-crafts','Children doing crafts at a camp table','Creative sessions','Seasonal camps have included hands-on group activities.'],['sensory','A sensory play activity in the indoor jungle','Sensory play','The park’s event archive includes nature-inspired sensory sessions.']]),{theme:'sand',action:textLink('Read the toddler and sensory play guide',guideUrl('toddler-play'))})+
  section('Celebrations at <em>the park.</em>',gallery(eventAlbum),{id:'celebrations-at-the-park',label:'From the photo archive',theme:'event-album'})+
- section('On the park stage','<p class="stage-intro">Watch the park’s recordings of past performances on YouTube.</p><ul class="stage-films">'+
-   pastShows.map(([name,id])=>'<li>'+a(icon('play')+name+icon('diag'),'https://www.youtube.com/shorts/'+id)+'</li>').join('')+'</ul>')+
+ stageRecordings(pastShows)+
  topics.performances+faq('Planning an event visit',[['What should I ask before booking?','Confirm the date, start and finish times, age guidance, price and whether park admission is included.'],['Can I organise a private birthday instead?','Yes. See the '+a('birthday packages','/birthday/')+' for themed rooms and per-child prices.']]),'events');
 add('cafe','Jungle Café Menu, Kids’ Meals & Prices | Ready Set Go Dubai','Browse the Jungle Café menu in Al Quoz, Dubai. See AED prices for breakfast and coffee, lunch for two children, fresh juices and milkshakes.',
  subhero('Jungle Café','A break between <em>adventures.</em>','Take a seat for a family meal or stop for a coffee between play zones.','park-seating','Seating beside the play structures','Browse the full menu','#full-menu')+
@@ -572,7 +597,6 @@ function render(p,missing=false){
  const path='/'+(p.path?p.path+'/':''),url=domain+path;
  const guideDetail=p.path.startsWith('family-guides/');
  const web={'@type':p.path==='family-guides'?'CollectionPage':'WebPage','@id':url+'#page',url,name:p.title,description:p.desc,about:{'@id':location['@id']}};
- const attr=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
  const meta=attr(p.title),description=attr(p.desc);
  const pageNav=nav.replaceAll('href="'+path+'"','href="'+path+'" aria-current="page"');
  const guide=p.path && !missing ? sectionNavigation(p.body) : '';

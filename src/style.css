@@ -906,15 +906,47 @@ body[data-page=tickets] { --page-bg: #ffeca9; --page-accent: #934414; --page-lay
   border-radius: 7px 23px 5px 18px; box-shadow: 4px 5px 0 #b9cfb0;
 }
 .event-album figure:first-child img { aspect-ratio: 1.22; }
-.stage-intro { margin-block: -10px 17px; }
-.stage-films { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px 18px; }
-.stage-films a {
-  display: flex; gap: 12px; align-items: center; padding: 11px 4px;
-  text-decoration: none; font-weight: 700; border-bottom: 1px solid #b8c8a5;
+.stage-layout {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(230px, 1fr);
+  gap: clamp(32px, 6vw, 96px); align-items: center;
 }
-.stage-films a > .icon:first-child { width: 30px; height: 30px; border-radius: 50%; padding: 8px; background: #cee5cd; }
-.stage-films a > .icon:last-child { margin-left: auto; width: 15px; }
-.stage-films a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.stage-programme h2 em { color: #376d49; }
+.stage-programme p { max-width: 45ch; margin-top: 14px; color: var(--muted); }
+.stage-films {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px; margin-top: clamp(22px, 3vw, 40px);
+}
+.stage-films a {
+  display: grid; grid-template-columns: auto 1fr auto; gap: clamp(6px, .8vw, 12px); align-items: center;
+  height: 100%; padding: 7px 12px 7px 7px; border: 1px solid #c7d4b9; border-radius: 15px;
+  background: #f4f4e3; color: var(--ink); font-weight: 750; line-height: 1.2; text-decoration: none;
+}
+.stage-films a:hover { border-color: #658465; background: #e7efd9; }
+.stage-films a[aria-current] { border-color: var(--forest); background: var(--forest); color: #fffae7; }
+.stage-films img { width: clamp(34px, 3.4vw, 51px); height: clamp(39px, 3.8vw, 58px); object-fit: cover; border-radius: 8px; }
+.stage-films .icon { width: 14px; }
+.stage-films a[aria-current] .icon { color: var(--sun); }
+.stage-reel { width: min(100%, clamp(220px, 40svh, 328px)); justify-self: center; }
+.stage-screen {
+  position: relative; overflow: hidden; aspect-ratio: 9/16;
+  border: 3px solid var(--forest); border-radius: 18px; background: #0b201a;
+}
+.stage-screen > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage-screen img { object-fit: cover; }
+.stage-screen iframe { border: 0; }
+.stage-reel figcaption {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 4px 10px; padding: 12px 2px 0; font-size: 14px;
+}
+.stage-reel figcaption a { font-size: 12px; text-underline-offset: 3px; }
+.stage-reel figcaption .icon { width: 12px; height: 12px; }
+.stage-play { display: grid; place-items: center; border: 0; background: transparent; }
+.stage-play .icon {
+  width: 60px; height: 60px; padding: 14px; border-radius: 50%;
+  background: var(--sun); color: var(--ink); box-shadow: 0 2px 14px #122b20a6;
+}
+.stage-play:focus-visible { outline-offset: -5px; }
+.stage-play:focus-visible .icon { outline: 3px solid white; outline-offset: 3px; }
 
 @media (max-width: 900px) {
   .birthday-spread { grid-template-columns: minmax(150px, .7fr) minmax(0, 1fr); gap: 22px 7%; }
@@ -931,9 +963,17 @@ body[data-page=tickets] { --page-bg: #ffeca9; --page-accent: #934414; --page-lay
   .event-album figure:first-child { grid-column: 1 / -1; }
   .event-album figure:first-child img { aspect-ratio: 1.65; object-position: center 57%; }
   .event-album figure:nth-child(n+2) { margin-top: 0; }
-  .stage-films { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .stage-films { gap: 8px; }
+  .stage-reel { width: min(100%, clamp(215px, 38svh, 300px)); }
+}
+@media (max-height: 450px) and (orientation: landscape) {
+  .stage-reel { width: min(100%, 340px); }
+  .stage-screen { aspect-ratio: 4/3; }
 }
 @media (max-width: 520px) {
+  .stage-films a { grid-template-columns: auto 1fr; font-size: 15px; }
+  .stage-films .icon { display: none; }
   .birthday-spread { grid-template-columns: minmax(0, 1fr); }
   .birthday-inclusions { grid-row: 2; }
   .birthday-inclusions > div { padding-block: 10px; }
