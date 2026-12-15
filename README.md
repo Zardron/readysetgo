@@ -2,6 +2,8 @@
 
 ![The illustrated jungle homepage and four play zones](docs/homepage-preview.webp)
 
+[View the mobile homepage](docs/mobile-homepage-preview.webp)
+
 Run `npm run dev` with Node.js 20 or newer and open http://localhost:5173. Run `npm run build` to generate the production site in `dist/`. No package installation is required.
 
 The page content and local business data are in `src/build.mjs`. Styles and interactions are in `src/style.css` and `src/site.js`. Rebuild after editing.

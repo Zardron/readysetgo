@@ -18,7 +18,11 @@ function dismissOutsideNav(e) {
   if (!nav.contains(e.target) && !toggle.contains(e.target)) closeNav();
 }
 document.addEventListener('click', dismissOutsideNav);
-document.addEventListener('focusin', dismissOutsideNav);
+document.addEventListener('focusin', e => {
+  // Keep mobile links in place between pointer-down focus and the ensuing click.
+  if (nav.classList.contains('open') && nav.contains(e.target)) return;
+  dismissOutsideNav(e);
+});
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (dropdown.open) {

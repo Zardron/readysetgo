@@ -37,9 +37,9 @@ const zones=[
  ['Ready Set Glow','See your colours light up under the blacklights.','glow-room','Neon jungle drawings on the walls of the glow room','/ready-set-glow/']
 ];
 const exploreMenu = `<div class="explore-menu"><div class="explore-zones">${zones.map(([name,,file,,url])=>
-  a(`<img src="/assets/${file}-360.webp" width="52" height="42" loading="lazy" alt=""><span>${name}</span>`,url,'nav-zone')).join('')}</div>
+  a(`<img src="/assets/${file}-360.webp" width="182" height="78" loading="lazy" alt=""><span>${name}${icon('next')}</span>`,url,'nav-zone')).join('')}</div>
   <div class="explore-links">${a('All play zones','/play-zones/')}${a('About the park','/about-us/')}${a('Jungle Café','/cafe/')}</div></div>`;
-const nav = `<header class="masthead"><div class="wrap topbar">${logo}
+const nav = `<header class="masthead"><div class="topbar">${logo}
  <nav id="main-nav" aria-label="Main navigation">
   <details class="dropdown"><summary class="nav-item nav-explore">${icon('compass')}Explore the park ${icon('down')}</summary>${exploreMenu}</details>
   ${a(icon('cake')+'Birthday parties','/birthday/','nav-item nav-birthday')}
@@ -47,7 +47,7 @@ const nav = `<header class="masthead"><div class="wrap topbar">${logo}
   ${a(icon('pin')+'Plan your visit','/contact-us/','nav-item nav-visit')}
  </nav>
  <div class="nav-actions">
-  ${a('<span class="ticket-label">Tickets &amp; passes</span><span class="ticket-stub">'+icon('ticket')+'</span>','/tickets/','ticket-link')}
+  ${a('<span class="ticket-label">Tickets &amp; passes</span>'+icon('arrow'),'/tickets/','ticket-link')}
   <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation">${icon('menu')}${icon('close')}</button>
  </div>
  </div></header>`;
