@@ -2,21 +2,12 @@ import { aed, dayPass, groupPasses, memberships, skyRider } from './admission.mj
 
 export const guideUrl = (slug = '') => '/family-guides/' + (slug ? slug + '/' : '');
 
-export const partyRooms = [
-  ['Jungle', 'jungle-party', 'A projection screen framed by greenery in the Jungle room', 'The screen faces a floor surrounded by foliage, with bench seating along the sides. Ask about using the screen if you have a birthday slideshow.'],
-  ['Tropical', 'birthday', 'A long table with bright place settings beside a tropical mural', 'Palm murals and bright colours run alongside the long party table. A good room to shortlist if your child wants a jungle theme with a colourful lunch setting.'],
-  ['Underwater', 'underwater-party', 'Fish and sea creatures painted on the blue party-room walls', 'Sea creatures surround the room. Show this photo to children who would choose an ocean adventure over a jungle setting.'],
-  ['Jurassic Jungle', 'jurassic-party', 'Dinosaur and safari vehicle artwork around the Jurassic Jungle party table', 'Dinosaurs and a painted safari vehicle set the scene. The wall art gives dinosaur fans a ready-made backdrop for family photos.'],
-  ['Winter Wonderland', 'winter-party', 'Pale blue walls and a snowy window scene in Winter Wonderland', 'An icy palette and snowy window scene make this an indoor option for a winter-themed party at any time of year.'],
-  ['Wild Outdoor Party', 'outdoor-party', 'A party table on the lawn surrounded by trees', 'The table sits on a lawn among trees. Ask about shade at your party time and which indoor option is available if the weather changes.']
-];
-
 const play = 'Play at the park';
 const tickets = 'Tickets and repeat visits';
 const birthdays = 'Birthday planning';
 const groupThemes = { [play]: '', [tickets]: 'sand', [birthdays]: 'mint' };
 
-export function addFamilyGuides({ add, a, section, fieldNotes, subhero, gridNotes, priceTable, gallery, photo, textLink, icon, phone, book, waiver, partyRates, parkHours, parkTime }) {
+export function addFamilyGuides({ add, a, section, fieldNotes, subhero, gridNotes, priceTable, roomCards, photo, textLink, icon, phone, book, waiver, partyRates, parkHours, parkTime }) {
   const parkNumber = a('+971 4 229 9989', phone);
   const note = text => '<p class="table-note guide-note">' + text + '</p>';
   const dayCost = (children, taller) => (children - taller) * dayPass.short + taller * dayPass.tall;
@@ -216,14 +207,14 @@ export function addFamilyGuides({ add, a, section, fieldNotes, subhero, gridNote
       summary: 'Look inside all six settings and shortlist a room for your guest list.',
       image: 'jurassic-party', alt: 'A long birthday table beside dinosaur and safari murals in the Jurassic Jungle room',
       cta: ['See all six settings', '#look-inside-the-party-settings'],
-      body: section('Look inside the party settings', gallery(partyRooms.map(([name, file, alt, copy]) => [file, alt, name, copy]))) +
+      body: section('Look inside the party settings', roomCards()) +
         section('Shortlist a room for your guests', gridNotes([
           ['Start with two favourites', 'Show your child the photos and keep a second choice for your date. Ask which rooms are available at the time you hope to eat or cut the cake.'],
           ['Count adults as well', 'Tell the team how many children and adults you expect. Ask how the tables will be arranged, how many guests can sit together and where accompanying adults can stay.'],
           ['Check what will be set up', 'Use the pictures to describe the look you want. Ask which decorations and table settings come with your package and whether an extra setup charge applies.']
         ]), {theme: 'sand'}) +
         fieldNotes('An indoor birthday room or the outdoor lawn?', 'Five settings put guests inside a themed room. The Wild Outdoor Party setting puts the table on a lawn. Compare what everyone will be doing when the group comes together.', [
-          ['For a slideshow or seated show', 'The Jungle room photograph shows a projection screen facing the floor and benches. Give the team your slideshow format or performer’s space requirements and ask what equipment comes with your booking.'],
+          ['For a slideshow or seated show', 'The Jungle Room has an open floor and benches. Give the team your slideshow format or performer’s space requirements and ask what equipment comes with your booking.'],
           ['For an outdoor table and cake', 'Tell the hosts when you want to serve the meal and ask which part of the lawn will be shaded then. Agree where guests, gifts and cake could move if the weather changes before sharing the invitations.']
         ], {theme:'mint'}) +
         section('Pair the setting with a package', note('The room is one part of the birthday plan. Compare the ' + a('five package prices', '/birthday/#party-packages') + ' for your weekday or weekend, then decide whether to add a ' + a('show or craft station', guideUrl('birthday-party-extras')) + '. Include both room choices and the guest count when you send your date.'), {action: textLink('Enquire about a room', book)}) +
@@ -288,7 +279,7 @@ export function addFamilyGuides({ add, a, section, fieldNotes, subhero, gridNote
       fieldNotes('Planning a playdate or a hosted birthday?', 'Start with what you would like the children to do together. A group that wants to tour the play zones needs a different plan from one gathering around a birthday cake.', [
         ['For friends meeting on the play floor', 'Pick a first activity and a place to meet for food. The ' + a('indoor itinerary', guideUrl('indoor-play-itinerary')) + ' includes a route to follow, and the ' + a('café’s two-child lunch examples', '/cafe/#kids-cafe-lunch') + ' help families plan the meal.'],
         ['For a room and a hosted programme', 'Shortlist two ' + a('birthday rooms', guideUrl('birthday-party-rooms')) + ' with your child. Choose one shared activity or show, then give the birthday team the date and headcount so they can price the package and any ' + a('party extras', guideUrl('birthday-party-extras')) + '.']
-      ], {theme:'mint'}), 'park-families');
+      ], {theme:'mint'}), 'park-families', 'Family guides');
 
   for (const guide of guides) {
     const crumbs = a('Family guides', guideUrl()) + ' <span>/</span> ' + guide.name;

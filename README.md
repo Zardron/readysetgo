@@ -12,7 +12,7 @@ The page generator and local business data are in `src/build.mjs`. Visitor plann
 
 Serve the generated pages at the root of readysetgo.ae with directory indexes enabled. Set the hosting platform’s missing-page response to serve `404.html` with HTTP status 404. Keep the existing WordPress privacy policy and park waiver routes, including the waiver form’s submission backend, available on the same domain. The static build links to those existing services. If using a staging domain, keep staging out of search indexes.
 
-The birthday CTA uses the park’s existing birthday enquiry form. The general admission page lists prices and links to the park by phone. The opening-hours card and local business structured data share the weekly schedule in `src/build.mjs`.
+The birthday page links to the park’s enquiry form. Each setting in `src/party-rooms.mjs` has a detail page with venue photos and a WhatsApp link that fills in the setting name. The general admission page lists prices and links to the park by phone. The opening-hours card and local business structured data share the weekly schedule in `src/build.mjs`.
 
 ## Audit and media
 

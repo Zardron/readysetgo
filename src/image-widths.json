@@ -27,5 +27,17 @@
   "underwater-party": 1440,
   "winter-party": 1440,
   "outdoor-party": 844,
-  "jurassic-party": 1125
+  "jurassic-party": 1125,
+  "party-rooms/jungle-table": 1200,
+  "party-rooms/jungle-cake": 810,
+  "party-rooms/tropical-benches": 1200,
+  "party-rooms/tropical-cake": 810,
+  "party-rooms/underwater-reef": 1200,
+  "party-rooms/underwater-ceiling": 810,
+  "party-rooms/jurassic-wall": 810,
+  "party-rooms/jurassic-triceratops": 810,
+  "party-rooms/winter-table": 1200,
+  "party-rooms/winter-chair": 1200,
+  "party-rooms/outdoor-mascots": 810,
+  "party-rooms/outdoor-table": 810
 }

@@ -1,7 +1,8 @@
 import { mkdir, writeFile, readFile, cp, copyFile } from 'node:fs/promises';
 import { aed, dayPass, groupPasses, memberships, siblingDiscountPercent, skyRider } from './admission.mjs';
 import { cafeMenu } from './cafe-menu.mjs';
-import { addFamilyGuides, guideUrl, partyRooms } from './family-guides.mjs';
+import { addFamilyGuides, guideUrl } from './family-guides.mjs';
+import { partyRooms } from './party-rooms.mjs';
 import { parkSections } from './park-sections.mjs';
 
 const domain='https://readysetgo.ae';
@@ -132,8 +133,8 @@ function sourceSet(file) {
  const candidates = file === 'jump' ? [360,720,960] : [360,720];
  return candidates.filter(w=>w<full).map(w=>'/assets/'+file+'-'+w+'.webp '+w+'w').concat('/assets/'+file+'.webp '+full+'w').join(', ');
 }
-function photo(file,alt,extra='',sizes='(max-width:760px) 90vw, 45vw'){
- return `<img src="/assets/${file}.webp" srcset="${sourceSet(file)}" sizes="${sizes}" alt="${alt}" width="880" height="580" loading="lazy" ${extra}>`;
+function photo(file,alt,extra='',sizes='(max-width:760px) 90vw, 45vw',[width,height]=[880,580]){
+ return `<img src="/assets/${file}.webp" srcset="${sourceSet(file)}" sizes="${sizes}" alt="${alt}" width="${width}" height="${height}" loading="lazy" ${extra}>`;
 }
 const kicker=(text)=>`<p class="kicker">${text}</p>`;
 const plain=text=>text.replace(/<[^>]+>/g,'');
@@ -173,6 +174,28 @@ function card(zone, index) {
 }
 const zoneCards = () => '<div class="cards" data-reveal-group>' + zones.map(card).join('') + '</div>';
 function gallery(data){return '<div class="gallery-grid" data-reveal-group>'+data.map(([file,alt,title,desc])=>`<figure>${photo(file,alt)}<figcaption><h3>${title}</h3>${desc?'<p>'+desc+'</p>':''}</figcaption></figure>`).join('')+'</div>';}
+const roomPath = room => 'birthday/' + room.slug;
+function roomCards() {
+ return `<ul class="gallery-grid room-cards" data-reveal-group>${partyRooms.map(room => `
+   <li><a class="room-card" href="/${roomPath(room)}/" aria-labelledby="${room.slug}-title ${room.slug}-action">
+     ${photo(room.cover, room.alt, '', '(max-width:500px) 90vw, (max-width:760px) 44vw, (max-width:1422px) 30vw, 416px')}
+     <div class="room-card-body"><h3 id="${room.slug}-title">${room.name}</h3><p>${room.summary}</p>
+       <span class="room-card-action" id="${room.slug}-action">View details ${icon('arrow')}</span>
+     </div>
+   </a></li>`).join('')}</ul>`;
+}
+function roomAlbum(room) {
+ const pictures = room.photos.map(({file, alt, caption, portrait}) => {
+   const sizes = portrait ? '(max-width:760px) 44vw, 30vw' : '(max-width:760px) 90vw, 42vw';
+   return `<figure class="${portrait ? 'portrait' : 'landscape'}">
+     ${photo('party-rooms/' + file, alt, '', sizes, portrait ? [810,1080] : [1200,800])}
+     <figcaption>${caption}</figcaption></figure>`;
+ }).join('');
+ return `<section id="setting-photos" class="block room-album"><div class="wrap room-album-layout">
+   <div class="room-album-copy" data-reveal><h2>${room.albumTitle}</h2><p>${room.albumIntro}</p></div>
+   <div class="room-photos" data-reveal-group>${pictures}</div>
+ </div></section>`;
+}
 function feature(label,title,desc,file,alt,cta,url,theme='mint'){
  return `<section id="${idFor(title)}" class="feature ${theme}">
   <div class="wrap feature-grid" data-reveal-group><div class="feature-copy">${kicker(label)}<h2>${title}</h2><p>${desc}</p>${btn(cta,url,'dark')}</div>
@@ -253,13 +276,11 @@ function chapterPanel(key, eyebrow, title, description, actions, extraTitle='') 
    <div class="canopy-air" aria-hidden="true"><i></i><i></i><i></i></div>
  </div>`;
 }
-function subhero(label,title,desc,file,alt,cta,url){
+function subhero(label,title,desc,file,alt,cta,url,chapter){
  const crumbs = `<span class="crumbs">${a('Home','/')} <span>/</span> ${label}</span>`;
- if (file === 'birthday' || file === 'glow-room') {
-   const party = file === 'birthday';
-   const headline = party ? 'Birthday <em>adventures!</em>' : 'Ready Set <em>Glow!</em>';
+ if (chapter) {
    return '<section class="story-stage sub-story">' +
-     chapterPanel(party ? 'party' : 'glow', crumbs, headline, desc, btn(cta,url,'dark')) + '</section>';
+     chapterPanel(chapter, crumbs, title, desc, btn(cta,url,'dark')) + '</section>';
  }
  return `<section class="subhero"><div class="wrap sub-grid">
   <div>${crumbs}<h1>${title}</h1><p>${desc}</p>${btn(cta,url,'dark')}</div>
@@ -406,13 +427,13 @@ const zoneContent=[
  {title:'Jungle <em>soft play.</em>',intro:'A maze of climbing frames, bridges and slides, with a new route to try each time your explorer reaches the top.',lead:'Through the climbing frames',images:[['soft-play',zones[0][3],'Explore the levels','Spot bridges and slides from the floor before choosing a route.'],['jungle-hangout','A child hanging from the climbing frame','Climb at your own pace','There are places to climb up, hang out and take another turn.']],plan:'A first lap around the jungle',action:textLink('Visiting with a toddler',guideUrl('toddler-play')),steps:[['Look for a starting point','Walk around the outside together and let your child point out a slide or bridge they want to reach.'],['Follow the route','Choose one stretch of the frame, then meet back at floor level before trying another.'],['Make time for a break','The Jungle Café is an option for lunch or a drink between climbs.']],qa:[['How is admission priced?','Day pass prices depend on height. Children 89 cm and below are AED 80, and children 90 cm and above are AED 169.'],['Is Sky Rider a separate activity?','Yes. It has separate ride prices and a minimum height of 107 cm.']],next:1},
  {title:'Trampoline <em>park.</em>',intro:'An interconnected floor of trampolines beside the jungle frames. Stop by for a first bounce or make it the main event of your day.',lead:'On the trampoline floor',images:[['bounce-floor','The linked red and black trampoline beds','Connected jump beds','See how the trampoline beds fit together across the floor.'],['jump','A jumper in the air at Ready Set Go','Room to bounce','Ask the floor team where your child should start.']],plan:'Before the first bounce',steps:[['Find the floor team','Check in with the team at the trampoline entrance for the current instructions.'],['Ask about equipment','Contact the park before your visit if you need details about footwear or suitability for your child.'],['Pick the next stop','Soft play offers climbing and slides. Role play gives children time to draw or dress up.']],qa:[['Can a grown-up leave a child at the park?','Each child needs an accompanying adult during the visit.'],['Where can we take a break?','The Jungle Café serves kids’ meals, breakfast and drinks.']],next:0},
  {title:'Role play <em>town.</em>',intro:'Trade the climbing frame for a fire engine, a police uniform or a paintbrush. Children can choose the part they want to play.',lead:'Around the town',images:[['fire-station','Miniature fire engine in the fire station','Fire station','Find the firetruck and imagine the next rescue.'],['police-station','Children’s police station play area','Police station','Use the props to act out a detective story.'],['role-play','Supplies at the role play art counter','Art studio','Choose a craft and pick your colours at the activity counter.']],plan:'At the craft tables',extra:salonMenu,action:textLink('Compare all craft prices',guideUrl('arts-and-crafts')),steps:[['Ceramic colouring','From AED 15. Pick a ceramic piece and choose the colours.'],['Canvas painting','From AED 20. Start with a blank canvas at the art table.'],['Plush making','Plush toys and plush bags each start at AED 30. Ask which materials are available that day.']],qa:[['Are all creative activities included in admission?','Some art and salon activities have their own prices. Confirm your selection at the activity counter.'],['Is there another creative room?','Ready Set Glow has blacklight artwork, games and music.']],next:3},
- {title:'Ready Set <em>Glow.</em>',intro:'Step into a blacklight room of glowing jungle art, neon colours and music. Ask the team what’s happening inside on your visit.',lead:'Under the blacklights',images:[['glow-art','Glowing jungle outlines on the walls','Neon jungle','See the animal outlines glow against the dark walls.'],['glow-table','Tables arranged inside the glow room','Creative space','Look for the activity tables beneath the blacklights.']],plan:'Choosing a glow-room visit',steps:[['Preview the setting','The photographs show the dim room and brightly lit artwork. Share them with your child before you go.'],['Check the activity','Ask the team which games or creative activities are available on the day.'],['Explore in daylight','The role play town offers a different setting for children who enjoy painting and making things.']],qa:[['Is the glow room the same as a Glow Party?','The room is a park play space. A themed event has its own date and booking details, which the events team can confirm.'],['Who can answer questions about the lighting or sound?','Call the park team on '+a('+971 4 229 9989',phone)+' before your visit to discuss your child’s preferences.']],next:2}
+ {chapter:'glow',title:'Ready Set <em>Glow!</em>',intro:'Step into a blacklight room of glowing jungle art, neon colours and music. Ask the team what’s happening inside on your visit.',lead:'Under the blacklights',images:[['glow-art','Glowing jungle outlines on the walls','Neon jungle','See the animal outlines glow against the dark walls.'],['glow-table','Tables arranged inside the glow room','Creative space','Look for the activity tables beneath the blacklights.']],plan:'Choosing a glow-room visit',steps:[['Preview the setting','The photographs show the dim room and brightly lit artwork. Share them with your child before you go.'],['Check the activity','Ask the team which games or creative activities are available on the day.'],['Explore in daylight','The role play town offers a different setting for children who enjoy painting and making things.']],qa:[['Is the glow room the same as a Glow Party?','The room is a park play space. A themed event has its own date and booking details, which the events team can confirm.'],['Who can answer questions about the lighting or sound?','Call the park team on '+a('+971 4 229 9989',phone)+' before your visit to discuss your child’s preferences.']],next:2}
 ];
 zones.forEach((z,i)=>{
  const d=zoneContent[i],next=zones[d.next];
  const path = z[4].slice(1,-1);
  add(path,z[0]+' in Dubai | Ready Set Go',d.intro,
- subhero('Play zones',d.title,d.intro,z[2],z[3],'View tickets','/tickets/')+
+ subhero('Play zones',d.title,d.intro,z[2],z[3],'View tickets','/tickets/',d.chapter)+
  section(d.lead,gallery(d.images),{label:'Inside this zone'})+topics[path].activity+
  section(d.plan,gridNotes(d.steps),{theme:'sand',action:d.action})+(d.extra || '')+topics[path].planning+faq('Before you visit',d.qa)+
  feature('Explore another zone',next[0],next[1],next[2],next[3],'Explore this zone',next[4]),z[2]);
@@ -499,18 +520,43 @@ const birthdayCoverage = `<section id="what-every-package-includes" class="block
   </div>
 </section>`;
 add('birthday','Kids’ Birthday Parties & Package Prices in Dubai | Ready Set Go','Compare six party settings and five birthday packages, estimate the cost per group and enquire about your preferred date in Al Quoz.',
- subhero('Birthday parties','Their day to <em>go wild.</em>','Pick a party room, compare the weekday and weekend rates, then send your date to the birthday team. Packages start at AED 150 per child.','birthday','Tropical party setting with balloons','Enquire about a party',book)+
- section('Choose a party setting',gallery(partyRooms.map(([name,file,alt])=>[file,alt,name,''])),{label:'Party rooms & settings',action:textLink('Compare the six settings',guideUrl('birthday-party-rooms'))})+
+ subhero('Birthday parties','Birthday <em>adventures!</em>','Pick a party room, compare the weekday and weekend rates, then send your date to the birthday team. Packages start at AED 150 per child.','birthday','Tropical party setting with balloons','Enquire about a party',book,'party')+
+ section('Choose a party setting',roomCards(),{label:'Party rooms & settings',action:textLink('Compare the six settings',guideUrl('birthday-party-rooms'))})+
  birthdayCoverage+
  section('Party packages',priceTable(['Per child','Mon – Thu','Fri – Sun','Package details'],partyRates.map(([name,weekday,weekend,,details])=>[name,aed(weekday),aed(weekend),details])),{action:textLink('Compare package inclusions','#birthday-package-inclusions')})+
  section('Estimate your <em>party budget.</em>',partyCalc,{id:'estimate-your-party-budget',theme:'party-budget',action:textLink('Compare package inclusions','#birthday-package-inclusions')})+
  topics.packageDetails+topics.partyMeal+section('Send a party enquiry',gridNotes([['Choose your date','The enquiry form asks when you would like to celebrate. Have a second date in mind if you are flexible.'],['Share your details','Enter the birthday child’s name and age, plus a phone number and email for the organiser.'],['Plan with the team','Ask about your chosen room, guest numbers, timings and any extra activities.']]),{action:textLink('Open enquiry form',book)})+
- faq('Party questions',[['Do rates change at the weekend?','Yes. Friday through Sunday use the weekend rates shown in the package table.'],['Which package includes arts and crafts?','VIP Exclusive lists a choice of ceramic painting, slime making or canvas painting. Ask about the activity schedule for your date.'],['Does an enquiry reserve my date?','The form sends a request to the party team. Contact the team to confirm the room and date.']]),'birthday');
+ faq('Party questions',[['Do rates change at the weekend?','Yes. Friday through Sunday use the weekend rates shown in the package table.'],['Which package includes arts and crafts?','VIP Exclusive lists a choice of ceramic painting, slime making or canvas painting. Ask about the activity schedule for your date.'],['Does an enquiry reserve my date?','The form sends a request to the party team. Contact the team to confirm the room and date.']]),'birthday','Birthday parties');
+
+for (const room of partyRooms) {
+ const message = `Hello Ready Set Go, I’m interested in the ${room.name} for a birthday. ${room.question}`;
+ const chat = whatsapp + '?text=' + encodeURIComponent(message);
+ const crumbs = a('Birthday parties', '/birthday/') + ' <span>/</span> ' + room.name;
+ const pricing = room.outdoor
+   ? `<h3>What to include in your quote</h3><p>Give the team your preferred outdoor location and guest count. Ask for the cost of the lawn setup, children’s meals, entertainers and any mascot appearance you’d like.</p>
+      <p>If you’re also considering an indoor room, you can ${a('compare the park’s indoor package prices','/birthday/#party-packages')}.</p>`
+   : `<h3>Indoor package rates per child</h3><p>Each package includes a private room, two entertainers, a kids’ meal and playtime after the party.</p>
+      ${priceTable(['Package','Mon – Thu','Fri – Sun'], partyRates.map(([name,weekday,weekend]) => [name,aed(weekday),aed(weekend)]), 'Indoor birthday package rates per child')}
+      <p>${a('Compare package inclusions','/birthday/#birthday-package-inclusions')} or ${a('estimate your group total','/birthday/#estimate-your-party-budget')}.</p>`;
+ const enquiry = section(room.outdoor ? 'Your outdoor party quote' : 'Package prices and availability',
+   `<div class="room-booking">
+     <div class="room-prices">${pricing}</div>
+     <div class="room-contact"><h3>Discuss the ${room.name}</h3>
+       <p>Share your preferred date, the birthday child’s age and how many children and adults are coming. The team can confirm availability, guest limits, timings and the final price.</p>
+       <div class="actions">${btn('Ask on WhatsApp', chat, 'dark', 'chat')}${textLink('Birthday enquiry form', book)}</div>
+     </div>
+   </div>`, {id: 'party-enquiry', theme: 'sand', action: textLink('Compare all six settings',guideUrl('birthday-party-rooms') + '#look-inside-the-party-settings')});
+ add(roomPath(room), room.title + ' | Ready Set Go', room.description,
+   subhero(crumbs,room.name,room.description,room.cover,room.alt,'Ask on WhatsApp',chat) +
+   roomAlbum(room) +
+   fieldNotes(room.planTitle,room.planIntro,room.notes,{id:'party-planning'}) +
+   enquiry, room.cover, room.name);
+}
 add('about-us','About the Ready Set Go Indoor Playground | Al Quoz, Dubai','Meet the indoor jungle playground in Al Quoz and explore its play spaces, family facilities, themed birthdays and café.',
  subhero('About us','A jungle in <em>Al Quoz.</em>','Ready Set Go brings climbing, jumping and imaginative play together in a jungle-themed warehouse on 4th Street.','park-families','Families gathered in the indoor jungle playground','Explore the zones','/play-zones/')+
  section('A look around',gallery([['soft-play',zones[0][3],'The play floor','Bridges, climbing routes and slides wind around the jungle.'],['mascots','Children greeting a Ready Set Go mascot','The jungle crew','Mascot appearances are part of the birthday packages.']]))+
  topics.parkStory+section('For the whole family',gridNotes([['Jungle Café','Kids’ meals, full breakfasts, fresh juices and coffee are on the menu.'],['Wi-Fi','The park lists Wi-Fi among its visitor facilities.'],['First aid room','The park has a first aid room. Speak to a team member if you need assistance.']]),{theme:'sand'})+
- feature('Celebrate together','A place for <em>parties.</em>','Party settings range from a tropical jungle to an underwater room. Each birthday package combines the celebration with time to explore.','underwater-party','Underwater-themed birthday room','See party rooms','/birthday/')+topics.characters+firstVisit,'park-families');
+ feature('Celebrate together','A place for <em>parties.</em>','Party settings range from a tropical jungle to an underwater room. Each birthday package combines the celebration with time to explore.','underwater-party','Underwater-themed birthday room','See party rooms','/birthday/#choose-a-party-setting')+topics.characters+firstVisit,'park-families');
 const eventAlbum = [
  ['fourth-anniversary','Guests and staff around the anniversary cake on a confetti-covered floor','Fourth anniversary','Families gathered around the cake to celebrate four years of Ready Set Go.'],
  ['national-day','Performers in a wooden boat on stage with a fishing net and UAE-coloured balloons','UAE National Day 2025','A boat and fishing net set the scene for a performance on the park stage.'],
@@ -562,7 +608,7 @@ add('contact-us','Plan Your Visit, Opening Hours & Directions | Ready Set Go Dub
  section('Contact the right team',rows([['Park reception',a('+971 4 229 9989',phone)],['Park mobile',a('+971 56 511 4800',mobile)],['WhatsApp',a('Message Ready Set Go ↗',whatsapp)],['Events and general enquiries',a('info@readysetgo.ae',mail)],['Birthday availability',a('Send your date to the party team ↗',book)]]))+
  section('At the park',gridNotes([['Time for lunch','Review the '+a('Jungle Café menu','/cafe/#full-menu')+' for meals, drinks and kids’ options.'],['Help during your visit','The team can direct you to the first aid room and answer questions about each play zone.'],['Things to do','Browse the '+a('play zone guide','/play-zones/')+' to choose where to start with your child.']]),{theme:'sand'})+
  topics.checkIn+faq('Before setting off',[['Can hours change?','Holidays and private bookings can affect hours. Call the park before visiting on those dates.'],['Can I check access arrangements in advance?','Call the park with questions about arrival, step-free access or specific requirements so the team can advise for your visit.']]),'park-exterior');
-addFamilyGuides({add,a,section,fieldNotes,subhero,gridNotes,priceTable,gallery,photo,textLink,icon,phone,book,waiver,partyRates,parkHours,parkTime});
+addFamilyGuides({add,a,section,fieldNotes,subhero,gridNotes,priceTable,roomCards,photo,textLink,icon,phone,book,waiver,partyRates,parkHours,parkTime});
 
 const location={'@type':'EntertainmentBusiness','@id':domain+'/#park',name:'Ready Set Go',url:domain+'/',image:domain+'/assets/soft-play.webp',telephone:'+97142299989',email:'info@readysetgo.ae',address:{'@type':'PostalAddress',streetAddress:'4th Street, Al Ghurair Warehouse Complex, Block D, Al Quoz Industrial Area 3',addressLocality:'Dubai',addressCountry:'AE'},hasMap:map,openingHoursSpecification:parkHours.map(({dayOfWeek,opens,closes})=>({'@type':'OpeningHoursSpecification',dayOfWeek,opens,closes})),sameAs:[instagram,facebook,youtube,tiktok]};
 // Warm a local HTML destination only after the browser detects intent to follow its link.
@@ -585,18 +631,22 @@ function sectionNavigation(body) {
 }
 function render(p,missing=false){
  const path='/'+(p.path?p.path+'/':''),url=domain+path;
- const guideDetail=p.path.startsWith('family-guides/');
  const web={'@type':p.path==='family-guides'?'CollectionPage':'WebPage','@id':url+'#page',url,name:p.title,description:p.desc,about:{'@id':location['@id']}};
  const meta=attr(p.title),description=attr(p.desc);
  const pageNav=nav.replaceAll('href="'+path+'"','href="'+path+'" aria-current="page"');
  const guide=p.path && !missing ? sectionNavigation(p.body) : '';
  const body=guide?p.body.replace('</section>','</section>'+guide):p.body;
- if(guideDetail) web.isPartOf={'@id':domain+guideUrl()+'#page'};
  const graph=[location,web];
  if(p.path && !missing) {
    const trail=[['Home',domain+'/']];
-   if(guideDetail) trail.push(['Family guides',domain+guideUrl()]);
-   const name=p.crumb || (p.path==='family-guides'?'Family guides':p.title.split('|')[0].trim());
+   const parentPath=p.path.split('/').slice(0,-1).join('/');
+   const parent=parentPath && pages.find(page=>page.path===parentPath);
+   if(parent) {
+     const parentUrl=domain+'/'+parent.path+'/';
+     web.isPartOf={'@id':parentUrl+'#page'};
+     trail.push([parent.crumb || parent.title.split('|')[0].trim(),parentUrl]);
+   }
+   const name=p.crumb || p.title.split('|')[0].trim();
    trail.push([name,url]);
    web.breadcrumb={'@id':url+'#breadcrumb'};
    graph.push({'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:trail.map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))});

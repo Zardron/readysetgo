@@ -825,6 +825,53 @@ body[data-page=tickets] { --page-bg: #ffeca9; --page-accent: #934414; --page-lay
 .gallery-grid img { aspect-ratio: 1.7; height: auto; border-radius: 26px 13px 26px 13px; border: 1px solid #24463129; }
 .gallery-grid figcaption { margin-top: 12px; }
 
+.room-cards { padding: 0; margin: 0; list-style: none; }
+.room-card {
+  display: flex; flex-direction: column; height: 100%; overflow: hidden;
+  color: var(--ink); text-decoration: none; background: #fffdf5;
+  border: 1px solid #bccbb2; border-radius: 24px 14px 24px 14px; box-shadow: 0 3px 0 #193d2911;
+}
+.room-card img { border: 0; border-radius: 0; }
+.room-card-body { display: flex; flex: 1; flex-direction: column; padding: clamp(16px,1.6vw,24px); }
+.room-card-body p { margin: 8px 0 18px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.room-card-action {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto;
+  padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 760;
+}
+.room-card-action .icon {
+  width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: #e2ebc5;
+}
+.room-card:is(:hover,:focus-visible) { border-color: var(--forest); background: #f5f7e8; }
+.room-card:is(:hover,:focus-visible) .room-card-action { text-decoration: underline; text-underline-offset: 3px; }
+.room-card:is(:hover,:focus-visible) .room-card-action .icon { background: var(--forest); color: white; }
+.room-album-layout { display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.65fr); gap: clamp(24px,5vw,76px); }
+.room-album-copy h2 { font-size: clamp(34px,3.8vw,60px); text-wrap: balance; }
+.room-album-copy p, .room-booking p { color: var(--muted); margin-top: 12px; max-width: 64ch; }
+.room-photos { display: flex; align-items: flex-start; gap: clamp(12px,1.5vw,22px); }
+.room-photos figure { flex: 2 1 0; min-width: 0; }
+.room-photos .portrait { flex-grow: 1; }
+.room-photos img { width: 100%; border-radius: 22px 12px 22px 12px; }
+.room-photos figcaption { color: var(--muted); margin-top: 9px; font-size: 14px; line-height: 1.45; }
+.room-booking { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(24px,5vw,76px); align-items: start; }
+.room-prices .table-scroll { margin-top: 18px; }
+.room-contact { background: var(--paper); padding: clamp(22px,3vw,36px); border: 1px solid #d4ccad; border-radius: 24px 14px 24px 14px; }
+.room-contact .actions { flex-wrap: wrap; gap: 12px 22px; margin-top: 20px; }
+body[data-page^="birthday/"] .crumbs { flex-wrap: wrap; }
+body[data-page^="birthday/"] .subhero h1 { font-size: clamp(43px,5vw,80px); text-wrap: balance; }
+body[data-page="birthday/tropical-room"], body[data-page="birthday/jurassic-jungle-room"] {
+  --page-bg: #ffe2c9; --page-layer: #dfa078; --page-accent: #934121;
+}
+body[data-page="birthday/underwater-room"], body[data-page="birthday/winter-wonderland-room"] {
+  --page-bg: #d9edf3; --page-layer: #8ebdca; --page-accent: #215d74;
+}
+@media (max-width: 48em) {
+  .room-album-layout, .room-booking { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 36em) {
+  .room-photos:has(.landscape) { display: grid; }
+  .room-photos .landscape + .portrait { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; align-items: center; }
+}
+
 /* A visitor's words alongside the practical details a parent looks for. */
 .family-visits { --surface: #faf4e2; }
 .family-spread, .salon-layout {
