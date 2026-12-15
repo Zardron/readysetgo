@@ -1,4 +1,5 @@
 const nav = document.querySelector('#main-nav');
+const masthead = nav.closest('.masthead');
 const toggle = document.querySelector('.menu-toggle');
 const dropdown = nav.querySelector('details');
 function closeNav() {
@@ -34,6 +35,38 @@ document.addEventListener('keydown', e => {
   }
 });
 matchMedia('(min-width:761px)').addEventListener('change', closeNav);
+
+function pageScrollY() {
+  const root = document.documentElement;
+  return Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
+}
+let navScrollOrigin = pageScrollY();
+function setNavHidden(hidden, y) {
+  masthead.classList.toggle('nav-hidden', hidden);
+  navScrollOrigin = y;
+}
+const revealNav = () => setNavHidden(false, pageScrollY());
+masthead.addEventListener('focusin', revealNav);
+masthead.addEventListener('click', revealNav);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) revealNav();
+});
+window.addEventListener('scroll', () => {
+  const y = pageScrollY();
+  const focused = document.activeElement;
+  if (y === 0 || dropdown.open || nav.classList.contains('open') ||
+      (masthead.contains(focused) && focused.matches(':focus-visible'))) {
+    setNavHidden(false, y);
+    return;
+  }
+
+  // Measure from the last high or low point so even slow, small scrolls accumulate.
+  const hidden = masthead.classList.contains('nav-hidden');
+  navScrollOrigin = hidden ? Math.max(navScrollOrigin, y) : Math.min(navScrollOrigin, y);
+  const shouldSwitch = hidden ? navScrollOrigin - y >= 6 : y - navScrollOrigin >= 14;
+  if (shouldSwitch) setNavHidden(!hidden, y);
+}, {passive:true});
+
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const story = document.querySelector('[data-story]');
 if (story) {
