@@ -192,25 +192,34 @@ if (film && typeof film.showModal === 'function') {
   });
 }
 const amount = new Intl.NumberFormat('en-AE', {maximumFractionDigits: 0});
+function childCount(input) {
+  const minimum = Number(input.min);
+  const value = input.valueAsNumber;
+  return Number.isFinite(value) ? Math.max(minimum, Math.trunc(value)) : minimum;
+}
+
 for (const form of document.querySelectorAll('[data-estimator]')) {
-  form.hidden = false;
+  const fields = form.elements;
+  const output = form.querySelector('output');
   function calculate() {
-    const output = form.querySelector('output');
-    if (!form.checkValidity()) {
-      output.value = 'Enter whole child counts';
-      return;
-    }
-    const values = new FormData(form);
     let total;
     if (form.dataset.estimator === 'tickets') {
-      total = 80 * Number(values.get('short')) + 169 * Number(values.get('tall'));
+      total = 80 * childCount(fields.short) + 169 * childCount(fields.tall);
     } else {
-      const prices = values.get('package').split(',').map(Number);
-      total = prices[Number(values.get('day'))] * Number(values.get('guests'));
+      const prices = fields.package.value.split(',').map(Number);
+      total = prices[Number(fields.day.value)] * childCount(fields.guests);
     }
-    output.value = Number.isSafeInteger(total) ? 'AED ' + amount.format(total) : 'Contact the park';
+    const estimate = Number.isSafeInteger(total) ? 'AED ' + amount.format(total) : 'Contact the park';
+    if (output.value !== estimate) output.value = estimate;
   }
+
   form.addEventListener('input', calculate);
+  form.addEventListener('change', ({target}) => {
+    // An empty field stays editable until the visitor commits the new count.
+    if (target.type === 'number') target.value = String(childCount(target));
+    calculate();
+  });
   form.addEventListener('submit', e => { e.preventDefault(); calculate(); });
   calculate();
+  form.hidden = false;
 }

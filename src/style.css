@@ -567,13 +567,13 @@ tbody th { font-weight: 750; }
 tbody tr:nth-child(even) { background: #f0f4df; }
 tr:last-child > * { border-bottom: 0; }
 .table-note { margin-top: 14px; }
-.estimator { display: grid; grid-template-columns: 1fr auto; gap: 18px 30px; align-items: center; background: #fffaf0; border: 1px solid #bed1ae; box-shadow: 4px 5px 0 #203f2815; border-radius: 20px; padding: 23px; }
+.estimator { display: grid; grid-template-columns: minmax(0, 1fr) clamp(13rem, 27%, 22rem); gap: 18px 30px; align-items: center; background: #fffaf0; border: 1px solid #bed1ae; box-shadow: 4px 5px 0 #203f2815; border-radius: 20px; padding: 23px; }
 .estimator-fields { display: flex; gap: 15px; flex-wrap: wrap; }
-.estimator label { flex: 1 1 140px; font-size: 14px; font-weight: 700; }
-.estimator input, .estimator select { display: block; width: 100%; margin-top: 6px; background: white; padding: 10px; border: 1px solid #96aa93; border-radius: 8px; }
+.estimator label { flex: 1 1 140px; min-width: 0; font-size: 14px; font-weight: 700; }
+.estimator input, .estimator select { display: block; width: 100%; margin-top: 6px; background: white; padding: 10px; border: 1px solid #96aa93; border-radius: 8px; font-size: 1rem; }
 .estimate-total { background: #dbedbe; border-left: 2px dashed #698e5c; padding: 14px 19px; border-radius: 2px 13px 13px 2px; }
 .estimate-total span { font-size: 13px; }
-.estimate-total output { display: block; font: 800 clamp(28px,3vw,44px)/1.1 var(--head); letter-spacing: -.04em; }
+.estimate-total output { display: block; font: 800 clamp(28px,3vw,44px)/1.1 var(--head); font-variant-numeric: tabular-nums; letter-spacing: -.04em; overflow-wrap: anywhere; }
 .estimator .small { grid-column: 1/-1; }
 .menu-links { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 10px 13px; }
 .menu-links a { width: 100%; justify-content: space-between; background: #edf2da; border-radius: 11px; padding: 13px 15px; }
@@ -714,7 +714,7 @@ dialog p { font-size: 13px; margin-top: 9px; }
   .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px; }
   .notes { gap: 14px; }
   .table-scroll th, .table-scroll td { padding: 12px; font-size: 14px; }
-  .estimator { grid-template-columns: 1fr; padding: 17px; }
+  .estimator { grid-template-columns: minmax(0, 1fr); padding: 17px; }
   .estimate-total { border-left: 0; border-top: 1px dashed #698e5c; border-radius: 9px; }
   .rows > div { gap: 10px; }
   .rows dd { max-width: 62%; }
