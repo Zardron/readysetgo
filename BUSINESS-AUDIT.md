@@ -86,8 +86,20 @@ The static build retains the principal existing public page paths, unique titles
 
 The local preview does not collect visitor analytics. A production review should establish a pre-launch baseline, confirm adult admission terms with the park, and verify that the waiver submission still reaches its existing backend.
 
-## Verification of the revised build
+## Verification of the initial 12-page build
 
 The mobile Lighthouse run against the local homepage returned **99/100 for performance, 100/100 for accessibility and 100/100 for SEO**. Simulated Largest Contentful Paint was 2.0 seconds, and Cumulative Layout Shift was zero. These are laboratory measurements of the local build. Production hosting, devices and network conditions affect real visits.
 
 All 12 pages were checked for horizontal overflow at nine widths from 320 to 1,920 pixels. The automated WCAG A/AA scan found no violations in the tested page states. Checks also covered internal links and fragments, page titles, headings, responsive image files, mobile navigation, reduced motion, both price estimators, all three illustrated scenes, browsing the photos, and opening, playing and closing the park film. No party enquiry or waiver was submitted.
+
+## Family guides added on 15 December 2026
+
+The build now contains 21 indexable pages. The original pages cover the venue, activities and booking information. A Family guides directory and eight linked guides address decisions families make before choosing a ticket or sending a birthday enquiry.
+
+Semrush estimated 210 monthly UAE searches for “toddler activities dubai”, 50 for “kids birthday party packages dubai” and 40 for “indoor activities for kids in dubai”. The toddler guide and indoor itinerary serve the first and third searches. The birthday packages page remains the price destination, with two guides for choosing a room and budgeting extras. [Semrush UAE keyword overview](https://www.semrush.com/analytics/keywordoverview/?db=ae&q=toddler%20activities%20dubai%3Bkids%20birthday%20party%20packages%20dubai%3Bindoor%20activities%20for%20kids%20in%20dubai)
+
+- **Play at the park.** A two-hour indoor itinerary, toddler visit guide, craft price guide and Sky Rider guide cover pacing, session availability, materials, ride eligibility and a family's likely spend. [Sensory class poster](https://readysetgo.ae/wp-content/uploads/2026/10/IMG_1622.jpg), [park craft prices](https://readysetgo.ae/role-play/), [Sky Rider rates](https://readysetgo.ae/wp-content/uploads/2026/10/IMG_1516.jpg), [combined entrance pass](https://readysetgo.ae/wp-content/uploads/2026/11/IMG_5602.jpg)
+- **Tickets and repeat visits.** Group comparisons use the number of children in each height band. Membership comparisons calculate the visits needed to cover each pass at the full child day rate. [Day rates](https://readysetgo.ae/wp-content/uploads/2026/10/IMG_1515.jpg), [group prices](https://readysetgo.ae/wp-content/uploads/2026/10/IMG_2100.png), [membership prices](https://readysetgo.ae/wp-content/uploads/2026/10/IMG_1628.jpg)
+- **Birthday planning.** Six venue photos help parents shortlist a setting. The extras guide compares optional shows, stations and cake-time activities with package inclusions. [Park birthday rooms and packages](https://readysetgo.ae/birthday/), [entertainment options](https://readysetgo.ae/wp-content/uploads/2025/01/Shows-1024x576.png), [activity stations](https://readysetgo.ae/wp-content/uploads/2025/01/Stations-1024x576.png)
+
+The directory is reachable from the main navigation and footer. Each guide has a direct link from a relevant original page, an individual search title and description, a canonical URL, a three-level breadcrumb and a sitemap entry.

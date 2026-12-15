@@ -204,7 +204,10 @@ for (const form of document.querySelectorAll('[data-estimator]')) {
   function calculate() {
     let total;
     if (form.dataset.estimator === 'tickets') {
-      total = 80 * childCount(fields.short) + 169 * childCount(fields.tall);
+      // Older cached pages predate the price attributes and use the original day rates.
+      const shortRate = Number(fields.short.dataset.price ?? 80);
+      const tallRate = Number(fields.tall.dataset.price ?? 169);
+      total = shortRate * childCount(fields.short) + tallRate * childCount(fields.tall);
     } else {
       const prices = fields.package.value.split(',').map(Number);
       total = prices[Number(fields.day.value)] * childCount(fields.guests);
