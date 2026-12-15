@@ -11,11 +11,14 @@ toggle.addEventListener('click', () => {
   const open = nav.classList.toggle('open');
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  if (open) dropdown.querySelector('summary').focus({ preventScroll: true });
 });
-document.addEventListener('click', e => {
+function dismissOutsideNav(e) {
   if (!dropdown.contains(e.target)) dropdown.open = false;
   if (!nav.contains(e.target) && !toggle.contains(e.target)) closeNav();
-});
+}
+document.addEventListener('click', dismissOutsideNav);
+document.addEventListener('focusin', dismissOutsideNav);
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (dropdown.open) {

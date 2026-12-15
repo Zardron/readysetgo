@@ -40,9 +40,16 @@ const exploreMenu = `<div class="explore-menu"><div class="explore-zones">${zone
   a(`<img src="/assets/${file}-360.webp" width="52" height="42" loading="lazy" alt=""><span>${name}</span>`,url,'nav-zone')).join('')}</div>
   <div class="explore-links">${a('All play zones','/play-zones/')}${a('About the park','/about-us/')}${a('Jungle Café','/cafe/')}</div></div>`;
 const nav = `<header class="masthead"><div class="wrap topbar">${logo}
- <nav id="main-nav" aria-label="Main navigation"><details class="dropdown"><summary>Explore the park ${icon('down')}</summary>${exploreMenu}</details>
- ${a('Birthday parties','/birthday/')}${a('What’s on','/events/')}${a('Plan your visit','/contact-us/')}</nav>
- <div class="nav-actions">${btn('Tickets & passes','/tickets/','primary','ticket')}<button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation">${icon('menu')}</button></div>
+ <nav id="main-nav" aria-label="Main navigation">
+  <details class="dropdown"><summary class="nav-item nav-explore">${icon('compass')}Explore the park ${icon('down')}</summary>${exploreMenu}</details>
+  ${a(icon('cake')+'Birthday parties','/birthday/','nav-item nav-birthday')}
+  ${a(icon('spark')+'What’s on','/events/','nav-item nav-events')}
+  ${a(icon('pin')+'Plan your visit','/contact-us/','nav-item nav-visit')}
+ </nav>
+ <div class="nav-actions">
+  ${a('<span class="ticket-label">Tickets &amp; passes</span><span class="ticket-stub">'+icon('ticket')+'</span>','/tickets/','ticket-link')}
+  <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open navigation">${icon('menu')}${icon('close')}</button>
+ </div>
  </div></header>`;
 const phone='tel:+97142299989';
 const waiver=domain+'/rsg-park-waiver/';
@@ -284,7 +291,7 @@ function render(p,missing=false){
  const graph=[location,web];
  if(p.path && !missing) graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:domain+'/'},{'@type':'ListItem',position:2,name:p.title.split('|')[0].trim(),item:url}]});
  return `<!doctype html>
-<html lang="en-AE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${meta}</title><meta name="description" content="${p.desc}"><meta name="theme-color" content="#fff5db">${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}<meta property="og:type" content="website"><meta property="og:site_name" content="Ready Set Go Dubai"><meta property="og:title" content="${meta}"><meta property="og:description" content="${p.desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}/assets/${p.image || "trampolines"}.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/logo.webp"><link rel="preload" href="/assets/grandstander.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script>${missing?'':'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph})+'</script>'}</head><body data-page="${p.path || 'home'}"><a class="skip" href="#main">Skip to content</a>${pageNav}<main id="main">${body}</main>${footer}</body></html>`;
+<html lang="en-AE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${meta}</title><meta name="description" content="${p.desc}"><meta name="theme-color" content="#143f30">${missing?'<meta name="robots" content="noindex">':`<link rel="canonical" href="${url}">`}<meta property="og:type" content="website"><meta property="og:site_name" content="Ready Set Go Dubai"><meta property="og:title" content="${meta}"><meta property="og:description" content="${p.desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${domain}/assets/${p.image || "trampolines"}.webp"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/logo.webp"><link rel="preload" href="/assets/grandstander.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script>${missing?'':'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph})+'</script>'}</head><body data-page="${p.path || 'home'}"><a class="skip" href="#main">Skip to content</a>${pageNav}<main id="main">${body}</main>${footer}</body></html>`;
 }
 await mkdir('dist',{recursive:true});
 await cp('assets','dist/assets',{recursive:true});
