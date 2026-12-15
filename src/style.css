@@ -45,6 +45,7 @@
   --nav-top: clamp(16px, 1.55vw, 24px);
   --nav-height: 62px;
   --nav-clearance: calc(var(--nav-top) + var(--nav-height) + 16px);
+  --hero-height: clamp(35rem, calc(18rem + 25vw), 43rem);
   scroll-padding-block-start: var(--nav-clearance);
   scroll-behavior: smooth;
 }
@@ -182,6 +183,8 @@ summary::-webkit-details-marker { display: none; }
 
 /* Responsive illustrated chapters. Inactive art lives in inert HTML templates. */
 .chapter-panel, .subhero, body[data-page="404"] #main { padding-block-start: var(--nav-clearance); }
+/* The shared height includes the floating navigation and can grow with enlarged text. */
+.chapter-panel, .subhero { display: grid; min-height: var(--hero-height); }
 .story-stage { position: relative; isolation: isolate; }
 .chapter-panel {
   --sky: #ffecaf; --chapter-ink: #143f2c; --chapter-em: #b63f1f;
@@ -196,10 +199,10 @@ summary::-webkit-details-marker { display: none; }
   transition: transform .45s ease-out;
 }
 .chapter-inner {
-  display: flex; align-items: center; min-height: clamp(480px, 39.4vw, 640px);
-  padding-block: clamp(45px, 4.2vw, 70px) clamp(68px, 5.5vw, 91px);
+  display: flex; align-items: center;
+  padding-block: clamp(22px, 2.3vw, 38px) clamp(40px, 3.6vw, 60px);
 }
-.chapter-copy { width: min(46%, 615px); position: relative; z-index: 1; }
+.chapter-copy { width: min(47%, 43rem); container-type: inline-size; position: relative; z-index: 1; }
 .chapter-eyebrow {
   display: flex; align-items: center; gap: 7px; width: fit-content;
   font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase;
@@ -207,7 +210,7 @@ summary::-webkit-details-marker { display: none; }
 .chapter-eyebrow > .icon { width: 16px; height: 16px; }
 .chapter-copy h1 {
   margin: 20px 0 17px;
-  font: 800 clamp(68px, 6.85vw, 111px)/.99 var(--display); letter-spacing: -.046em;
+  font: 800 clamp(68px, 16.4cqi, 111px)/.99 var(--display); letter-spacing: -.046em;
   animation: headline-arrive .58s cubic-bezier(.18,.72,.2,1) both;
 }
 .chapter-copy h1 em {
@@ -282,9 +285,10 @@ summary::-webkit-details-marker { display: none; }
   }
 }
 .facts + .block, .page-links + :is(.block, .visit) { --edge-height: clamp(8px, 1.15vw, 18px); }
+.facts, .page-links { --edge-height: clamp(18px, 2.7vw, 40px); }
 
 /* Visitor shortcuts and the photo trail. */
-.facts { --surface: var(--forest); --edge-height: clamp(20px, 3.1vw, 44px); color: #fff6dd; padding-bottom: 7px; }
+.facts { --surface: var(--forest); color: #fff6dd; padding-bottom: 7px; }
 .facts-grid { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 20px; }
 .facts-grid a { display: flex; align-items: center; gap: 12px; padding-left: clamp(12px,2vw,29px); border-left: 1px dashed #b9d0a168; }
 .facts-grid a:first-child { border: 0; padding-left: 0; }
@@ -576,7 +580,7 @@ body[data-page=tickets] { --page-bg: #ffeca9; --page-accent: #934414; --page-lay
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: radial-gradient(ellipse at 87% 150%, transparent 0 37%, #ffffff6a 37.2% 37.6%, transparent 37.9% 42%, #ffffff4f 42.2% 42.6%, transparent 42.9% 47%, #ffffff5c 47.2% 47.6%, transparent 47.9%);
 }
-.sub-grid { padding-block: clamp(35px,3.8vw,64px); }
+.sub-grid { padding-block: clamp(22px, 2.25vw, 32px) clamp(30px, 3vw, 42px); }
 .crumbs { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 660; letter-spacing: 0; text-transform: none; }
 .crumbs > span { opacity: .65; }
 .subhero h1 { font-size: clamp(52px,5.8vw,92px); margin-top: 15px; }
@@ -584,11 +588,12 @@ body[data-page=tickets] { --page-bg: #ffeca9; --page-accent: #934414; --page-lay
 .field-photo { height: clamp(258px,24vw,380px); }
 .field-photo::before { content: ""; position: absolute; z-index: -1; inset: 2px -3px -6px 0; border-radius: 24px 65px 26px 48px; transform: rotate(3deg); background: var(--page-layer); }
 .field-photo img { border: 5px solid #fff9e8; border-radius: 55px 24px 62px 26px; }
-.sub-story .chapter-inner { min-height: clamp(455px,34vw,565px); }
+.field-photo img:is([src$="/trike-track.webp"], [src$="/mascots.webp"]) { object-position: center 12%; }
+.field-photo img:is([src$="/sensory.webp"], [src$="/jungle-hangout.webp"]) { object-position: center 65%; }
 .sub-story .chapter-copy h1 { font-size: clamp(66px,6vw,99px); }
 .sub-story .chapter-desc { max-width: 440px; font-size: 17px; }
 .page-links {
-  --surface: #234b3b; --edge-height: clamp(17px, 2.6vw, 40px);
+  --surface: #234b3b;
   padding-bottom: clamp(7px, 1.05vw, 14px); color: #fffae9;
 }
 .page-links .wrap { display: flex; align-items: center; gap: 17px; padding-block: 12px; flex-wrap: wrap; font-size: 13px; }
@@ -952,7 +957,6 @@ dialog p { font-size: 13px; margin-top: 9px; }
   .topbar .logo img { width: 51px; }
   .ticket-link { gap: 8px; font-size: 14px; padding-left: 14px; }
   .logo img { width: 59px; }
-  .chapter-inner { min-height: 450px; }
   .chapter-copy { width: 48%; }
   .chapter-copy h1 { font-size: clamp(58px,6.9vw,75px); }
   .actions { gap: 12px; }
@@ -969,7 +973,10 @@ dialog p { font-size: 13px; margin-top: 9px; }
   .page-links .wrap { gap: 12px; }
 }
 @media (max-width:760px) {
-  :root { --nav-top: 13px; --nav-height: 53px; }
+  :root {
+    --nav-top: 13px; --nav-height: 53px;
+    --hero-height: clamp(41rem, calc(32rem + 28vw), 45rem);
+  }
   .topbar { gap: 10px; padding-right: 5px; }
   .logo img { width: 55px; }
   .topbar .logo { width: 62px; height: 62px; }
@@ -1011,16 +1018,14 @@ dialog p { font-size: 13px; margin-top: 9px; }
   .nav-zone span { padding: 7px; }
   .explore-links { margin-top: 6px; }
   .explore-links a { font-size: 12px; }
-  .story-stage { --art-height: clamp(279px, 65vw, 350px); }
-  .chapter-panel { padding-block-start: 0; }
+  .story-stage { --art-height: calc(var(--hero-height) - 25rem); }
+  .chapter-panel { grid-template-rows: var(--art-height) 1fr; padding-block-start: 0; }
   .chapter-art {
     display: block; position: relative; inset: auto; height: var(--art-height);
     mask-image: linear-gradient(to bottom, #000 76%, transparent);
   }
   .chapter-art img { object-position: 57% top; transform: none; }
-  .chapter-inner, .sub-story .chapter-inner {
-    min-height: 0; padding-block: 8px 26px; display: block;
-  }
+  .chapter-inner { padding-block: 14px 30px; }
   .story-stage[data-story] .chapter-inner { padding-top: 20px; }
   .chapter-copy { width: 100%; max-width: 570px; }
   .chapter-eyebrow { font-size: 10px; }
@@ -1042,7 +1047,7 @@ dialog p { font-size: 13px; margin-top: 9px; }
   .block, .feature { padding-block: 40px clamp(46px, 8vw, 61px); }
   .section-heading { align-items: start; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
   .section-heading > .text-link { margin: 0; }
-  .feature-grid, .sub-grid, .faq .wrap { grid-template-columns: 1fr; gap: 23px; }
+  .feature-grid, .faq .wrap { grid-template-columns: 1fr; gap: 23px; }
   .feature-grid { gap: 28px; }
   .feature-copy p:not(.kicker), .sub-grid p { margin: 13px 0 19px; }
   .feature-picture > img { aspect-ratio: 1.9; }
@@ -1053,9 +1058,12 @@ dialog p { font-size: 13px; margin-top: 9px; }
   .pass-ticket > p:not(.pass-price) { grid-column: 1/-1; margin: 12px 0 15px; }
   .pass-stub { grid-column: 1/-1; margin-inline: -20px; padding: 10px 20px; }
   .subhero h1 { font-size: clamp(49px,9vw,65px); }
-  .sub-grid { padding-block: 26px 32px; }
-  .field-photo { height: clamp(195px,43vw,294px); width: 96%; }
-  .field-photo img { border-width: 4px; }
+  .sub-grid {
+    display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+    gap: clamp(14px, 3vw, 22px); padding-block: 12px clamp(27px, 4.4vw, 34px);
+  }
+  .field-photo { flex: 1 0 7.5rem; height: auto; max-height: clamp(14rem, 45vw, 19rem); width: 96%; }
+  .field-photo img { position: absolute; inset: 0; border-width: 4px; }
   .page-links .wrap { width: 100%; flex-wrap: nowrap; overflow-x: auto; padding: 11px 5%; gap: 15px; white-space: nowrap; }
   .gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px; }
   .notes { gap: 14px; }
