@@ -6,7 +6,7 @@
 
 Run `npm run dev` with Node.js 20 or newer and open http://localhost:5173. Run `npm run build` to generate the production site in `dist/`. No package installation is required.
 
-The page generator and local business data are in `src/build.mjs`. The family guides are in `src/family-guides.mjs`. Their admission comparisons and the ticket estimator use prices from `src/admission.mjs`. Styles and interactions are in `src/style.css` and `src/site.js`. Rebuild after editing.
+The page generator and local business data are in `src/build.mjs`. The family guides are in `src/family-guides.mjs`. Their admission comparisons and the ticket estimator use prices from `src/admission.mjs`. The Jungle Café dishes and prices are in `src/cafe-menu.mjs`. Styles and interactions are in `src/style.css` and `src/site.js`. Rebuild after editing.
 
 ## Publishing
 

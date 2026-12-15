@@ -51,7 +51,7 @@ In the eight UAE organic results sampled for the existing domain, Semrush report
 | High | The original homepage and contact page listed different Saturday opening times. [Homepage](https://readysetgo.ae/) · [Contact page](https://readysetgo.ae/contact-us/) | Updated the hours card and local business structured data with the confirmed Friday and Saturday hours of 10:00 AM to 10:00 PM. |
 | Medium | The former postcard hero showed one play moment. A moving strip repeated the navigation. | Visitors can switch between three illustrated experiences. The park tour opens a film and venue photo gallery. Shortcuts lead to prices, hours, birthdays and directions. |
 | Medium | The first zone directory had two sections. The four zone pages each had three, including the shared hours block. | Added photographs, planning details, zone-specific questions and a next activity on each detail page. |
-| Medium | The former café page asked visitors to open one menu image at a time. | Added priced kids’ meals, breakfast, pizza and coffee selections as readable HTML. Full menu artwork is still accessible by category. [Café menu](https://readysetgo.ae/cafe/) |
+| Medium | The former café page asked visitors to open one menu image at a time. | Each category now opens its dishes, descriptions and AED prices within the café page. [Café menu](https://readysetgo.ae/cafe/) |
 | Medium | An event archive can look like a current timetable. | Event enquiries and past programmes have separate sections. No dated session or bookable inventory is inferred from an old poster. [Park events](https://readysetgo.ae/events/) |
 
 ## Page-by-page delivery
@@ -70,7 +70,7 @@ Counts use sections inside the main content, including the hero and any opening-
 | Birthdays | 4 → 8 | Common inclusions, tier differences, interactive budget, enquiry guidance and FAQ |
 | About | 3 → 6 | Park and mascot photos, parent facilities and party settings |
 | Events | 3 → 6 | Themed-event enquiries, camp photos, past stage programmes and booking questions |
-| Café | 3 → 6 | Text menu highlights, prices, full menu index and dietary enquiry route |
+| Café | 3 → 3 | Full HTML menu with direct category links, prices and café questions |
 | Plan your visit | 3 → 6 | Exterior photo, first-visit steps and contacts by enquiry type |
 
 ## Launch and measurement
@@ -130,7 +130,7 @@ The rebuild uses three small, locally hosted shapes. The brush has broken stroke
 
 - **Tickets and memberships.** The first-party height bands, day rates, group sizes, memberships and Sky Rider options already have HTML prices and calculators or worked examples in the rebuild. The revised ticket page uses the new section cuts between those decisions. [Original tickets page](https://readysetgo.ae/tickets/)
 - **About and trampolines.** The About page repeats the family facilities and testimonials. The trampoline feature describes interconnected beds. Existing activity photos, descriptions and first-visit guidance already cover that floor. The About and Trampoline pages both receive the new layouts at their section boundaries. [About the park](https://readysetgo.ae/about-us/) · [Trampoline floor](https://readysetgo.ae/trampoline/)
-- **Café.** The original groups menu artwork by course. Seven of its eleven kids’ meals and the cold-drink prices were available only inside pictures in the rebuild. The café now lists every kids’ meal with its price and sides or sauce, plus prices for juices, smoothies and shakes. All 13 illustrated menu sheets are still available. [Kids’ menu](https://readysetgo.ae/wp-content/uploads/2026/08/Kids-Meal-724x1024.jpg) · [Juices and smoothies](https://readysetgo.ae/wp-content/uploads/2026/08/Fresh-Juics-724x1024.jpg) · [Milkshakes](https://readysetgo.ae/wp-content/uploads/2026/08/Milkshakes-724x1024.jpg)
+- **Café.** The full menu draws on all 13 venue sheets. The two mains sheets share one category. Smoothies and bottled drinks each have a category of their own. Kids’ meals include the sides and pasta choices listed by the café. [Original kids’ menu](https://readysetgo.ae/wp-content/uploads/2026/08/Kids-Meal-724x1024.jpg) · [Original juices and smoothies](https://readysetgo.ae/wp-content/uploads/2026/08/Fresh-Juics-724x1024.jpg) · [Original milkshakes](https://readysetgo.ae/wp-content/uploads/2026/08/Milkshakes-724x1024.jpg)
 - **Waiver, privacy and hours.** The waiver submits to the venue’s existing service, and the privacy page is the operator’s policy. Both stay linked at their original addresses. The displayed timetable and business structured data use the operator-confirmed hours, including 10:00 AM to 10:00 PM on both Friday and Saturday. [Park waiver](https://readysetgo.ae/rsg-park-waiver/) · [Privacy policy](https://readysetgo.ae/privacy-policy/) · [Original homepage timetable](https://readysetgo.ae/)
 
 ### Verification of the revised layout

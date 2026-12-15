@@ -890,18 +890,6 @@ body[data-page=tickets] { --page-bg: #ffeca9; --page-accent: #934414; --page-lay
 .stage-films a > .icon:last-child { margin-left: auto; width: 15px; }
 .stage-films a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.kids-menu-spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 44px); align-items: start; }
-.kids-menu-spread article {
-  padding: clamp(19px, 2vw, 32px); background: #fcf2d4; border: 1px solid #ded2ad;
-  border-radius: 6px 25px 6px 20px; box-shadow: 4px 5px 0 #eae0bc;
-}
-.kids-menu-spread article:nth-child(2) { background: #e5efdd; border-color: #c4d4b5; box-shadow: 4px 5px 0 #d7e3cc; }
-.kids-menu-spread h3 { font-family: var(--display); margin-bottom: 9px; }
-.kids-menu-spread dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 9px; }
-.kids-menu-spread dl > div + div { border-top: 1px dashed #adb390; }
-.kids-menu-spread dt span { display: block; color: var(--muted); font-size: 14px; }
-.kids-menu-spread dd { flex: none; font-variant-numeric: tabular-nums; font-weight: 750; }
-
 @media (max-width: 900px) {
   .birthday-spread { grid-template-columns: minmax(150px, .7fr) minmax(0, 1fr); gap: 22px 7%; }
   .birthday-intro { grid-column: 1 / -1; }
@@ -910,7 +898,7 @@ body[data-page=tickets] { --page-bg: #ffeca9; --page-accent: #934414; --page-lay
   .birthday-film { max-width: 210px; justify-self: center; }
 }
 @media (max-width: 700px) {
-  .family-spread, .salon-layout, .kids-menu-spread { grid-template-columns: minmax(0, 1fr); gap: 27px; }
+  .family-spread, .salon-layout { grid-template-columns: minmax(0, 1fr); gap: 27px; }
   .salon-photo { order: 1; max-width: 500px; }
   .family-quote h2 { max-width: none; }
   .event-album .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1125,10 +1113,88 @@ body[data-page^="family-guides/birthday-"] {
   .package-choice input:checked + .package-face .package-check::after { border-color: Highlight; }
   .party-planner input[type="radio"]:focus + span { outline: 3px solid Highlight; outline-offset: 2px; }
 }
-.menu-links { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 10px 13px; }
-.menu-links a { width: 100%; justify-content: space-between; background: #edf2da; border-radius: 11px; padding: 13px 15px; }
-.menu-links a:nth-child(3n+2) { background: #ffe5c4; }
-.menu-links a:nth-child(3n) { background: #e3eddf; }
+/* Each category has a real fragment URL and a menu printed in the document. */
+.cafe-menu-section { --surface: #fbf5e5; }
+.cafe-menu { display: grid; grid-template-columns: clamp(260px, 23vw, 325px) minmax(0, 1fr); align-items: start; gap: clamp(20px, 3vw, 44px); }
+.cafe-index {
+  min-width: 0; background: #e1ecd7; border: 1px solid #afc4aa;
+  border-radius: 16px 16px 16px 5px; box-shadow: 2px 4px 0 #a4b69544;
+}
+.cafe-index summary {
+  display: flex; align-items: center; gap: 10px; padding: 13px 17px; min-height: 50px;
+  border-radius: 15px 15px 15px 4px; color: #fff8df; background: #164832;
+  font: 750 18px/1.25 var(--head);
+}
+.cafe-index details[open] summary { border-radius: 15px 15px 0 0; }
+.cafe-index summary > .icon:first-child { color: #ffdb7b; }
+.cafe-index summary > .icon:last-child { width: 17px; height: 17px; margin-left: auto; }
+.cafe-index details[open] summary > .icon:last-child { transform: rotate(180deg); }
+.menu-index-list { padding: 15px 13px; }
+.menu-index-group + .menu-index-group { margin-top: 12px; border-top: 1px dashed #98b294; padding-top: 12px; }
+.menu-index-group h3 { margin: 0 5px 5px; color: #3f6049; font: 750 13px/1.35 var(--head); letter-spacing: .04em; }
+.menu-index-group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; padding: 0; margin: 0; list-style: none; }
+.menu-index-group a {
+  display: flex; align-items: center; min-height: 44px; padding: 5px 9px;
+  border-radius: 7px; font: 650 14px/1.3 var(--head); color: #244a34; text-decoration: none;
+}
+.menu-index-group a:hover { background: #f5f7df; text-decoration: underline; text-underline-offset: 3px; }
+.menu-index-group a[aria-current="location"] { background: #24523c; color: #fff9e9; }
+.cafe-menu-pages { min-width: 0; container: cafe-sheet / inline-size; }
+.cafe-menu-page {
+  background: #fffdf5; border: 1px solid #cfc5a3; border-radius: 7px 23px 14px 7px;
+  box-shadow: 1px 4px 0 #e5d9b8, 1px 5px 0 #cfc09c; margin-bottom: 16px;
+}
+.cafe-menu-heading {
+  display: flex; align-items: center; justify-content: space-between; gap: 15px;
+  padding: 12px clamp(18px, 4cqi, 39px); border-radius: 6px 22px 0 0; border-bottom: 1px dashed #bc9d60;
+  background: repeating-linear-gradient(90deg, transparent 0 19px, #fff7cd38 19px 22px), #ffdea3;
+}
+.cafe-menu-page:focus-visible { outline: none; }
+.cafe-menu-page:focus-visible .cafe-menu-heading { outline: 2px solid var(--forest); outline-offset: -3px; }
+.cafe-menu-heading h3 { font: 800 clamp(30px, 5cqi, 50px)/1.03 var(--display); letter-spacing: -.04em; }
+.cafe-menu-heading p { margin-top: 8px; max-width: 42ch; color: #49523d; font-size: 14px; }
+.menu-dish-photo {
+  flex: none; width: clamp(72px, 16cqi, 136px); aspect-ratio: 1; border-radius: 50%;
+  background-color: #fcf6e5;
+  border: 4px solid #fffcf0; box-shadow: 0 0 0 1px #b69f6d, 2px 4px 0 #a27c4840;
+}
+.cafe-dishes { display: grid; padding: 3px clamp(16px, 4cqi, 39px) 12px; }
+.cafe-dishes > div {
+  min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start;
+  gap: 3px 12px; padding-block: 15px; border-bottom: 1px solid #dedac7; break-inside: avoid;
+}
+.cafe-dishes dt { font: 760 clamp(16px, 2.3cqi, 20px)/1.3 var(--head); }
+.dish-price { align-self: baseline; white-space: nowrap; color: #31543b; font-size: 15px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.dish-description { grid-column: 1 / -1; color: #45594a; font-size: 15px; line-height: 1.5; }
+.menu-index-return { display: none; }
+@container cafe-sheet (min-width:44rem) {
+  .cafe-dishes { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4cqi, 44px); }
+}
+/* With no fragment the first course is open. Older browsers and print show every course. */
+@supports selector(:has(:target)) {
+  @media screen {
+    .cafe-menu-pages > article ~ article, .cafe-menu-pages:has(:target) > article { display: none; }
+    .cafe-menu-pages > article:target, .cafe-menu-pages > article:has(:target) { display: block; }
+  }
+}
+@media (min-width:54em) and (min-height:650px) {
+  .cafe-index { position: sticky; top: var(--nav-clearance); }
+}
+@media (width < 54em) {
+  .cafe-menu { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .menu-index-group ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 105px), 1fr)); }
+  .cafe-menu-page, .cafe-menu-heading h3 { scroll-margin-top: 66px; }
+  .menu-index-return {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 3px;
+    font-size: 14px; font-weight: 700; text-underline-offset: 3px;
+  }
+}
+@media print {
+  .cafe-menu, .cafe-menu-pages { display: block; container-type: normal; }
+  .cafe-index, .menu-index-return, .menu-dish-photo { display: none; }
+  .cafe-menu-page { border: 0; box-shadow: none; }
+  .cafe-menu-heading { break-after: avoid; }
+}
 
 /* Keep the full portrait film in frame and give the venue photos a landscape view. */
 html:has(dialog[open]) { overflow: hidden; }

@@ -1,5 +1,6 @@
 import { mkdir, writeFile, readFile, cp, copyFile } from 'node:fs/promises';
 import { aed, dayPass, groupPasses, memberships, skyRider } from './admission.mjs';
+import { cafeMenu } from './cafe-menu.mjs';
 import { addFamilyGuides, guideUrl, partyRooms } from './family-guides.mjs';
 
 const domain='https://readysetgo.ae';
@@ -344,7 +345,7 @@ const familyVisits = `<section id="family-visits" class="block family-visits">
     <div class="facility-sheet">
       <h3>Between play zones</h3>
       <ul>
-        <li>${icon('cup')}<div><strong>Jungle Café</strong><p>Stop for a family meal or coffee. ${a('Browse the menu','/cafe/')}.</p></div></li>
+        <li>${icon('cup')}<div><strong>Jungle Café</strong><p>Stop for a family meal or coffee. ${a('Browse the menu','/cafe/#full-menu')}.</p></div></li>
         <li>${icon('wifi')}<div><strong>Wi-Fi</strong><p>Ask the team how to connect during your visit.</p></div></li>
         <li>${icon('firstAid')}<div><strong>First aid room</strong><p>A park team member can show you the way.</p></div></li>
       </ul>
@@ -354,7 +355,7 @@ const familyVisits = `<section id="family-visits" class="block family-visits">
 const home=hero+facts+section('Pick your <em>play zone.</em>',zoneCards(),{label:'Inside the park',action:textLink('All play zones','/play-zones/'),id:'play-zones',theme:'zone-trail'})+
  feature('Birthday parties','Make a wish.<br><em>Make it wild.</em>','A private room, a kids’ meal, entertainers and playtime after the party. Compare six themed settings and see what each package includes.','birthday','A decorated tropical birthday table at Ready Set Go','Explore birthday parties','/birthday/','apricot')+
  section('A pass for your <em>family.</em>',ticketShelf,{label:'Tickets & memberships',action:textLink('See all prices','/tickets/'),theme:'pass-section'})+
- feature('Jungle Café','Time for a <em>pit stop.</em>','Pull up a chair for eggs on toast, pizza or a kids’ meal. The café menu includes coffee and fresh juices for a break between play zones.','park-seating','Tables beside the indoor jungle play area','View café menu','/cafe/')+
+ feature('Jungle Café','Time for a <em>pit stop.</em>','Pull up a chair for eggs on toast, pizza or a kids’ meal. The café menu includes coffee and fresh juices for a break between play zones.','park-seating','Tables beside the indoor jungle play area','View café menu','/cafe/#full-menu')+
  familyVisits+firstVisit+faq('Families often ask',[
  ['Can we stay all day?','The day pass covers all-day admission. Check the opening hours for your chosen day.'],
  ['Are there activities besides climbing?','Visit the role play town for creative activities or step into the blacklight glow room. The Sky Rider has its own ride prices and a 107 cm minimum height.'],
@@ -514,45 +515,15 @@ add('events','Kids’ Events, Camps & Shows in Dubai | Ready Set Go','Explore th
  section('On the park stage','<p class="stage-intro">Watch the park’s recordings of past performances on YouTube.</p><ul class="stage-films">'+
    pastShows.map(([name,id])=>'<li>'+a(icon('play')+name+icon('diag'),'https://www.youtube.com/shorts/'+id)+'</li>').join('')+'</ul>')+
  faq('Planning an event visit',[['What should I ask before booking?','Confirm the date, start and finish times, age guidance, price and whether park admission is included.'],['Can I organise a private birthday instead?','Yes. See the '+a('birthday packages','/birthday/')+' for themed rooms and per-child prices.']]),'events');
-const menuNames=['Breakfast','Appetizers','Salads','Burgers','Wraps','Mains','Mains-2','Pizzas','Pastas','Kids-Meal','Milkshakes','Fresh-Juices','Hot-Drinks'];
-const kidsMenu = [
- ['With fries and juice',[
-   ['Jungle Adventure Combo','Four nuggets and a mini pizza',45],
-   ['Monkey Munch Nuggets','Six chicken nuggets',40],
-   ['Mighty Gorilla Pizza','Mini pizza',35],
-   ['Panda Power Slider','Chicken or beef slider',40],
-   ['Sleepy Safari Dog','Chicken or beef hot dog',30],
-   ['Tiger Claws','Four chicken fingers',40]
- ]],
- ['Pasta bowls',[
-   ['Sloth’s Creamy Pasta','Choice of pasta with pink sauce',30],
-   ['Chichi’s Pasta','Alfredo sauce',30],
-   ['Rocky’s Pasta','Pomodoro sauce',30],
-   ['Tiger’s Pasta','Bolognese sauce',30],
-   ['Panda Cheesy Mac','Macaroni and cheese',30]
- ]]
-];
-const kidsMenuSpread = '<div class="kids-menu-spread" data-reveal-group>'+kidsMenu.map(([category,dishes])=>
-  '<article><h3>'+category+'</h3><dl>'+dishes.map(([dish,detail,price])=>
-    '<div><dt><strong>'+dish+'</strong><span>'+detail+'</span></dt><dd>'+aed(price)+'</dd></div>'
-  ).join('')+'</dl></article>'
-).join('')+'</div>';
-add('cafe','Jungle Café Menu, Kids’ Meals & Prices | Ready Set Go Dubai','Browse kids’ meals, breakfast, pizza and coffee prices at the Jungle Café in Al Quoz. Open the full café menu by category.',
- subhero('Jungle Café','A break between <em>adventures.</em>','Take a seat for a family meal or stop for a coffee between play zones. Browse the kids’ favourites and the full menu below.','park-seating','Seating beside the play structures','Browse the full menu','#full-menu')+
- section('For little appetites',kidsMenuSpread,{label:'From the kids’ menu',action:textLink('Open the illustrated menu','/assets/menu-Kids-Meal.webp')})+
- section('Breakfast, lunch and a coffee',gridNotes([['Breakfast','Eggs on sourdough with greens are AED 35. French toast with berries and mascarpone is AED 40.'],['Pizza to share','The tomato and cheese pizza is AED 50. Chicken and four-cheese pizzas are AED 55 each.'],['At the coffee counter','An espresso is AED 14, an americano is AED 18, and a latte, cappuccino or flat white is AED 20.']]),{theme:'sand'})+
- section('Juices, smoothies and shakes',gridNotes([
-   ['Fresh juices','Apple, carrot and orange juices are AED 25 each. Mint lemonade is AED 20.'],
-   ['Smoothies','The açaí smoothie, Mango Paradise and Caribbean Kiss are AED 30 each.'],
-   ['Milkshakes','Banana is AED 25. Mango and avocado are AED 35 each. Vanilla, chocolate and strawberry are AED 39 each.']
- ]),{theme:'mint'})+
- section('The full menu','<div class="menu-links">'+menuNames.map(n=>textLink(n.replace('-2',' (continued)').replaceAll('-',' '),'/assets/menu-'+n+'.webp')).join('')+'</div>',{id:'full-menu'})+
+add('cafe','Jungle Café Menu, Kids’ Meals & Prices | Ready Set Go Dubai','Browse the full Jungle Café menu in Al Quoz, Dubai. See dishes, drinks, kids’ meals and AED prices by category.',
+ subhero('Jungle Café','A break between <em>adventures.</em>','Take a seat for a family meal or stop for a coffee between play zones.','park-seating','Seating beside the play structures','Browse the full menu','#full-menu')+
+ section('The full <em>menu</em>',cafeMenu(icon),{id:'full-menu',theme:'cafe-menu-section'})+
  faq('Café questions',[['Where can I check ingredients or allergies?','Speak with the café team about the ingredients and preparation of your chosen dish before ordering.'],['Is a meal included at a birthday party?','Each birthday package includes a kids’ meal. Ask the party team about menu choices when planning your celebration.']]),'park-seating');
 add('contact-us','Plan Your Visit, Opening Hours & Directions | Ready Set Go Dubai','Find Ready Set Go at Block D in Al Quoz, check opening times, plan a first visit and contact the right team.',
  subhero('Plan your visit','Visit <em>Ready Set Go.</em>','Look for the Ready Set Go sign at Block D in the Al Ghurair Warehouse Complex. The entrance is on 4th Street in Al Quoz Industrial Area 3.','park-exterior','The Ready Set Go sign along the warehouse exterior','Open in Maps',map)+visit+
  firstVisit+
  section('Contact the right team',rows([['Park reception',a('+971 4 229 9989',phone)],['Park mobile',a('+971 56 511 4800',mobile)],['WhatsApp',a('Message Ready Set Go ↗',whatsapp)],['Events and general enquiries',a('info@readysetgo.ae',mail)],['Birthday availability',a('Send your date to the party team ↗',book)]]))+
- section('At the park',gridNotes([['Time for lunch','Review the '+a('Jungle Café menu','/cafe/')+' for meals, drinks and kids’ options.'],['Help during your visit','The team can direct you to the first aid room and answer questions about each play zone.'],['Things to do','Browse the '+a('play zone guide','/play-zones/')+' to choose where to start with your child.']]),{theme:'sand'})+
+ section('At the park',gridNotes([['Time for lunch','Review the '+a('Jungle Café menu','/cafe/#full-menu')+' for meals, drinks and kids’ options.'],['Help during your visit','The team can direct you to the first aid room and answer questions about each play zone.'],['Things to do','Browse the '+a('play zone guide','/play-zones/')+' to choose where to start with your child.']]),{theme:'sand'})+
  faq('Before setting off',[['Can hours change?','Holidays and private bookings can affect hours. Call the park before visiting on those dates.'],['Can I check access arrangements in advance?','Call the park with questions about arrival, step-free access or specific requirements so the team can advise for your visit.']]),'park-exterior');
 addFamilyGuides({add,a,section,subhero,gridNotes,priceTable,gallery,photo,textLink,icon,phone,book,waiver,partyRates});
 

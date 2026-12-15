@@ -73,7 +73,7 @@ export function addFamilyGuides({ add, a, section, subhero, gridNotes, priceTabl
         section('A gentle first lap', gridNotes([
           ['Start side by side', 'Walk around the outside of the play frames with your toddler. Ask the floor team to point out a suitable place to begin, then try a short stretch together.'],
           ['Follow their attention', 'A child who likes make-believe might enjoy watching the fire station or exploring a familiar role with you. A child who likes textures may prefer a scheduled sensory session.'],
-          ['Plan a stopping point', 'Pick a time for a drink or meal before moving on. Check the ' + a('Jungle Café menu', '/cafe/') + ' if you want to plan lunch around a favourite dish.']
+          ['Plan a stopping point', 'Pick a time for a drink or meal before moving on. Check the ' + a('Jungle Café menu', '/cafe/#full-menu') + ' if you want to plan lunch around a favourite dish.']
         ]), {theme: 'mint'}) +
         section('Before you leave home', note('Measure your child for the day pass, read the ' + a('park waiver', waiver) + ' and plan for an adult to accompany each child. For a morning visit, check the ' + a('opening hours for your day', '/contact-us/#hours-and-directions') + '. Sunday opens at 9:00 AM. A class has its own start time.'), {action: textLink('Find the Al Quoz entrance', '/contact-us/')})
     },

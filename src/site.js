@@ -46,6 +46,36 @@ function setFooterColumns() {
 setFooterColumns();
 wideFooter.addEventListener('change', setFooterColumns);
 
+const cafeMenu = document.querySelector('.cafe-menu');
+if (cafeMenu) {
+  const list = cafeMenu.querySelector('.cafe-index details');
+  const categories = [...list.querySelectorAll('a')];
+  const compact = matchMedia('(width < 54em)');
+  const indexHash = '#menu-categories';
+  function markCategory() {
+    const target = document.getElementById(location.hash.slice(1));
+    const page = target?.closest('.cafe-menu-page');
+    const activeHash = page ? '#' + page.id : categories[0].hash;
+    for (const link of categories) {
+      if (link.hash === activeHash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    if (location.hash === indexHash) list.open = true;
+  }
+  function sizeIndex() {
+    list.open = !compact.matches || location.hash === indexHash || categories.includes(document.activeElement);
+  }
+  cafeMenu.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!compact.matches || !link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    list.open = link.hash === indexHash;
+  });
+  sizeIndex();
+  markCategory();
+  compact.addEventListener('change', sizeIndex);
+  window.addEventListener('hashchange', markCategory);
+}
+
 function pageScrollY() {
   const root = document.documentElement;
   return Math.max(0, Math.min(window.scrollY, root.scrollHeight - root.clientHeight));
