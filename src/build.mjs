@@ -85,8 +85,8 @@ const youtube='https://www.youtube.com/@readysetgouae';
 const tiktok='https://www.tiktok.com/@readysetgouae';
 function parkFooter(showPlanner) {
  return `<footer class="park-footer" id="park-footer">
-  ${showPlanner ? visit : ''}
-  <div class="footer-info"><div class="wrap footer-directory" id="park-contact" data-reveal-group>
+  ${showPlanner ? footerVisit : ''}
+  <div class="wrap footer-directory" id="park-contact" data-reveal-group>
     <div class="footer-contact">
       <div class="footer-brand">
         ${logo}
@@ -97,6 +97,11 @@ function parkFooter(showPlanner) {
         ${a(icon('phone')+'+971 4 229 9989',phone,'footer-phone')}
         ${a(icon('mail')+'info@readysetgo.ae',mail,'footer-email')}
       </address>
+      <nav class="footer-follow" aria-label="Follow Ready Set Go">
+        <h3>Follow us</h3>
+        <div class="footer-social">${[['Instagram',instagram],['Facebook',facebook],['YouTube',youtube],['TikTok',tiktok]].map(([name,url])=>
+          `<a href="${url}" aria-label="${name}" title="${name}">${icon(name.toLowerCase())}</a>`).join('')}</div>
+      </nav>
     </div>
     <nav class="footer-nav" aria-label="Footer navigation">
       <details><summary>${icon('compass')}The park${icon('down')}</summary><ul>
@@ -110,17 +115,12 @@ function parkFooter(showPlanner) {
         ${showPlanner ? '' : `<li>${a('Tickets &amp; passes','/tickets/')}</li>`}
       </ul></details>
     </nav>
-    <nav class="footer-follow" aria-label="Follow Ready Set Go">
-      <h3>Follow us</h3>
-      <div class="footer-social">${[['Instagram',instagram],['Facebook',facebook],['YouTube',youtube],['TikTok',tiktok]].map(([name,url])=>
-        `<a href="${url}" aria-label="${name}" title="${name}">${icon(name.toLowerCase())}</a>`).join('')}</div>
-    </nav>
-  </div></div>
-  <div class="wrap footer-legal">
+  </div>
+  <div class="footer-colophon"><div class="wrap footer-legal">
     <small>Ready Set Go Kids Amusement Arcade</small>
     ${a('Privacy policy',domain+'/privacy-policy/','footer-privacy')}
     <a class="footer-top" href="#top" aria-label="Back to top" title="Back to top"><span>Back to top</span>${icon('arrow')}</a>
-  </div>
+  </div></div>
 </footer>`;
 }
 const widths = JSON.parse(await readFile(new URL('./image-widths.json', import.meta.url),'utf8'));
@@ -178,6 +178,13 @@ function parkTime(value) {
  return `<time datetime="${value}">${hour % 12 || 12}:${minutes} ${hour < 12 ? 'AM' : 'PM'}</time>`;
 }
 const hours = rows(parkHours.map(({label, opens, closes}) => [label, `${parkTime(opens)} – ${parkTime(closes)}`]));
+const hoursPanel = `<h3>${icon('clock')}Opening hours</h3>${hours}
+  <p class="visit-note">For holiday or private booking hours, ${a('call the park',phone)}.</p>`;
+const addressAndMap = `<p>${addr}.</p>${a('Get directions '+icon('diag'),map,'visit-directions')}`;
+const visitActions = `<div class="visit-actions">
+  ${btn('Tickets &amp; passes','/tickets/','primary','ticket')}
+  ${textLink('Birthday parties','/birthday/')}
+</div>`;
 const visit = `<section id="hours-and-directions" class="visit" aria-label="Hours and directions"><div class="wrap visit-grid" data-reveal>
   <div class="visit-scene">
     <picture class="visit-art">
@@ -186,22 +193,38 @@ const visit = `<section id="hours-and-directions" class="visit" aria-label="Hour
     </picture>
     <div class="visit-invitation">
       <h2>See you in <em>Al Quoz.</em></h2>
-      <div class="visit-actions">
-        ${btn('Tickets &amp; passes','/tickets/','primary','ticket')}
-        ${textLink('Birthday parties','/birthday/')}
-      </div>
+      ${visitActions}
     </div>
   </div>
   <div class="visit-details">
-    <div class="visit-hours"><h3>${icon('clock')}Opening hours</h3>${hours}
-      <p class="visit-note">For holiday or private booking hours, ${a('call the park',phone)}.</p>
-    </div>
-    <div class="visit-location">${icon('pin')}<div>
-      <p>${addr}.</p>
-      ${a('Get directions '+icon('diag'),map,'visit-directions')}
-    </div></div>
+    <div class="visit-hours">${hoursPanel}</div>
+    <div class="visit-location">${icon('pin')}<div>${addressAndMap}</div></div>
   </div>
 </div></section>`;
+const footerVisit = `<section id="hours-and-directions" class="visit footer-visit" aria-label="Hours and directions">
+  <div class="lookout">
+    <picture class="lookout-art">
+      <source media="(max-width:700px)" srcset="/assets/story/lookout-mobile-580.webp 580w, /assets/story/lookout-mobile-1000.webp 1000w" sizes="100vw">
+      <img src="/assets/story/lookout-1280.webp" srcset="/assets/story/lookout-1280.webp 1280w, /assets/story/lookout-2172.webp 2172w"
+        sizes="100vw" width="2172" height="724" loading="lazy" decoding="async" alt="">
+    </picture>
+    <div class="lookout-copy" data-reveal>
+      <h2><span>See you in</span> <em>Al Quoz.</em></h2>
+      ${visitActions}
+    </div>
+  </div>
+  <div class="wrap arrival-guide" data-reveal>
+    <div class="visit-hours">${hoursPanel}</div>
+    <div class="guide-location">
+      <div class="arrival-copy"><h3>${icon('pin')}Getting here</h3>${addressAndMap}</div>
+      <figure class="arrival-print">
+        <img src="/assets/park-exterior-360.webp" srcset="/assets/park-exterior-360.webp 360w, /assets/park-exterior-720.webp 720w"
+          sizes="(max-width:700px) 26vw, 180px" width="1000" height="900" loading="lazy" decoding="async" alt="The Ready Set Go sign on the green warehouse in Al Quoz">
+        <figcaption>Look for our sign</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>`;
 function chapterPanel(key, eyebrow, title, description, actions, extraTitle='') {
  const fullWidth = key === 'party' ? 1882 : 1881;
  const art = '/assets/story/' + key;

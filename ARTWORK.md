@@ -1,6 +1,6 @@
 # Illustrated park scenes
 
-The website uses five original illustrations made with the built-in ImageGen tool. The three chapter panoramas and the footer scene are served from `assets/story/` in desktop and mobile sizes. The botanical accent uses `assets/story/foliage.webp` with transparency. Park photos, prices and the park film are separate venue materials.
+The homepage chapters, dusk visit ticket, sunset footer and botanical accent use original illustrations made with the built-in ImageGen tool. The directions panel pairs the sunset artwork with a venue photograph of the sign on the Al Quoz building. The park film and other venue photography also come from the park.
 
 ## Generation prompts
 
@@ -26,6 +26,18 @@ The website uses five original illustrations made with the built-in ImageGen too
 
 ### Footer at dusk
 
-The built-in ImageGen tool used the daytime jungle illustration as its visual reference. The finished scene is available in two sizes. [Desktop artwork](assets/story/footer-dusk.webp) · [Mobile artwork](assets/story/footer-dusk-mobile.webp) · [Reference](assets/story/jungle-1000.webp)
+The dusk illustration appears on the visit ticket on the contact page. The built-in ImageGen tool used the daytime jungle illustration as its visual reference. [Desktop artwork](assets/story/footer-dusk.webp) · [Mobile artwork](assets/story/footer-dusk-mobile.webp) · [Reference](assets/story/jungle-1000.webp)
 
 > Use case: style-transfer. Repaint the reference daytime playground as the closing scene of the same children's picture book, a wide full-bleed jungle panorama at dusk for the footer of Ready Set Go in Dubai. Keep the recognisable golden leopard cub with rounded ears, spotted fur, large kind eyes and cream muzzle, and the hand-painted gouache shapes and subtle paper grain. On the right, the cub leans on a wooden treehouse railing, lifting one paw in a friendly goodbye. Warm amber lanterns line a rope bridge behind it. Layer peacock-teal palms, petrol-blue hills, a few coral hibiscus and a distant apricot glow beneath a small crescent moon. Use a panoramic 2.5:1 composition. Place the cub’s face and raised paw around x=76%, y=49%, with enough room above and below for a shallow banner crop. Keep the left 44% quiet, deep twilight teal with only soft distant silhouettes, suitable for light HTML type. Let the lower edge fall into deep ink teal. Luminous, welcoming colour and crisp silhouettes. Edge-to-edge illustration, with no text, lettering, numbers, signs, frames, logos or watermarks.
+
+### Sunset lookout
+
+The desktop panorama leaves open sky for the heading. The phone illustration moves the cub and its map into the right third of a four-by-three frame. Both compositions use the built-in ImageGen tool. [Desktop large](assets/story/lookout-2172.webp) · [Desktop small](assets/story/lookout-1280.webp) · [Phone large](assets/story/lookout-mobile-1000.webp) · [Phone small](assets/story/lookout-mobile-580.webp)
+
+**Desktop prompt**
+
+> Use case: illustration-story. Create a new extra-wide illustrated travel-poster panorama for the closing section of Ready Set Go’s Dubai indoor jungle playground website. Use the supplied illustration as a character reference for the friendly golden leopard cub with dark rosettes, rounded ears and cream muzzle. Invent a fresh scene: at a jungle lookout at golden hour, the cub peers over an unfolded illustrated paper map on a wooden railing, looking up at the visitor with a little grin; its curling tail and an amber lantern frame the right side. A little rope bridge curves into layered turquoise palms, a winding river and distant lavender hills. Oversize tropical leaves and coral hibiscus spill in from the extreme edges. Rich hand-painted gouache travel-poster art with confident graphic silhouettes, warm paper grain and beautifully layered light. Brilliant apricot, papaya-coral and buttery gold sky, ink-teal shadows, leaf green and lilac. Broad panoramic aspect ratio around 3:1, very high resolution. Place the cub's face about 68% from the left and 46% from the top, and keep its whole head and map inside the middle 65% of the image height so the scene also works as a shallow panoramic crop. Keep the middle-left, from x18% to x44%, predominantly light apricot sky with a few soft distant shapes, for a real dark HTML headline. The left and right edges still carry lush illustrated scenery. Draw only the artwork, edge to edge, with no letters, numbers, words, labels, logos, border or UI.
+
+**Phone prompt**
+
+> Use case: style-transfer. Recompose this sunset panorama into a mobile illustration for the same Ready Set Go jungle playground footer. The reference supplies the exact leopard cub, unfolded paper map, tropical river lookout, warm gouache travel-poster style and palette. Paint a landscape 4:3 composition suited to a phone. Anchor the cub leaning over its map in the right third, with its face centered at x75%, y53% and its head fully in frame. The little map and railing fill the lower right. Frame the far right with a glowing lantern and palm leaves. Keep x5%–47% of the upper two thirds as luminous pale golden-apricot sky with a few very soft distant hills for a dark HTML heading. A rope bridge and the winding turquoise river are visible below the sky. Allow the edges to crop gracefully. High-resolution, lively hand-painted art across the full image, with no letters, words, numbers, signs, logo, frame or UI.
