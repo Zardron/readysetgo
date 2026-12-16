@@ -105,16 +105,16 @@ function parkFooter(showPlanner) {
       </nav>
     </div>
     <nav class="footer-nav" aria-label="Footer navigation">
-      <details><summary>${icon('compass')}The park${icon('down')}</summary><ul>
+      <details><summary>${icon('compass')}The park${icon('down')}</summary><div class="footer-links"><ul>
         <li>${a('Play zones','/play-zones/')}</li><li>${a('Events','/events/')}</li>
         <li>${a('Jungle Café','/cafe/')}</li><li>${a('About us','/about-us/')}</li>
         ${showPlanner ? '' : `<li>${a('Birthday parties','/birthday/')}</li>`}
-      </ul></details>
-      <details><summary>${icon('ticket')}Your visit${icon('down')}</summary><ul>
+      </ul></div></details>
+      <details><summary>${icon('ticket')}Your visit${icon('down')}</summary><div class="footer-links"><ul>
         <li>${showPlanner ? a('Visit guide','/contact-us/') : a('Get directions',map)}</li><li>${a('Opening hours','/contact-us/#hours-and-directions')}</li>
         <li>${a('Family guides',guideUrl())}</li><li>${a('Day pass prices','/tickets/#day-passes')}</li><li>${a('Park waiver',waiver)}</li>
         ${showPlanner ? '' : `<li>${a('Tickets &amp; passes','/tickets/')}</li>`}
-      </ul></details>
+      </ul></div></details>
     </nav>
   </div>
   <div class="footer-colophon"><div class="wrap footer-legal">

@@ -656,6 +656,7 @@ main > .visit { padding-block-end: clamp(50px, 7vw, 105px); }
 .footer-nav summary > .icon:first-child { width: 21px; height: 21px; }
 .footer-nav summary > .icon:last-child { width: 14px; height: 14px; margin-left: 2px; }
 .footer-nav details[open] summary > .icon:last-child { transform: rotate(180deg); }
+.footer-links { display: grid; }
 .footer-nav ul {
   margin: -1px 0 0; padding: 5px clamp(14px, 1.5vw, 24px) 10px; list-style: none;
   border: 1px solid #c2b797; border-top: 3px solid var(--tab-edge); border-radius: 0 8px 10px 6px;

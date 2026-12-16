@@ -90,17 +90,53 @@ function setFooterColumns() {
 setFooterColumns();
 wideFooter.addEventListener('change', setFooterColumns);
 
+function revealFooterLinks(group) {
+  const panel = group.querySelector('.footer-links');
+  const align = behavior => group.scrollIntoView({block: 'nearest', inline: 'nearest', behavior});
+  if (reduceMotion.matches || !panel?.animate) {
+    align(reduceMotion.matches ? 'instant' : 'smooth');
+    return;
+  }
+
+  const unfold = panel.animate({
+    gridTemplateRows: ['minmax(0, 0fr)', 'minmax(0, 1fr)'],
+    overflow: ['clip', 'clip'],
+    opacity: [0.65, 1]
+  }, {duration: 250, easing: 'ease'});
+
+  // Follow the growing panel on the same frames, yielding to the visitor's next gesture.
+  const following = new AbortController();
+  const options = {passive: true, capture: true, signal: following.signal};
+  function finish() {
+    unfold.finish();
+    following.abort();
+  }
+  for (const event of ['pointerdown', 'wheel']) {
+    window.addEventListener(event, () => following.abort(), options);
+  }
+  for (const event of ['keydown', 'click', 'pagehide']) {
+    window.addEventListener(event, finish, options);
+  }
+  wideFooter.addEventListener('change', finish, options);
+  reduceMotion.addEventListener('change', () => unfold.finish(), options);
+
+  function followPanel() {
+    if (following.signal.aborted) return;
+    if (group.open) align('instant');
+    if (group.open && unfold.playState === 'running') requestAnimationFrame(followPanel);
+    else following.abort();
+  }
+  followPanel();
+}
+
+let footerRevealFrame;
 for (const group of footerGroups) {
   group.querySelector('summary').addEventListener('click', () => {
+    cancelAnimationFrame(footerRevealFrame);
     if (group.open) return;
-    // Measure after the native disclosure opens so its links count toward its height.
-    requestAnimationFrame(() => {
-      if (!group.open) return;
-      group.scrollIntoView({
-        block: 'nearest',
-        inline: 'nearest',
-        behavior: reduceMotion.matches ? 'instant' : 'smooth'
-      });
+    // The native click opens the disclosure after this handler returns.
+    footerRevealFrame = requestAnimationFrame(() => {
+      if (group.open) revealFooterLinks(group);
     });
   });
 }
