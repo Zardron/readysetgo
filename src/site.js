@@ -90,6 +90,21 @@ function setFooterColumns() {
 setFooterColumns();
 wideFooter.addEventListener('change', setFooterColumns);
 
+for (const group of footerGroups) {
+  group.querySelector('summary').addEventListener('click', () => {
+    if (group.open) return;
+    // Measure after the native disclosure opens so its links count toward its height.
+    requestAnimationFrame(() => {
+      if (!group.open) return;
+      group.scrollIntoView({
+        block: 'nearest',
+        inline: 'nearest',
+        behavior: reduceMotion.matches ? 'instant' : 'smooth'
+      });
+    });
+  });
+}
+
 const pageContents = document.querySelector('.page-contents');
 if (pageContents) {
   pageContents.addEventListener('click', event => {
@@ -201,13 +216,19 @@ if (navigationType === 'reload' || navigationType === 'back_forward' || navigati
 window.addEventListener('pagehide', () => {
   document.documentElement.classList.remove('scroll-to-section');
   try {
-    sessionStorage.setItem(positionKey, JSON.stringify({hash: location.hash, top: Math.max(0, scrollY)}));
+    const footer = {wide: wideFooter.matches, open: Array.from(footerGroups, group => group.open)};
+    sessionStorage.setItem(positionKey, JSON.stringify({hash: location.hash, top: Math.max(0, scrollY), footer}));
   } catch {}
 });
 
 // WebKit can miss a recent scroll or reapply a URL fragment during reload.
 // Hold the saved offset through the first paints, yielding immediately to input.
 if (navigationType === 'reload' && savedReadingPosition?.hash === location.hash && Number.isFinite(savedReadingPosition.top)) {
+  // An offset inside an expanded footer can exceed the height of the collapsed page.
+  const footer = savedReadingPosition.footer;
+  if (footer?.wide === wideFooter.matches && Array.isArray(footer.open)) {
+    footerGroups.forEach((group, index) => { group.open = footer.open[index] ?? group.open; });
+  }
   const restoring = new AbortController();
   const options = {passive: true, signal: restoring.signal};
   const finish = () => restoring.abort();
