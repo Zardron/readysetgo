@@ -37,7 +37,6 @@ const shapes={
  ticket:'<path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4Z"/><path d="M15 6v2m0 3v2m0 3v2"/>',
  compass:'<circle cx="12" cy="12" r="9"/><path d="m16.5 7.5-3 6-6 3 3-6z"/>',
  camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="3.5"/>',
- menu:'<path d="M3 7h18M3 12h18M3 17h18"/>',
  spark:'<path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/>',
  leaf:'<path d="M4 19C0 9 10 4 21 3c-1 12-6 19-15 15m-3 3L15 9"/>',
  prev:'<path d="m14 5-7 7 7 7"/>',next:'<path d="m10 5 7 7-7 7"/>'
@@ -53,16 +52,19 @@ const zones=[
  ['Role play town','Dress up, make things and try a new role for the day.','role-play','Art supplies and activity tables in the role play area','/role-play/'],
  ['Ready Set Glow','See your colours light up under the blacklights.','glow-room','Neon jungle drawings on the walls of the glow room','/ready-set-glow/']
 ];
-const exploreMenu = `<div class="explore-menu">${zones.map(([name,,file,,url])=>
-  a(`<img src="/assets/${file}-360.webp" width="182" height="78" loading="lazy" alt=""><span>${name}${icon('next')}</span>`,url,'nav-zone')).join('')}</div>`;
+const exploreMenu = `<div class="zone-list-clip"><div class="explore-menu">${zones.map(([name,,file,,url])=>
+  a(`<img src="/assets/${file}-360.webp" width="182" height="78" loading="lazy" alt=""><span>${name}${icon('next')}</span>`,url,'nav-zone')).join('')}</div></div>`;
 function navItem(label, href, symbol, name=label) {
  return `<a class="nav-item" href="${href}" aria-label="${name}">${icon(symbol)}<span>${label}</span></a>`;
 }
 const nav = `<header class="masthead"><div class="topbar">${logo}
+ <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
+  <span class="menu-glyph" aria-hidden="true"><i></i></span><span class="menu-words" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+ </button>
  <nav id="main-nav" aria-label="Main navigation">
   <div class="nav-play">
-    ${navItem('Play zones','/play-zones/','leaf','All play zones')}
-    <details class="dropdown"><summary class="zone-toggle"><span class="sr">Choose a play zone</span>${icon('down')}</summary>${exploreMenu}</details>
+    ${navItem('Play zones','/play-zones/','arrow','All play zones')}
+    <details class="dropdown"><summary class="zone-toggle" aria-label="Choose a play zone"><span class="zone-prompt">Choose a play zone</span>${icon('down')}</summary>${exploreMenu}</details>
   </div>
   ${navItem('Birthdays','/birthday/','cake')}
   ${navItem('Events','/events/','spark')}
@@ -71,11 +73,8 @@ const nav = `<header class="masthead"><div class="topbar">${logo}
   ${navItem('Café','/cafe/','cup','Jungle Café')}
   ${navItem('Guides',guideUrl(),'book','Family guides')}
  </nav>
- <div class="nav-actions">
-  <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">${icon('menu')}${icon('close')}<span>Menu</span></button>
-  <a class="ticket-link" href="/tickets/" aria-label="Tickets and passes"><span>${icon('ticket')}Tickets</span></a>
- </div>
- </div></header>`;
+ <a class="ticket-link" href="/tickets/" aria-label="Tickets and passes"><span>${icon('ticket')}Tickets</span></a>
+ </div></header><div class="nav-scrim" aria-hidden="true"></div>`;
 const phone='tel:+97142299989';
 const mobile='tel:+971565114800';
 const whatsapp='https://wa.me/97142299989';

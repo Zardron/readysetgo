@@ -1,33 +1,67 @@
 const nav = document.querySelector('#main-nav');
+const masthead = nav.closest('.masthead');
 const toggle = document.querySelector('.menu-toggle');
 const dropdown = nav.querySelector('details');
+const scrim = document.querySelector('.nav-scrim');
+const compactNav = matchMedia('(max-width:47.5em)');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function resetZones() {
+  dropdown.open = false;
+  nav.scrollTop = 0;
+}
 function setMenuOpen(open) {
-  if (!open) dropdown.open = false;
-  if (open === nav.classList.contains('open')) return;
+  nav.inert = compactNav.matches && !open;
   nav.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', String(open));
   toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  toggle.querySelector('span').textContent = open ? 'Close' : 'Menu';
-  if (open) nav.querySelector('.nav-item').focus({ preventScroll: true });
+  if (!open && reduceMotion.matches) resetZones();
 }
-toggle.addEventListener('click', () => setMenuOpen(!nav.classList.contains('open')));
+function resetNavigation() {
+  const focusToggle = compactNav.matches && nav.contains(document.activeElement);
+  masthead.removeAttribute('data-menu-motion');
+  setMenuOpen(false);
+  resetZones();
+  if (focusToggle) toggle.focus({ preventScroll: true });
+}
+resetNavigation();
+compactNav.addEventListener('change', resetNavigation);
+reduceMotion.addEventListener('change', () => { if (nav.inert) resetZones(); });
+window.addEventListener('pageshow', event => { if (event.persisted) resetNavigation(); });
+toggle.addEventListener('click', event => {
+  const open = !nav.classList.contains('open');
+  masthead.setAttribute('data-menu-motion', '');
+  setMenuOpen(open);
+  if (open && event.detail === 0) nav.querySelector('.nav-item').focus({ preventScroll: true });
+});
+scrim.addEventListener('click', () => {
+  setMenuOpen(false);
+  toggle.focus({ preventScroll: true });
+});
+// Fold the zone list once the panel is out of sight, including after a rapid reversal.
+nav.addEventListener('transitionend', event => {
+  if (event.target === nav && event.propertyName === 'opacity' && nav.inert) resetZones();
+});
 nav.addEventListener('click', event => {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  if (event.target.closest('a[href]')) setMenuOpen(false);
+  if (!event.target.closest('a[href]')) return;
+  if (nav.classList.contains('open')) setMenuOpen(false);
+  else dropdown.open = false;
 });
 function dismissOutsideNav(e) {
-  if (!dropdown.contains(e.target)) dropdown.open = false;
-  if (!nav.contains(e.target) && !toggle.contains(e.target)) setMenuOpen(false);
+  if (toggle.contains(e.target) || e.target === scrim) return;
+  if (nav.classList.contains('open')) {
+    if (nav.contains(e.target)) return;
+    setMenuOpen(false);
+  } else if (!dropdown.contains(e.target)) {
+    dropdown.open = false;
+  }
 }
 document.addEventListener('click', dismissOutsideNav);
-document.addEventListener('focusin', e => {
-  // Keep mobile links in place between pointer-down focus and the ensuing click.
-  if (nav.classList.contains('open') && nav.contains(e.target)) return;
-  dismissOutsideNav(e);
-});
+document.addEventListener('focusin', dismissOutsideNav);
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (dropdown.open) {
+  if (dropdown.open && !nav.inert) {
     dropdown.open = false;
     dropdown.querySelector('summary').focus({ preventScroll: true });
   } else if (nav.classList.contains('open')) {
@@ -35,7 +69,6 @@ document.addEventListener('keydown', e => {
     toggle.focus({ preventScroll: true });
   }
 });
-matchMedia('(max-width:47.5em)').addEventListener('change', () => setMenuOpen(false));
 
 const footerGroups = document.querySelectorAll('.footer-nav details');
 const wideFooter = matchMedia('(min-width:48em)');
@@ -90,7 +123,6 @@ if (cafeMenu) {
   window.addEventListener('hashchange', markCategory);
 }
 
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const story = document.querySelector('[data-story]');
 if (story) {
   const picker = story.querySelector('.chapter-picker');
