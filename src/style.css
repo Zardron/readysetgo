@@ -1303,7 +1303,7 @@ body[data-page^="family-guides/birthday-"] {
 .cafe-menu-page:focus-visible { outline: none; }
 .cafe-menu-page:focus-visible .cafe-menu-heading { border-bottom-color: #42724d; }
 .cafe-menu-heading {
-  display: grid; align-content: center; gap: 5px; min-height: 76px; padding-block: 15px;
+  position: relative; display: grid; align-content: center; gap: 5px; min-height: 76px; padding-block: 15px;
   border-bottom: 3px double #a8b59a;
 }
 .cafe-menu-heading h3 { font: 780 clamp(27px, 3vw, 35px)/1.12 var(--display); letter-spacing: -.035em; }
@@ -1354,7 +1354,26 @@ body[data-page^="family-guides/birthday-"] {
     .cafe-menu-pages > article:target, .cafe-menu-pages > article:has(:target) { display: block; }
   }
 }
+@media screen and (prefers-reduced-motion: no-preference) {
+  :where(.cafe-menu-page:target, .cafe-menu-page:has(:target), #full-menu:target .cafe-menu-page:first-child) {
+    .cafe-menu-heading h3 { animation: cafe-title-in 260ms ease-out; }
+    .cafe-menu-heading::after {
+      content: ""; position: absolute; left: 0; bottom: -3px; width: 4.5rem; height: 3px;
+      border-radius: 3px; background: #c9974f; transform-origin: left; animation: cafe-rule-in 370ms ease-out;
+    }
+    .menu-dish { animation: cafe-dish-in 330ms cubic-bezier(.2,.75,.25,1) var(--dish-delay, 25ms) backwards; }
+  }
+  .menu-dish:nth-child(2) { --dish-delay: 55ms; }
+  .menu-dish:nth-child(3) { --dish-delay: 85ms; }
+  .menu-dish:nth-child(n+4) { --dish-delay: 115ms; }
+  @keyframes cafe-title-in { from { opacity: .35; transform: translateX(-8px); } }
+  @keyframes cafe-rule-in { from { transform: scaleX(0); } }
+  @keyframes cafe-dish-in { from { opacity: .2; transform: translateY(11px); } }
+}
 @media screen and (max-width: 43em) {
+  /* A short course can leave the open picker overlapping the next section. */
+  .cafe-menu-section, .cafe-menu { isolation: auto; }
+  .cafe-menu-section::after { z-index: 0; }
   .cafe-menu { display: block; }
   .cafe-menu-section .section-heading { margin-bottom: 0; border-radius: 16px 16px 0 0; }
   .cafe-index { position: relative; top: auto; display: block; max-height: none; border-block: 0; border-radius: 0; box-shadow: none; }
@@ -1376,12 +1395,20 @@ body[data-page^="family-guides/birthday-"] {
     background: #f2f4e4; border: 1px solid #a9b79a; border-radius: 0 0 14px 14px;
     box-shadow: 0 8px 18px #153c3029;
   }
+  .with-menu-picker .menu-index-list[inert] { visibility: hidden; pointer-events: none; }
   .with-menu-picker .cafe-menu-page, .with-menu-picker .cafe-menu-heading h3 { scroll-margin-block-start: 50px; }
   .menu-index-return { display: flex; }
 }
 @media screen and (max-width: 43em) and (prefers-reduced-motion: no-preference) {
-  .with-menu-picker .menu-index-list { animation: unfold-menu .18s ease-out; }
-  @keyframes unfold-menu { from { opacity: 0; transform: translateY(-4px); } }
+  .with-menu-picker .menu-index-list { transform-origin: top left; }
+  .with-menu-picker .menu-index-list[inert] { opacity: 0; transform: translateY(-8px) scale(.985, .965); }
+  .cafe-index[data-picker-motion] .menu-index-list {
+    transition: opacity 180ms ease-out, transform 240ms cubic-bezier(.2,.75,.25,1), visibility 0s;
+  }
+  .cafe-index[data-picker-motion] .menu-index-list[inert] {
+    transition: opacity 140ms ease-in, transform 160ms ease-in, visibility 0s linear 160ms;
+  }
+  .cafe-index[data-picker-motion] .menu-index-toggle .icon:last-child { transition: transform 220ms ease-in-out; }
 }
 @media (max-width: 39em) {
   .cafe-menu-section { --menu-gutter: clamp(13px, 3.8vw, 21px); }

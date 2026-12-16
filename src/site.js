@@ -229,11 +229,12 @@ if (cafeMenu) {
   const compactIndex = matchMedia('(max-width: 43em)');
   cafeMenu.classList.add('with-menu-picker');
 
-  function setPickerOpen(open) {
-    list.hidden = compactIndex.matches && !open;
-    categoryToggle.setAttribute('aria-expanded', String(!list.hidden));
+  function setPickerOpen(open, animate = true) {
+    index.toggleAttribute('data-picker-motion', compactIndex.matches && animate);
+    list.inert = compactIndex.matches && !open;
+    categoryToggle.setAttribute('aria-expanded', String(!list.inert));
   }
-  function markCategory() {
+  function markCategory(animate = true) {
     const target = document.getElementById(location.hash.slice(1));
     const page = target?.closest('.cafe-menu-page');
     const activeHash = page ? '#' + page.id : categories[0].hash;
@@ -241,11 +242,11 @@ if (cafeMenu) {
       if (link.hash === activeHash) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
-    setPickerOpen(location.hash === indexHash);
+    setPickerOpen(location.hash === indexHash, animate);
   }
   categoryToggle.addEventListener('click', () => {
-    setPickerOpen(list.hidden);
-    if (!list.hidden && index.getBoundingClientRect().bottom + list.offsetHeight > window.innerHeight) {
+    setPickerOpen(list.inert);
+    if (!list.inert && index.getBoundingClientRect().bottom + list.offsetHeight > window.innerHeight) {
       index.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'instant' : 'smooth' });
     }
   });
@@ -262,20 +263,20 @@ if (cafeMenu) {
     }
   });
   index.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && compactIndex.matches && !list.hidden) {
+    if (event.key === 'Escape' && compactIndex.matches && !list.inert) {
       setPickerOpen(false);
       categoryToggle.focus({ preventScroll: true });
     }
   });
   document.addEventListener('click', event => {
-    if (compactIndex.matches && !list.hidden && !index.contains(event.target) && !event.target.closest('.menu-index-return')) setPickerOpen(false);
+    if (compactIndex.matches && !list.inert && !index.contains(event.target) && !event.target.closest('.menu-index-return')) setPickerOpen(false);
   });
   index.addEventListener('focusout', event => {
     if (compactIndex.matches && event.relatedTarget && !index.contains(event.relatedTarget)) setPickerOpen(false);
   });
-  compactIndex.addEventListener('change', () => setPickerOpen(list.contains(document.activeElement) || location.hash === indexHash));
-  markCategory();
-  window.addEventListener('hashchange', markCategory);
+  compactIndex.addEventListener('change', () => setPickerOpen(list.contains(document.activeElement) || location.hash === indexHash, false));
+  markCategory(false);
+  window.addEventListener('hashchange', () => markCategory());
 
   const fallback = cafeMenu.querySelector('#cafe-photo-fallback');
   function replaceFailedPhoto(image) {
