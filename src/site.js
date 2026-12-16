@@ -16,16 +16,6 @@ if (arrivalGuide && 'ResizeObserver' in window) {
   }).observe(arrivalGuide);
 }
 
-// Give native fragment navigation its animation only for an activated link.
-document.addEventListener('click', event => {
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const link = event.target.closest?.('a[href]');
-  if (!link?.hash || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
-  if (link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return;
-  document.documentElement.classList.add('scroll-to-section');
-  requestAnimationFrame(() => document.documentElement.classList.remove('scroll-to-section'));
-});
-
 function resetZones() {
   dropdown.open = false;
   nav.scrollTop = 0;
@@ -89,6 +79,80 @@ document.addEventListener('keydown', e => {
     toggle.focus({ preventScroll: true });
   }
 });
+
+function pageScrollY() {
+  const root = document.documentElement;
+  return Math.max(0, Math.min(scrollY, root.scrollHeight - root.clientHeight));
+}
+
+// Reverse the same slide when the visitor changes direction mid-animation.
+const navSlide = masthead.animate?.(
+  [{transform: 'translateY(0)'}, {transform: 'translateY(var(--nav-offscreen))'}],
+  {duration: 360, easing: 'cubic-bezier(.38, 0, .65, .86)'}
+);
+navSlide?.cancel();
+reduceMotion.addEventListener('change', event => { if (event.matches) navSlide?.cancel(); });
+
+let navScrollOrigin = pageScrollY();
+let followingFragment = Boolean(location.hash);
+function setNavHidden(hidden, y, immediate = false) {
+  navScrollOrigin = y;
+  const changed = masthead.classList.contains('nav-hidden') !== hidden;
+  masthead.classList.toggle('nav-hidden', hidden);
+  if (immediate || reduceMotion.matches) {
+    navSlide?.cancel();
+  } else if (changed && navSlide) {
+    navSlide.updatePlaybackRate(hidden ? 1 : -1);
+    navSlide.play();
+  }
+}
+masthead.addEventListener('focusin', event => setNavHidden(false, pageScrollY(), event.target.matches(':focus-visible')));
+masthead.addEventListener('click', () => setNavHidden(false, pageScrollY()));
+
+let navScrollFrame = 0;
+function updateScrollNav() {
+  navScrollFrame = 0;
+  const y = pageScrollY();
+  const focused = document.activeElement;
+  const keyboardFocus = masthead.contains(focused) && focused.matches(':focus-visible');
+  const menuOpen = compactNav.matches ? nav.classList.contains('open') : dropdown.open;
+  if (y === 0 || followingFragment || menuOpen || keyboardFocus) {
+    setNavHidden(false, y, keyboardFocus);
+    return;
+  }
+
+  // Accumulate small steps from the last turning point and ignore scroll jitter.
+  if (masthead.classList.contains('nav-hidden')) {
+    navScrollOrigin = Math.max(navScrollOrigin, y);
+    if (navScrollOrigin - y >= 6) setNavHidden(false, y);
+  } else {
+    navScrollOrigin = Math.min(navScrollOrigin, y);
+    if (y - navScrollOrigin >= 14) setNavHidden(true, y);
+  }
+}
+window.addEventListener('scroll', () => {
+  if (!navScrollFrame) navScrollFrame = requestAnimationFrame(updateScrollNav);
+}, {passive:true});
+window.addEventListener('pageshow', () => { navScrollOrigin = pageScrollY(); });
+
+// Keep the navbar visible during same-page navigation, including the opening-hours shortcut.
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest?.('a[href]');
+  if (!link?.hash || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+  if (link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return;
+  followingFragment = true;
+  setNavHidden(false, pageScrollY());
+  document.documentElement.classList.add('scroll-to-section');
+  requestAnimationFrame(() => document.documentElement.classList.remove('scroll-to-section'));
+});
+window.addEventListener('scrollend', () => {
+  if (followingFragment) navScrollOrigin = pageScrollY();
+  followingFragment = false;
+});
+for (const event of ['wheel', 'pointerdown', 'keydown']) {
+  window.addEventListener(event, () => { followingFragment = false; }, {passive:true, capture:true});
+}
 
 const footerGroups = document.querySelectorAll('.footer-nav details');
 const wideFooter = matchMedia('(min-width:48em)');
@@ -284,13 +348,15 @@ window.addEventListener('pagehide', () => {
   document.documentElement.classList.remove('scroll-to-section');
   try {
     const footer = {wide: wideFooter.matches, open: Array.from(footerGroups, group => group.open)};
-    sessionStorage.setItem(positionKey, JSON.stringify({hash: location.hash, top: Math.max(0, scrollY), footer}));
+    const navHidden = masthead.classList.contains('nav-hidden');
+    sessionStorage.setItem(positionKey, JSON.stringify({hash: location.hash, top: Math.max(0, scrollY), footer, navHidden}));
   } catch {}
 });
 
 // WebKit can miss a recent scroll or reapply a URL fragment during reload.
 // Hold the saved offset through the first paints, yielding immediately to input.
 if (navigationType === 'reload' && savedReadingPosition?.hash === location.hash && Number.isFinite(savedReadingPosition.top)) {
+  followingFragment = false;
   // An offset inside an expanded footer can exceed the height of the collapsed page.
   const footer = savedReadingPosition.footer;
   if (footer?.wide === wideFooter.matches && Array.isArray(footer.open)) {
@@ -303,6 +369,8 @@ if (navigationType === 'reload' && savedReadingPosition?.hash === location.hash 
     if (Math.abs(scrollY - savedReadingPosition.top) > 0.5) {
       window.scrollTo({top: savedReadingPosition.top, behavior: 'instant'});
     }
+    const y = pageScrollY();
+    setNavHidden(y > 0 && savedReadingPosition.navHidden === true, y, true);
   };
   for (const event of ['pointerdown', 'wheel', 'keydown', 'click', 'hashchange', 'pagehide']) {
     window.addEventListener(event, finish, {...options, capture: true});

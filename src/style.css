@@ -100,7 +100,11 @@ h3 { font: 760 clamp(21px, 1.9vw, 30px)/1.09 var(--head); letter-spacing: -.04em
 .text-link:hover .icon { transform: translateX(3px); }
 
 /* The illustrated beam anchors the ropes. Only the controls intercept clicks. */
-.masthead { position: fixed; inset: 0 0 auto; z-index: 10; pointer-events: none; }
+.masthead {
+  --nav-offscreen: calc(-100% - 12px);
+  position: fixed; inset: 0 0 auto; z-index: 10; pointer-events: none;
+}
+.masthead.nav-hidden { transform: translateY(var(--nav-offscreen)); }
 .masthead::before {
   content: ""; position: absolute; inset: 0 0 -4px;
   background: linear-gradient(to bottom, #1e412f8f, #1e412f63 32%, #1e412f19 72%, transparent);
