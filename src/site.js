@@ -6,6 +6,16 @@ const scrim = document.querySelector('.nav-scrim');
 const compactNav = matchMedia('(max-width:47.5em)');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+// Give native fragment navigation its animation only for an activated link.
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest?.('a[href]');
+  if (!link?.hash || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+  if (link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return;
+  document.documentElement.classList.add('scroll-to-section');
+  requestAnimationFrame(() => document.documentElement.classList.remove('scroll-to-section'));
+});
+
 function resetZones() {
   dropdown.open = false;
   nav.scrollTop = 0;
@@ -172,15 +182,55 @@ if (story) {
     if (!scheduled) scheduled = requestAnimationFrame(paintPosition);
   });
 }
+
+const positionKey = 'rsg-reveal:' + location.pathname + location.search;
+const navigationType = performance.getEntriesByType('navigation')[0]?.type ?? window.navigation?.activation?.navigationType;
+let savedReadingPosition;
+let restoringBelowTop = false;
+if (navigationType === 'reload' || navigationType === 'back_forward' || navigationType === 'traverse') {
+  try {
+    const value = sessionStorage.getItem(positionKey);
+    // Older pages recorded only whether the visitor was below the top.
+    if (value === 'scrolled') restoringBelowTop = true;
+    else {
+      savedReadingPosition = JSON.parse(value);
+      restoringBelowTop = savedReadingPosition?.top > 0;
+    }
+  } catch {}
+}
+window.addEventListener('pagehide', () => {
+  document.documentElement.classList.remove('scroll-to-section');
+  try {
+    sessionStorage.setItem(positionKey, JSON.stringify({hash: location.hash, top: Math.max(0, scrollY)}));
+  } catch {}
+});
+
+// WebKit can miss a recent scroll or reapply a URL fragment during reload.
+// Hold the saved offset through the first paints, yielding immediately to input.
+if (navigationType === 'reload' && savedReadingPosition?.hash === location.hash && Number.isFinite(savedReadingPosition.top)) {
+  const restoring = new AbortController();
+  const options = {passive: true, signal: restoring.signal};
+  const finish = () => restoring.abort();
+  const restore = () => {
+    if (Math.abs(scrollY - savedReadingPosition.top) > 0.5) {
+      window.scrollTo({top: savedReadingPosition.top, behavior: 'instant'});
+    }
+  };
+  for (const event of ['pointerdown', 'wheel', 'keydown', 'click', 'hashchange', 'pagehide']) {
+    window.addEventListener(event, finish, {...options, capture: true});
+  }
+  window.addEventListener('pagereveal', restore, options);
+  window.addEventListener('scroll', restore, options);
+  window.addEventListener('pageshow', () => {
+    restore();
+    requestAnimationFrame(() => requestAnimationFrame(finish));
+  }, options);
+  restore();
+}
+
 if ('IntersectionObserver' in window) {
   const motion = matchMedia('screen and (prefers-reduced-motion: no-preference)');
   const remaining = new Set(document.querySelectorAll('[data-reveal], [data-reveal-group] > *'));
-  const positionKey = 'rsg-reveal:' + location.pathname + location.search;
-  const navigationType = performance.getEntriesByType('navigation')[0]?.type;
-  let restoringBelowTop = false;
-  if (navigationType === 'reload' || navigationType === 'back_forward') {
-    try { restoringBelowTop = sessionStorage.getItem(positionKey) === 'scrolled'; } catch {}
-  }
   let initialView = true;
 
   const observer = new IntersectionObserver(entries => {
@@ -232,10 +282,6 @@ if ('IntersectionObserver' in window) {
   window.addEventListener('pageshow', () => requestAnimationFrame(startReveals));
   window.addEventListener('pagehide', () => {
     restoringBelowTop = window.scrollY > 0;
-    try {
-      if (restoringBelowTop) sessionStorage.setItem(positionKey, 'scrolled');
-      else sessionStorage.removeItem(positionKey);
-    } catch {}
     stopReveals();
   });
 }

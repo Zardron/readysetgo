@@ -52,7 +52,9 @@
   --nav-clearance: calc(var(--nav-height) + 12px);
   --hero-height: clamp(35rem, 18rem + 25vw, 43rem);
   scroll-padding-block-start: var(--nav-clearance);
-  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root.scroll-to-section { scroll-behavior: smooth; }
 }
 * { box-sizing: border-box; }
 body, h1, h2, h3, p, figure, dl, dd { margin: 0; }
