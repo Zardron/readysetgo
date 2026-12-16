@@ -85,26 +85,16 @@ function pageScrollY() {
   return Math.max(0, Math.min(scrollY, root.scrollHeight - root.clientHeight));
 }
 
-// Reverse the same slide when the visitor changes direction mid-animation.
-const navSlide = masthead.animate?.(
-  [{transform: 'translateY(0)'}, {transform: 'translateY(var(--nav-offscreen))'}],
-  {duration: 360, easing: 'cubic-bezier(.38, 0, .65, .86)'}
-);
-navSlide?.cancel();
-reduceMotion.addEventListener('change', event => { if (event.matches) navSlide?.cancel(); });
-
+const navRevealDistance = 10;
+const navHideDistance = 24;
 let navScrollOrigin = pageScrollY();
 let followingFragment = Boolean(location.hash);
 function setNavHidden(hidden, y, immediate = false) {
   navScrollOrigin = y;
-  const changed = masthead.classList.contains('nav-hidden') !== hidden;
+  if (!immediate && masthead.classList.contains('nav-hidden') === hidden) return;
+  // Keyboard focus and reload restoration can settle an in-flight slide immediately.
+  masthead.toggleAttribute('data-scroll-motion', !immediate);
   masthead.classList.toggle('nav-hidden', hidden);
-  if (immediate || reduceMotion.matches) {
-    navSlide?.cancel();
-  } else if (changed && navSlide) {
-    navSlide.updatePlaybackRate(hidden ? 1 : -1);
-    navSlide.play();
-  }
 }
 masthead.addEventListener('focusin', event => setNavHidden(false, pageScrollY(), event.target.matches(':focus-visible')));
 masthead.addEventListener('click', () => setNavHidden(false, pageScrollY()));
@@ -116,7 +106,8 @@ function updateScrollNav() {
   const focused = document.activeElement;
   const keyboardFocus = masthead.contains(focused) && focused.matches(':focus-visible');
   const menuOpen = compactNav.matches ? nav.classList.contains('open') : dropdown.open;
-  if (y === 0 || followingFragment || menuOpen || keyboardFocus) {
+  const topBoundary = masthead.offsetHeight;
+  if (y <= topBoundary || followingFragment || menuOpen || keyboardFocus) {
     setNavHidden(false, y, keyboardFocus);
     return;
   }
@@ -124,10 +115,10 @@ function updateScrollNav() {
   // Accumulate small steps from the last turning point and ignore scroll jitter.
   if (masthead.classList.contains('nav-hidden')) {
     navScrollOrigin = Math.max(navScrollOrigin, y);
-    if (navScrollOrigin - y >= 6) setNavHidden(false, y);
+    if (navScrollOrigin - y >= navRevealDistance) setNavHidden(false, y);
   } else {
     navScrollOrigin = Math.min(navScrollOrigin, y);
-    if (y - navScrollOrigin >= 14) setNavHidden(true, y);
+    if (y - Math.max(navScrollOrigin, topBoundary) >= navHideDistance) setNavHidden(true, y);
   }
 }
 window.addEventListener('scroll', () => {
@@ -370,7 +361,7 @@ if (navigationType === 'reload' && savedReadingPosition?.hash === location.hash 
       window.scrollTo({top: savedReadingPosition.top, behavior: 'instant'});
     }
     const y = pageScrollY();
-    setNavHidden(y > 0 && savedReadingPosition.navHidden === true, y, true);
+    setNavHidden(y > masthead.offsetHeight && savedReadingPosition.navHidden === true, y, true);
   };
   for (const event of ['pointerdown', 'wheel', 'keydown', 'click', 'hashchange', 'pagehide']) {
     window.addEventListener(event, finish, {...options, capture: true});
