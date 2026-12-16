@@ -211,7 +211,7 @@ function parkTime(value) {
  return `<time datetime="${value}">${hour % 12 || 12}:${minutes} ${hour < 12 ? 'AM' : 'PM'}</time>`;
 }
 const hours = rows(parkHours.map(({label, opens, closes}) => [label, `${parkTime(opens)} – ${parkTime(closes)}`]));
-const hoursPanel = `<h3>${icon('clock')}Opening hours</h3>${hours}
+const hoursPanel = `<h3 id="opening-hours" tabindex="-1">${icon('clock')}Opening hours</h3>${hours}
   <p class="visit-note">For holiday or private booking hours, ${a('call the park',phone)}.</p>`;
 const addressAndMap = `<p>${addr}.</p>${a('Get directions '+icon('diag'),map,'visit-directions')}`;
 const visitActions = `<div class="visit-actions">
@@ -345,10 +345,10 @@ const hero = `<section class="story-stage" data-story aria-label="Featured park 
  </section>${tour}`;
 const facts=`<div class="facts"><div class="wrap facts-grid">${[
  ['ticket','Day passes','From AED 80','/tickets/'],
- ['clock','Opening hours','Open daily','/contact-us/#hours-and-directions'],
+ ['clock','Opening hours',`Open daily ${icon('down')}`,'#opening-hours','hours-shortcut'],
  ['cake','Birthday parties','From AED 150 / child','/birthday/'],
  ['pin','Find the park','Al Quoz, Dubai',map]
-].map(([i,t,s,url])=>a(`<span class="fact-icon">${icon(i)}</span><span><small>${t}</small><strong>${s}</strong></span>`,url)).join('')}</div></div>`;
+].map(([symbol,label,value,href,css])=>a(`<span class="fact-icon">${icon(symbol)}</span><span><small>${label}</small><strong>${value}</strong></span>`,href,css)).join('')}</div></div>`;
 const passOptions = [
  {name:'Day pass', price:'80', unit:'from', info:'All-day admission for a child 89 cm and below. Day passes for children 90 cm and above are AED 169.', link:'Compare day passes', hash:'day-passes'},
  {name:'Group visit', price:'699', unit:'for 5 children', info:'Bring five children of any height for AED 699, or ten children for AED 1,299.', link:'See group prices', hash:'coming-with-a-group'},
