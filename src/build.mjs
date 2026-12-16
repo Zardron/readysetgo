@@ -53,7 +53,9 @@ const zones=[
  ['Ready Set Glow','See your colours light up under the blacklights.','glow-room','Neon jungle drawings on the walls of the glow room','/ready-set-glow/']
 ];
 const exploreMenu = `<div class="zone-list-clip"><div class="explore-menu">${zones.map(([name,,file,,url])=>
-  a(`<img src="/assets/${file}-360.webp" width="182" height="78" loading="lazy" alt=""><span>${name}${icon('next')}</span>`,url,'nav-zone')).join('')}</div></div>`;
+  a(`<img src="/assets/${file}-360.webp" width="182" height="78" loading="lazy" alt=""><span>${name}${icon('next')}</span>`,url,'nav-zone')).join('')}
+  <a class="zone-overview" href="/play-zones/"><span>All play zones</span>${icon('arrow')}</a>
+ </div></div>`;
 function navItem(label, href, symbol, name=label) {
  return `<a class="nav-item" href="${href}" aria-label="${name}">${icon(symbol)}<span>${label}</span></a>`;
 }
@@ -62,10 +64,10 @@ const nav = `<header class="masthead"><div class="topbar">${logo}
   <span class="menu-glyph" aria-hidden="true"><i></i></span><span class="menu-words" aria-hidden="true"><span>Menu</span><span>Close</span></span>
  </button>
  <nav id="main-nav" aria-label="Main navigation">
-  <div class="nav-play">
-    ${navItem('Play zones','/play-zones/','arrow','All play zones')}
-    <details class="dropdown"><summary class="zone-toggle" aria-label="Choose a play zone"><span class="zone-prompt">Choose a play zone</span>${icon('down')}</summary>${exploreMenu}</details>
-  </div>
+  <details class="nav-play dropdown">
+    <summary class="nav-item zone-toggle"><span>Play zones</span>${icon('down')}</summary>
+    ${exploreMenu}
+  </details>
   ${navItem('Birthdays','/birthday/','cake')}
   ${navItem('Events','/events/','spark')}
   ${navItem('Visit','/contact-us/','pin','Plan your visit')}
