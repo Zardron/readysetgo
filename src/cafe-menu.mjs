@@ -1,6 +1,6 @@
 import { aed } from './admission.mjs';
 
-// Dishes, prices and photos come from the park's illustrated menu at https://readysetgo.ae/cafe/.
+// The park's illustrated menu supplies the dishes, prices and image references. See ARTWORK.md for the restored plates.
 const food = [
   {
     id: 'breakfast', title: 'Breakfast',
@@ -222,7 +222,7 @@ const drinks = [
   }
 ];
 
-const text = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+const text = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
 const menuCategories = [...food, ...drinks];
 
@@ -238,35 +238,44 @@ function categoryLinks(group, categories) {
     `<li><a href="#menu-${id}">${text(title)}</a></li>`).join('')}</ul></div>`;
 }
 
-function menuDish({name, price, detail, photo, alt}, placeholder) {
-  const picture = photo
-    ? `<img src="/assets/cafe-menu/thumbs/${photo}.webp" width="360" height="270" alt="${text(alt)}" loading="lazy" decoding="async">`
-    : placeholder;
-  return `<div class="menu-dish">
-    <dt>${text(name)}</dt><dd class="dish-price">${aed(price)}</dd>
-    ${detail ? `<dd class="dish-description">${text(detail)}</dd>` : ''}
-    <dd class="dish-photo">${picture}</dd>
-  </div>`;
-}
-
-function menuPage(course, placeholder) {
+function menuPage(course, icon, placeholder) {
   const {id, title, formerAnchor, note, items} = course;
   const isDrink = drinks.includes(course);
   const headingId = formerAnchor || `heading-${id}`;
-  const pictured = items.filter(item => item.photo);
-  const unpictured = items.filter(item => !item.photo);
+  const firstPhoto = items.findIndex(item => item.photo);
+  const entries = items.map(({name, price, detail, photo, alt}, index) => {
+    const photoId = `photo-${id}-${index + 1}`;
+    const dishName = text(name);
+    const amount = aed(price);
+    const label = photo ? `<label>
+      <input class="sr dish-selector" type="radio" name="photos-${id}" aria-controls="${photoId}"${index === firstPhoto ? ' checked' : ''}>
+      ${dishName} ${icon('camera')}<span class="sr">, view photo</span>
+    </label>` : dishName;
+    return `<li class="menu-dish" style="--dish-row:${index + 1}">
+      <div class="dish-entry">
+        <h4 class="dish-name">${label}</h4><span class="dish-price">${amount}</span>
+        ${detail ? `<p class="dish-description">${text(detail)}</p>` : ''}
+        ${photo ? '' : placeholder}
+      </div>
+      ${photo ? `<figure class="dish-photo" id="${photoId}">
+        <div class="dish-media"><img src="/assets/cafe-menu/${isDrink ? 'dishes' : 'plates'}/${photo}.webp"
+          width="${isDrink ? 480 : 800}" height="${isDrink ? 400 : 600}" alt="${text(alt)}" loading="lazy" decoding="async"></div>
+        <figcaption><span class="dish-caption-name">${dishName}</span><span class="dish-caption-price">${amount}</span>
+          ${isDrink ? '' : '<small class="dish-credit">AI-restored menu image</small>'}</figcaption>
+      </figure>` : ''}
+    </li>`;
+  }).join('');
   return `<article class="cafe-menu-page${isDrink ? ' drink-menu' : ''}" id="menu-${id}" tabindex="-1" aria-labelledby="${headingId}">
     <header class="cafe-menu-heading">
-      <h3 id="${headingId}">${text(title)}</h3>${note ? `<p>${text(note)}</p>` : ''}
+      <div><h3 id="${headingId}">${text(title)}</h3>${note ? `<p>${text(note)}</p>` : ''}</div>
+      ${firstPhoto >= 0 ? `<span class="dish-guide">${icon('camera')} Select a camera to view a photo</span>` : ''}
     </header>
-    ${pictured.length ? `<dl class="cafe-dishes cafe-gallery">${pictured.map(item => menuDish(item, placeholder)).join('')}</dl>` : ''}
-    ${pictured.length && unpictured.length ? '<h4 class="cafe-list-heading">Also on the menu</h4>' : ''}
-    ${unpictured.length ? `<dl class="cafe-dishes cafe-list">${unpictured.map(item => menuDish(item, placeholder)).join('')}</dl>` : ''}
+    <ul class="cafe-dishes" role="list" style="--dish-count:${items.length}">${entries}</ul>
   </article>`;
 }
 
 export function cafeMenu(icon) {
-  const placeholder = `<span class="dish-placeholder">${icon('camera')}<span>No photo available</span></span>`;
+  const placeholder = '<span class="dish-placeholder">No photo available</span>';
   return `<div class="cafe-menu">
     <nav class="cafe-index" id="menu-categories" aria-label="Café menu categories" tabindex="-1">
       <h3 class="menu-index-heading"><span>${icon('book')} Categories</span>
@@ -274,7 +283,7 @@ export function cafeMenu(icon) {
       </h3>
       <div class="menu-index-list" id="cafe-category-links">${categoryLinks('Food', food)}${categoryLinks('Drinks', drinks)}</div>
     </nav>
-    <div class="cafe-menu-pages">${menuCategories.map(course => menuPage(course, placeholder)).join('')}
+    <div class="cafe-menu-pages">${menuCategories.map(course => menuPage(course, icon, placeholder)).join('')}
       <a class="menu-index-return" href="#menu-categories">All categories ${icon('down')}</a>
     </div>
     <template id="cafe-photo-fallback">${placeholder}</template>

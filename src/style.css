@@ -1310,7 +1310,8 @@ body[data-page^="family-guides/birthday-"] {
 .cafe-menu-page { min-width: 0; }
 .cafe-menu-page:focus-visible { outline: none; }
 .cafe-menu-heading {
-  position: relative; display: grid; align-content: center; gap: 5px; min-height: 76px; padding-block: 15px;
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 6px 16px; min-height: 76px; padding-block: 15px;
 }
 .cafe-menu-heading::after {
   content: ""; position: absolute; left: 0; bottom: 3px; width: 3rem; height: 3px;
@@ -1318,59 +1319,79 @@ body[data-page^="family-guides/birthday-"] {
 }
 .cafe-menu-page:focus-visible .cafe-menu-heading::after { background: currentColor; }
 .cafe-menu-heading h3 { font: 780 clamp(27px, 3vw, 35px)/1.12 var(--display); letter-spacing: -.035em; }
-.cafe-menu-heading p { color: var(--muted); font-size: 15px; }
+.cafe-menu-heading p { margin-top: 5px; color: var(--muted); font-size: 15px; }
+.dish-guide { display: inline-flex; align-items: center; gap: 6px; color: #526550; font: 600 13px/1.3 var(--head); }
+.dish-guide .icon { width: 15px; height: 15px; }
+/* Each category has one ordered menu and one selected dish photograph. */
 .cafe-dishes {
-  display: grid; gap: 26px clamp(16px, 2.2cqi, 26px);
-  padding-block: 14px 22px;
+  display: grid; gap: 4px; margin: 0; padding: 10px 0 18px;
+  list-style: none;
 }
-.cafe-gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); }
-.menu-dish {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "photo photo" "name price" "detail detail";
-  align-content: start; align-items: baseline; gap: 6px 10px; min-width: 0; break-inside: avoid;
+.menu-dish { min-width: 0; break-inside: avoid; }
+.dish-entry {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline; gap: 5px 12px; padding: 12px 14px; border-radius: 10px;
 }
-.menu-dish dt {
-  grid-area: name;
-  font: 750 clamp(18px, 2cqi, 22px)/1.18 var(--head); letter-spacing: -.025em; overflow-wrap: anywhere;
+.dish-name { margin: 0; font: 740 clamp(17px, 1.85cqi, 21px)/1.2 var(--head); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.dish-name label { cursor: pointer; }
+.dish-name label::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.dish-name .icon { width: 15px; height: 15px; margin-left: 2px; color: #48684e; vertical-align: -.02em; }
+.dish-price, .dish-caption-price {
+  white-space: nowrap; font: 750 14px/1.25 var(--head); font-variant-numeric: tabular-nums;
 }
-.dish-price {
-  grid-area: price; justify-self: end; padding: 3px 8px; border-radius: 6px;
-  background: #fae7b6; color: #334b2e; white-space: nowrap; font: 750 14px/1.25 var(--head);
-  font-variant-numeric: tabular-nums;
-}
+.dish-price { color: #38543a; }
 .dish-description {
-  grid-area: detail; max-width: 56ch; color: #405448;
-  font-size: clamp(14px, 1.5cqi, 16px); line-height: 1.45;
+  grid-column: 1 / -1; max-width: 56ch; color: #42594a; font-size: clamp(14px, 1.4cqi, 16px); line-height: 1.45;
 }
-.dish-photo { grid-area: photo; }
-.cafe-gallery .dish-photo {
-  display: grid; place-items: center; height: clamp(175px, 21cqi, 208px); margin-bottom: 8px;
-  padding: 8px; border-radius: 16px;
-  background: radial-gradient(ellipse at center, #fff6df, #f3e6c9);
+.dish-placeholder { color: #526550; font: 600 12px/1.3 var(--head); }
+.dish-entry > .dish-placeholder { grid-column: 1 / -1; }
+@media (hover: hover) {
+  .dish-entry:has(label:hover) { background: #eef1e1; }
 }
-.drink-menu .cafe-gallery .dish-photo { background: radial-gradient(ellipse at center, #f9f7e6, #e5edd4); }
-.dish-photo img { width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: center; }
-.dish-placeholder {
-  display: inline-flex; align-items: center; gap: 6px; color: #536452; font: 600 12px/1.3 var(--head);
+.dish-entry:has(:checked) { color: #fffbed; background: #204e39; }
+.dish-entry:has(:checked) .dish-price, .dish-entry:has(:checked) .icon { color: #ffdf86; }
+.dish-entry:has(:checked) .dish-description { color: #edf3e1; }
+.dish-entry:has(:focus-visible) { outline: 3px solid #147db6; outline-offset: 2px; }
+.dish-photo { margin: 8px 0 12px; }
+.dish-media {
+  display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center;
+  width: 100%; aspect-ratio: 4 / 3; max-height: 20rem; padding: clamp(10px, 1.9cqi, 22px); border-radius: 16px;
+  background: radial-gradient(ellipse at center, #fcf2da, #f2dfb6);
 }
-.dish-placeholder .icon { width: 15px; height: 15px; }
-.cafe-gallery .dish-placeholder { flex-direction: column; }
-.cafe-gallery .dish-placeholder .icon { width: 24px; height: 24px; }
-.cafe-list-heading {
-  margin: 12px 0; color: var(--ink); font: 750 clamp(21px, 2.4cqi, 26px)/1.2 var(--display); letter-spacing: -.025em;
-}
-.cafe-list {
-  grid-template-columns: minmax(0, 1fr); gap: 25px clamp(25px, 4.5cqi, 50px);
-  margin-bottom: 14px; padding: clamp(16px, 2.3cqi, 25px); border-radius: 14px; background: #f1f2e4;
-}
-.cafe-list .menu-dish { grid-template-areas: "name price" "detail detail" "photo photo"; }
-.cafe-list .dish-price { padding: 0; background: none; }
-.cafe-list .dish-photo { align-self: end; line-height: 0; margin-top: 3px; }
-@container (min-width: 40rem) {
-  .cafe-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@container (min-width: 56rem) {
-  .cafe-menu-page:not(.drink-menu) .cafe-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.drink-menu .dish-media { background: radial-gradient(ellipse at center, #f0f4de, #e0e9ca); }
+.dish-media img { width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: contain; object-position: center; }
+.drink-menu .dish-media img { width: auto; height: auto; max-height: 100%; translate: 0 1%; }
+.dish-caption-name, .dish-caption-price { display: none; }
+.dish-credit { display: block; padding: 5px 2px 0; color: #526550; font: 500 12px/1.3 var(--head); }
+.dish-photo:has(.dish-placeholder) .dish-credit { display: none; }
+@supports selector(:has(:checked)) {
+  .menu-dish:not(:has(:checked)) > .dish-photo { display: none; }
+  @container (min-width: 38rem) {
+    .cafe-dishes:has(.dish-photo) {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      grid-template-rows: repeat(var(--dish-count), min-content) 1fr;
+      column-gap: clamp(16px, 3cqi, 36px);
+    }
+    .menu-dish { display: contents; }
+    .dish-entry { grid-column: 1; grid-row: var(--dish-row); }
+    .dish-photo {
+      grid-column: 2; grid-row: 1 / -1; align-self: start; position: sticky; top: var(--nav-clearance);
+      min-width: 0; margin: 0; border-radius: 16px; background: #f3e2bc;
+    }
+    .dish-media { max-height: clamp(9rem, calc(100svh - var(--nav-clearance) - 5rem), 25rem); border-radius: 16px 16px 0 0; }
+    .dish-photo figcaption {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px;
+      padding: 15px clamp(15px, 2cqi, 24px); border-radius: 0 0 16px 16px; color: #fffbed; background: #204e39;
+      font: 720 clamp(17px, 2cqi, 23px)/1.2 var(--display);
+    }
+    .dish-caption-name, .dish-caption-price { display: block; }
+    .dish-caption-price { color: #ffdf86; }
+    .dish-credit { grid-column: 1 / -1; color: #d4e2ce; padding: 0; }
+    .masthead.nav-hidden ~ main .dish-photo { top: 8px; }
+    @media (prefers-reduced-motion: no-preference) {
+      .masthead[data-scroll-motion] ~ main .dish-photo { transition: top var(--nav-slide); }
+    }
+  }
 }
 .menu-index-return {
   display: none; align-items: center; justify-content: center; gap: 8px; width: fit-content; min-height: 44px;
@@ -1390,11 +1411,13 @@ body[data-page^="family-guides/birthday-"] {
   :where(.cafe-menu-page:target, .cafe-menu-page:has(:target), #full-menu:target .cafe-menu-page:first-child) {
     .cafe-menu-heading h3 { animation: cafe-title-in 260ms ease-out; }
     .cafe-menu-heading::after { animation: cafe-rule-in 370ms ease-out; }
-    .menu-dish { animation: cafe-dish-in 330ms cubic-bezier(.2,.75,.25,1) var(--dish-delay, 25ms) backwards; }
+    .dish-entry { animation: cafe-dish-in 330ms cubic-bezier(.2,.75,.25,1) var(--dish-delay, 25ms) backwards; }
   }
   .menu-dish:nth-child(2) { --dish-delay: 55ms; }
   .menu-dish:nth-child(3) { --dish-delay: 85ms; }
-  .menu-dish:nth-child(n+4), .cafe-gallery ~ .cafe-list .menu-dish { --dish-delay: 115ms; }
+  .menu-dish:nth-child(n+4) { --dish-delay: 115ms; }
+  .menu-dish:has(:checked) .dish-media > img { animation: cafe-photo-in 240ms ease-out; }
+  @keyframes cafe-photo-in { from { opacity: .35; transform: translateY(4px); } }
   @keyframes cafe-title-in { from { opacity: .35; transform: translateX(-8px); } }
   @keyframes cafe-rule-in { from { transform: scaleX(0); } }
   @keyframes cafe-dish-in { from { opacity: .2; transform: translateY(11px); } }
@@ -1446,6 +1469,7 @@ body[data-page^="family-guides/birthday-"] {
 }
 @media (forced-colors: active) {
   .cafe-menu-page:focus-visible { outline: 2px solid Highlight; }
+  .dish-entry:has(:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
 }
 @media print {
   .cafe-menu-section, .cafe-menu-section .section-heading, .cafe-menu-pages {
@@ -1455,12 +1479,12 @@ body[data-page^="family-guides/birthday-"] {
   .cafe-menu { display: block; }
   .cafe-menu-section .section-heading h2 em { color: black; }
   .cafe-index, .menu-index-return, .cafe-menu-section .section-heading::after, .cafe-menu-heading::after,
-  .cafe-list-heading, .cafe-gallery .dish-photo, .cafe-list .dish-photo { display: none; }
+  .dish-photo, .dish-guide, .dish-name .icon, .dish-placeholder, .dish-selector { display: none; }
   .cafe-menu-heading { min-height: 0; break-after: avoid; padding: 14px 0 6px; }
   .cafe-dishes { display: block; columns: 2; column-gap: 24px; margin: 0; padding: 0; background: none; }
-  .cafe-dishes .menu-dish { grid-template: "name price" auto "detail detail" auto / minmax(0, 1fr) auto; gap: 0 10px; padding: 6px 0; background: none; }
-  .dish-price { margin: 0; padding: 0; background: none; color: black; }
-  .dish-description { margin-top: 2px; }
+  .cafe-dishes .menu-dish { display: block; }
+  .dish-entry, .dish-entry:has(:checked) { padding: 6px 0; color: black; background: none; }
+  .dish-entry .dish-price, .dish-entry:has(:checked) :is(.dish-price, .dish-description) { color: black; }
 }
 
 /* Keep the full portrait film in frame and give the venue photos a landscape view. */

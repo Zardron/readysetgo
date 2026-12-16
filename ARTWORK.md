@@ -4,6 +4,20 @@ The homepage chapters, dusk visit ticket, sunset footer and botanical accent use
 
 ## Generation prompts
 
+### Jungle Café food images
+
+The café’s printed menu cropped the edges of 30 plated dishes. The built-in ImageGen editor used each dish image as a reference to reconstruct a full view. The website labels each reconstruction and centers it on an 800 × 600 transparent canvas. The drinks use the original menu images. [Printed menu](https://readysetgo.ae/cafe/) · [Source images](assets/cafe-menu/dishes/) · [Restored food images](assets/cafe-menu/plates/)
+
+**Fries, wings and nachos**
+
+> Perform a precise photographic edge repair for the Jungle Café menu. The attached local image is the EDIT TARGET: [dish]. The printed page cut a small curved slice off the [side] of the dish, creating a conspicuous vertical flat edge. Outpaint that missing slice so the serving vessel has a single continuous, naturally rounded, complete perimeter. Continue only the food and ceramic at the cut. Preserve the rest of this exact photo: quantities, ingredient placement, perspective, highlights, original grey plate, original camera view and colors. Use the same composition as the authentic photo, scaled uniformly and centered with clear space on every side. Render a wide 4:3 isolated food photograph on genuine transparent alpha, cleanly cut out, with around 10 percent breathing room on all four sides, no background, printed text, new garnishes, logos or props. No part of the plate or food touches an image boundary.
+
+**Other plated dishes**
+
+The edit prompt specifies the dish, the clipped side, and the shape of its plate, tray or pizza board.
+
+> Precisely repair the clipped SIDE edge of the menu photograph of DISH in the attached EDIT TARGET. Reconstruct only the small missing slice of the actual original serving vessel and any cut ends at that edge. SCENE. Follow the visible curve to make a complete continuous perimeter. Preserve every original ingredient, portion, size, position, plate or board material, camera angle, colors and lighting. Treat the surviving photo as locked. Make a clean isolated high-detail 4:3 cutout on genuine transparent alpha with even breathing room of at least 10% all around the entire subject. The whole dish fits comfortably inside the frame. No text, no new garnish, no new props, no surface beneath.
+
 ### Hanging entrance signs
 
 The sticky navigation uses two transparent WebP illustrations from the built-in ImageGen tool. The beam spans the entrance. Each destination has its own HTML label on a wooden sign. [Crossbeam](assets/story/entrance-beam.webp) · [Hanging sign](assets/story/entrance-sign.webp)

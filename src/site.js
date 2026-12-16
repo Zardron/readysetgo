@@ -278,6 +278,22 @@ if (cafeMenu) {
   markCategory(false);
   window.addEventListener('hashchange', () => markCategory());
 
+  cafeMenu.addEventListener('change', event => {
+    const choice = event.target;
+    if (!choice.matches('.dish-selector')) return;
+    const photo = document.getElementById(choice.getAttribute('aria-controls'));
+    if (getComputedStyle(photo).position === 'sticky') return;
+    // Closing the previous inline photo can move the selected dish above the viewport.
+    requestAnimationFrame(() => {
+      if (!choice.checked || !photo.offsetHeight) return;
+      const entry = choice.closest('.dish-entry');
+      const top = Math.max(0, masthead.getBoundingClientRect().bottom) + 8;
+      if (entry.getBoundingClientRect().top < top || photo.getBoundingClientRect().bottom > innerHeight - 8) {
+        entry.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+      }
+    });
+  });
+
   const fallback = cafeMenu.querySelector('#cafe-photo-fallback');
   function replaceFailedPhoto(image) {
     image.replaceWith(fallback.content.cloneNode(true));
