@@ -6,6 +6,16 @@ const scrim = document.querySelector('.nav-scrim');
 const compactNav = matchMedia('(max-width:47.5em)');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+// The hours and directions sit side by side on desktop and stack on mobile.
+const arrivalGuide = document.querySelector('.arrival-guide');
+if (arrivalGuide && 'ResizeObserver' in window) {
+  const heading = arrivalGuide.querySelector('#opening-hours');
+  new ResizeObserver(() => {
+    const belowHeading = arrivalGuide.getBoundingClientRect().bottom - heading.getBoundingClientRect().top;
+    heading.style.setProperty('--guide-below-heading', `${belowHeading}px`);
+  }).observe(arrivalGuide);
+}
+
 // Give native fragment navigation its animation only for an activated link.
 document.addEventListener('click', event => {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

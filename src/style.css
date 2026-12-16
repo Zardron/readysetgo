@@ -533,15 +533,15 @@ main > .visit { padding-block-end: clamp(50px, 7vw, 105px); }
 .park-footer:has(.footer-visit)::after { content: none; }
 .footer-visit {
   --guide-lift: clamp(22px, 3.1vw, 48px);
-  --lookout-height: clamp(285px, 29vw, 550px);
   --edge-height: inherit;
   padding: 0;
   background: transparent;
 }
-.lookout { position: relative; isolation: isolate; display: grid; align-items: center; min-height: var(--lookout-height); }
+.lookout { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(285px, 29vw, 550px); }
 .footer-visit #opening-hours {
-  /* Show as much of the illustration as fits above the weekly timetable. */
-  scroll-margin-block-start: clamp(0px, calc(100svh - var(--nav-clearance) - 14rem), var(--lookout-height));
+  /* Stop with the guide's bottom edge in view, keeping the heading clear of the navbar. */
+  scroll-margin-block-start: max(0px,
+    calc(100dvh - var(--nav-clearance) - var(--guide-below-heading, 14rem) - 14px - env(safe-area-inset-bottom)));
 }
 .lookout-art {
   position: absolute; inset: calc(-1 * var(--edge-height)) 0 0; z-index: -1;
@@ -731,7 +731,8 @@ main > .visit { padding-block-end: clamp(50px, 7vw, 105px); }
   .footer-top span { display: none; }
 }
 @media (max-width:700px) {
-  .footer-visit { --guide-lift: 19px; --lookout-height: clamp(248px, 71vw, 390px); }
+  .footer-visit { --guide-lift: 19px; }
+  .lookout { min-height: clamp(248px, 71vw, 390px); }
   .lookout-art img { object-position: center 55%; }
   .lookout-copy {
     display: flex; flex-direction: column; justify-content: space-between; width: 90%; min-height: inherit;
