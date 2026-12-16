@@ -1253,7 +1253,7 @@ body[data-page^="family-guides/birthday-"] {
   --surface: #e8edda;
   --menu-gutter: clamp(16px, 2.6vw, 34px);
 }
-.cafe-menu-section > .wrap { width: min(92%, 72rem); }
+.cafe-menu-section > .wrap { width: 100%; }
 .cafe-menu-section .section-heading {
   position: relative; overflow: hidden; margin: 0 0 14px; padding: 19px var(--menu-gutter);
   color: var(--paper); background: #204c39; border-top: 4px solid #c9974f; border-radius: 18px;
@@ -1283,6 +1283,7 @@ body[data-page^="family-guides/birthday-"] {
 }
 .menu-index-heading .icon { color: #547247; }
 .menu-index-toggle { display: none; }
+:is(.cafe-index, .menu-index-toggle):focus-visible { outline-offset: -3px; }
 .menu-index-list {
   display: grid; gap: 12px; overflow-y: auto; padding: 14px 10px;
 }
@@ -1400,7 +1401,6 @@ body[data-page^="family-guides/birthday-"] {
   .cafe-menu-section, .cafe-menu-section .section-heading, .cafe-menu-pages {
     color: black; background: white; border: 0; border-radius: 0; box-shadow: none; padding: 0;
   }
-  .cafe-menu-section > .wrap { width: 100%; }
   .cafe-menu { display: block; }
   .cafe-menu-section .section-heading h2 em { color: black; }
   .cafe-index, .menu-index-return, .cafe-menu-section .section-heading::after, .dish-photo { display: none; }
