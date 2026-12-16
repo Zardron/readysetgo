@@ -238,26 +238,27 @@ function categoryLinks(group, categories) {
     `<li><a href="#menu-${id}">${text(title)}</a></li>`).join('')}</ul></div>`;
 }
 
-function menuDish({name, price, detail, photo, alt}, placeholder) {
-  const thumbnail = photo
-    ? `<img src="/assets/cafe-menu/thumbs/${photo}.webp" width="360" height="270" alt="${text(alt)}" loading="lazy" decoding="async">`
+function menuDish({name, price, detail, photo, alt}, placeholder, photoSize) {
+  const picture = photo
+    ? `<img src="/assets/cafe-menu/dishes/${photo}.webp" ${photoSize} alt="${text(alt)}" loading="lazy" decoding="async">`
     : placeholder;
   return `<div class="menu-dish">
     <dt>${text(name)}</dt><dd class="dish-price">${aed(price)}</dd>
     ${detail ? `<dd class="dish-description">${text(detail)}</dd>` : ''}
-    <dd class="dish-photo">${thumbnail}</dd>
+    <dd class="dish-photo">${picture}</dd>
   </div>`;
 }
 
 function menuPage(course, placeholder) {
   const {id, title, formerAnchor, note, items} = course;
   const isDrink = drinks.includes(course);
+  const photoSize = isDrink ? 'width="480" height="400"' : 'width="720" height="480"';
   const headingId = formerAnchor || `heading-${id}`;
   return `<article class="cafe-menu-page${isDrink ? ' drink-menu' : ''}" id="menu-${id}" tabindex="-1" aria-labelledby="${headingId}">
     <header class="cafe-menu-heading">
       <h3 id="${headingId}">${text(title)}</h3>${note ? `<p>${text(note)}</p>` : ''}
     </header>
-    <dl class="cafe-dishes">${items.map(item => menuDish(item, placeholder)).join('')}</dl>
+    <dl class="cafe-dishes">${items.map(item => menuDish(item, placeholder, photoSize)).join('')}</dl>
   </article>`;
 }
 
