@@ -221,11 +221,18 @@ if (pageContents) {
 
 const cafeMenu = document.querySelector('.cafe-menu');
 if (cafeMenu) {
-  const list = cafeMenu.querySelector('.cafe-index details');
-  const summary = list.querySelector('summary');
+  const index = cafeMenu.querySelector('.cafe-index');
+  const list = index.querySelector('.menu-index-list');
+  const categoryToggle = index.querySelector('.menu-index-toggle');
   const categories = [...list.querySelectorAll('a')];
-  const indexHash = '#menu-categories';
+  const indexHash = '#' + index.id;
+  const compactIndex = matchMedia('(max-width: 43em)');
   cafeMenu.classList.add('with-menu-picker');
+
+  function setPickerOpen(open) {
+    list.hidden = compactIndex.matches && !open;
+    categoryToggle.setAttribute('aria-expanded', String(!list.hidden));
+  }
   function markCategory() {
     const target = document.getElementById(location.hash.slice(1));
     const page = target?.closest('.cafe-menu-page');
@@ -234,40 +241,52 @@ if (cafeMenu) {
       if (link.hash === activeHash) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
-    list.open = location.hash === indexHash;
+    setPickerOpen(location.hash === indexHash);
   }
-  summary.addEventListener('click', () => {
-    if (list.open) return;
-    requestAnimationFrame(() => {
-      if (list.open) list.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'instant' : 'smooth' });
-    });
+  categoryToggle.addEventListener('click', () => {
+    setPickerOpen(list.hidden);
+    if (!list.hidden && index.getBoundingClientRect().bottom + list.offsetHeight > window.innerHeight) {
+      index.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+    }
   });
   cafeMenu.addEventListener('click', event => {
     const link = event.target.closest('a');
-    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!compactIndex.matches || !link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (link.hash === indexHash) {
       event.preventDefault();
-      list.open = true;
-      summary.focus({ preventScroll: true });
-      summary.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+      setPickerOpen(true);
+      categoryToggle.focus({ preventScroll: true });
+      categoryToggle.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'instant' : 'smooth' });
     } else if (list.contains(link)) {
-      list.open = false;
+      setPickerOpen(false);
     }
   });
-  list.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && list.open) {
-      list.open = false;
-      summary.focus({ preventScroll: true });
+  index.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && compactIndex.matches && !list.hidden) {
+      setPickerOpen(false);
+      categoryToggle.focus({ preventScroll: true });
     }
   });
   document.addEventListener('click', event => {
-    if (!list.contains(event.target) && !event.target.closest('.menu-index-return')) list.open = false;
+    if (compactIndex.matches && !list.hidden && !index.contains(event.target) && !event.target.closest('.menu-index-return')) setPickerOpen(false);
   });
-  list.addEventListener('focusout', event => {
-    if (event.relatedTarget && !list.contains(event.relatedTarget)) list.open = false;
+  index.addEventListener('focusout', event => {
+    if (compactIndex.matches && event.relatedTarget && !index.contains(event.relatedTarget)) setPickerOpen(false);
   });
+  compactIndex.addEventListener('change', () => setPickerOpen(list.contains(document.activeElement) || location.hash === indexHash));
   markCategory();
   window.addEventListener('hashchange', markCategory);
+
+  const fallback = cafeMenu.querySelector('#cafe-photo-fallback');
+  function replaceFailedPhoto(image) {
+    image.replaceWith(fallback.content.cloneNode(true));
+  }
+  cafeMenu.addEventListener('error', event => {
+    if (event.target.matches?.('.dish-photo img')) replaceFailedPhoto(event.target);
+  }, true);
+  for (const image of cafeMenu.querySelectorAll('.dish-photo img')) {
+    if (image.complete && !image.naturalWidth) replaceFailedPhoto(image);
+  }
 }
 
 const story = document.querySelector('[data-story]');

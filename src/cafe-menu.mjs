@@ -234,19 +234,22 @@ export function cafePrice(category, name) {
 }
 
 function categoryLinks(group, categories) {
-  return `<div class="menu-index-group"><h3>${group}</h3><ul>${categories.map(({id, title}) =>
+  return `<div class="menu-index-group"><h4>${group}</h4><ul>${categories.map(({id, title}) =>
     `<li><a href="#menu-${id}">${text(title)}</a></li>`).join('')}</ul></div>`;
 }
 
-function menuDish({name, price, detail, photo, alt}) {
+function menuDish({name, price, detail, photo, alt}, placeholder) {
+  const thumbnail = photo
+    ? `<img src="/assets/cafe-menu/thumbs/${photo}.webp" width="360" height="270" alt="${text(alt)}" loading="lazy" decoding="async">`
+    : placeholder;
   return `<div class="menu-dish">
     <dt>${text(name)}</dt><dd class="dish-price">${aed(price)}</dd>
     ${detail ? `<dd class="dish-description">${text(detail)}</dd>` : ''}
-    ${photo ? `<dd class="dish-photo"><img src="/assets/cafe-menu/thumbs/${photo}.webp" width="360" height="270" alt="${text(alt)}" loading="lazy" decoding="async"></dd>` : ''}
+    <dd class="dish-photo">${thumbnail}</dd>
   </div>`;
 }
 
-function menuPage(course) {
+function menuPage(course, placeholder) {
   const {id, title, formerAnchor, note, items} = course;
   const isDrink = drinks.includes(course);
   const headingId = formerAnchor || `heading-${id}`;
@@ -254,18 +257,22 @@ function menuPage(course) {
     <header class="cafe-menu-heading">
       <h3 id="${headingId}">${text(title)}</h3>${note ? `<p>${text(note)}</p>` : ''}
     </header>
-    <dl class="cafe-dishes">${items.map(menuDish).join('')}</dl>
+    <dl class="cafe-dishes">${items.map(item => menuDish(item, placeholder)).join('')}</dl>
   </article>`;
 }
 
 export function cafeMenu(icon) {
+  const placeholder = `<span class="dish-placeholder">${icon('camera')}<span>No photo available</span></span>`;
   return `<div class="cafe-menu">
-    <nav class="cafe-index" aria-label="Café menu categories">
-      <details><summary id="menu-categories">${icon('book')}<span>Categories</span>${icon('down')}</summary>
-        <div class="menu-index-list">${categoryLinks('Food', food)}${categoryLinks('Drinks', drinks)}</div>
-      </details>
+    <nav class="cafe-index" id="menu-categories" aria-label="Café menu categories" tabindex="-1">
+      <h3 class="menu-index-heading"><span>${icon('book')} Categories</span>
+        <button type="button" class="menu-index-toggle" aria-expanded="false" aria-controls="cafe-category-links">${icon('book')} Categories ${icon('down')}</button>
+      </h3>
+      <div class="menu-index-list" id="cafe-category-links">${categoryLinks('Food', food)}${categoryLinks('Drinks', drinks)}</div>
     </nav>
-    <div class="cafe-menu-pages">${menuCategories.map(menuPage).join('')}</div>
-    <a class="menu-index-return" href="#menu-categories">All categories ${icon('down')}</a>
+    <div class="cafe-menu-pages">${menuCategories.map(course => menuPage(course, placeholder)).join('')}
+      <a class="menu-index-return" href="#menu-categories">All categories ${icon('down')}</a>
+    </div>
+    <template id="cafe-photo-fallback">${placeholder}</template>
   </div>`;
 }
