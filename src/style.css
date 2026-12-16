@@ -1251,11 +1251,14 @@ body[data-page^="family-guides/birthday-"] {
 }
 /* Keep the category index beside the menu sheet while browsing dishes. */
 .cafe-menu-section {
-  --surface: #e8edda;
-  --menu-gutter: clamp(16px, 2.6vw, 34px);
+  --surface: #f0ead9;
+  --menu-gutter: clamp(16px, 2.4vw, 36px);
+  --menu-banner-height: clamp(4rem, 7vw, 5rem);
+  --menu-banner-gap: 14px;
 }
 .cafe-menu-section .section-heading {
-  position: relative; overflow: hidden; margin: 0 0 14px; padding: 19px var(--menu-gutter);
+  position: relative; overflow: hidden; align-items: center; min-height: var(--menu-banner-height);
+  margin: 0 0 var(--menu-banner-gap); padding: 8px var(--menu-gutter);
   color: var(--paper); background: #204c39; border-top: 4px solid #c9974f; border-radius: 18px;
 }
 .cafe-menu-section .section-heading h2 {
@@ -1267,16 +1270,20 @@ body[data-page^="family-guides/birthday-"] {
   background: url('/assets/story/foliage.webp') right center / 100% auto no-repeat; pointer-events: none;
 }
 .cafe-menu {
-  display: grid; grid-template-columns: clamp(11rem, 21%, 15rem) minmax(0, 1fr);
+  display: grid; grid-template-columns: clamp(11rem, 18%, 13.5rem) minmax(0, 1fr);
   align-items: start; gap: clamp(12px, 1.7vw, 24px); isolation: isolate; color: var(--ink);
 }
-.cafe-index, .cafe-menu-pages { border: 1px solid #bdc4a9; border-radius: 16px; box-shadow: 0 3px 0 #d1c6a6; }
-.cafe-menu-pages { container-type: inline-size; min-width: 0; padding: 0 var(--menu-gutter) 10px; background: #fffbef; }
+.cafe-menu-pages {
+  container-type: inline-size; min-width: 0; padding: 0 var(--menu-gutter) 20px;
+  background: #fffaf0; border: 1px solid #d9cbaa; border-radius: 12px 22px 20px 12px;
+  box-shadow: 0 4px 0 -1px #eadcc1, 0 7px 0 -2px #cdbc96;
+}
 .cafe-index {
   position: sticky; top: var(--nav-clearance); z-index: 1;
   display: grid; grid-template-rows: auto minmax(0, 1fr);
   /* A stable height keeps the content below short categories in place during the slide. */
-  max-height: calc(100dvh - var(--nav-clearance) - 12px); background: #f2f4e4;
+  max-height: calc(100dvh - var(--nav-clearance) - 12px); background: #f7f5e7;
+  border: 1px solid #c9ccb5; border-radius: 14px; box-shadow: 0 3px 0 -1px #d6ccb2;
 }
 @media screen and (width > 43em) {
   .masthead.nav-hidden ~ main .cafe-index { top: 8px; }
@@ -1284,114 +1291,104 @@ body[data-page^="family-guides/birthday-"] {
     .masthead[data-scroll-motion] ~ main .cafe-index { transition: top var(--nav-slide); }
   }
 }
-.menu-index-heading { margin: 0; color: #244b36; border-bottom: 1px solid #c4cfaf; }
+.menu-index-heading { margin: 0; border-radius: 13px 13px 0 0; color: #fff9e8; background: #244b36; }
 .menu-index-heading > span, .menu-index-toggle {
   display: flex; align-items: center; gap: 9px; padding: 16px; font: 740 20px/1.15 var(--head); letter-spacing: -.025em;
 }
-.menu-index-heading .icon { color: #547247; }
+.menu-index-heading .icon { color: #f3cf82; }
 .menu-index-toggle { display: none; }
 :is(.cafe-index, .menu-index-toggle):focus-visible { outline-offset: -3px; }
 .menu-index-list {
   display: grid; gap: 12px; overflow-y: auto; padding: 14px 10px;
 }
-.menu-index-group + .menu-index-group { padding-top: 12px; border-top: 1px solid #c4cfaf; }
+.menu-index-group + .menu-index-group { padding-top: 6px; }
 .menu-index-group h4 { margin: 0 9px 5px; color: #486443; font: 760 12px/1.3 var(--head); letter-spacing: .07em; text-transform: uppercase; }
 .menu-index-group ul { list-style: none; margin: 0; padding: 0; }
 .menu-index-group a {
   display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 35px; padding: 7px 10px;
   border-radius: 8px; font: 650 15px/1.25 var(--head); text-decoration: none;
 }
-.menu-index-group a:hover { background: #e0e9ce; }
-.menu-index-group a[aria-current="location"] { color: #fff9de; background: #235039; }
+.menu-index-group a:hover { background: #e6ead5; }
+.menu-index-group a[aria-current="location"] { color: #183e2e; background: #f4d692; }
 .menu-index-group a[aria-current]::after {
   content: ""; width: 6px; height: 6px; flex: none; margin-right: 3px;
   border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg);
 }
-.cafe-menu-page { min-width: 0; }
+.cafe-menu-page {
+  --category-inset: clamp(20px, 2.5cqi, 32px);
+  /* A category link brings the menu banner below the returning navbar. */
+  --menu-lead: calc(var(--menu-banner-height) + var(--menu-banner-gap) + 1px);
+  min-width: 0; scroll-margin-block-start: var(--menu-lead);
+}
 .cafe-menu-page:focus-visible { outline: none; }
 .cafe-menu-heading {
-  position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 6px 16px; min-height: 76px; padding-block: 15px;
+  padding: var(--category-inset) 0 14px;
 }
-.cafe-menu-heading::after {
-  content: ""; position: absolute; left: 0; bottom: 3px; width: 3rem; height: 3px;
-  border-radius: 3px; background: #c9974f; transform-origin: left;
+.cafe-menu-heading h3 {
+  color: #184634; font: 800 clamp(32px, 5cqi, 55px)/1.06 var(--display); letter-spacing: -.045em;
+  scroll-margin-block-start: calc(var(--menu-lead) + var(--category-inset));
 }
-.cafe-menu-page:focus-visible .cafe-menu-heading::after { background: currentColor; }
-.cafe-menu-heading h3 { font: 780 clamp(27px, 3vw, 35px)/1.12 var(--display); letter-spacing: -.035em; }
-.cafe-menu-heading p { margin-top: 5px; color: var(--muted); font-size: 15px; }
-.dish-guide { display: inline-flex; align-items: center; gap: 6px; color: #526550; font: 600 13px/1.3 var(--head); }
-.dish-guide .icon { width: 15px; height: 15px; }
-/* Each category has one ordered menu and one selected dish photograph. */
+.cafe-menu-heading p { margin-top: 6px; color: #465947; font-size: 15px; }
+
+/* A dish and its price stay together when the menu flows into the next printed column. */
 .cafe-dishes {
-  display: grid; gap: 4px; margin: 0; padding: 10px 0 18px;
-  list-style: none;
+  --menu-columns: 1;
+  column-count: var(--menu-columns); column-gap: clamp(22px, 2.8cqi, 36px);
+  list-style: none; margin: 0; padding: 0;
 }
-.menu-dish { min-width: 0; break-inside: avoid; }
-.dish-entry {
-  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto;
-  align-items: baseline; gap: 5px 12px; padding: 12px 14px; border-radius: 10px;
+.menu-dish {
+  display: flow-root; min-width: 0; break-inside: avoid; padding-bottom: clamp(18px, 2cqi, 26px);
 }
-.dish-name { margin: 0; font: 740 clamp(17px, 1.85cqi, 21px)/1.2 var(--head); letter-spacing: -.025em; overflow-wrap: anywhere; }
-.dish-name label { cursor: pointer; }
-.dish-name label::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
-.dish-name .icon { width: 15px; height: 15px; margin-left: 2px; color: #48684e; vertical-align: -.02em; }
-.dish-price, .dish-caption-price {
-  white-space: nowrap; font: 750 14px/1.25 var(--head); font-variant-numeric: tabular-nums;
+.dish-photo {
+  --napkin: #f3cc85;
+  --check: #d99f4a4d;
+  position: relative; isolation: isolate; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center; width: 100%; aspect-ratio: 4 / 3; max-height: 17.5rem; margin-bottom: 10px;
 }
-.dish-price { color: #38543a; }
-.dish-description {
-  grid-column: 1 / -1; max-width: 56ch; color: #42594a; font-size: clamp(14px, 1.4cqi, 16px); line-height: 1.45;
+.dish-photo::before {
+  content: ""; position: absolute; z-index: -1; inset: 14% 6% 10%;
+  border-radius: 12px 5px 10px 5px; transform: rotate(-4deg);
+  background: repeating-linear-gradient(0deg, transparent 0 8px, var(--check) 8px 16px),
+    repeating-linear-gradient(90deg, transparent 0 8px, var(--check) 8px 16px), var(--napkin);
 }
-.dish-placeholder { color: #526550; font: 600 12px/1.3 var(--head); }
+.dish-illustrated:nth-child(3n + 2 of .dish-illustrated) .dish-photo { --napkin: #d4dfbf; --check: #9cb89057; }
+.dish-illustrated:nth-child(3n + 2 of .dish-illustrated) .dish-photo::before { transform: rotate(4deg); }
+.dish-illustrated:nth-child(3n of .dish-illustrated) .dish-photo { --napkin: #f2c6a8; --check: #d89b7959; }
+.dish-photo img {
+  width: 100%; height: 100%; min-height: 0; object-fit: contain; object-position: center;
+  filter: drop-shadow(0 4px 3px #563b2423);
+}
+.drink-menu .dish-photo img { width: auto; height: auto; max-height: 100%; translate: 0 1%; }
+.drink-menu .dish-photo::before { inset: 44% 9% 9%; }
+.dish-entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 5px 10px; }
+.dish-name {
+  margin: 0; color: #193f30; font: 730 clamp(17px, 1.7cqi, 20px)/1.18 var(--head);
+  letter-spacing: -.024em; overflow-wrap: anywhere;
+}
+.dish-illustrated .dish-name { font: 760 clamp(22px, 2.4cqi, 28px)/1.12 var(--display); letter-spacing: -.035em; }
+.dish-price { white-space: nowrap; color: #784322; font: 750 clamp(14px, 1.45cqi, 17px)/1.25 var(--head); font-variant-numeric: tabular-nums; }
+.dish-description { grid-column: 1 / -1; max-width: 48ch; color: #405246; font-size: clamp(14px, 1.35cqi, 16px); line-height: 1.43; }
+.dish-placeholder {
+  display: inline-flex; align-items: center; gap: 5px; width: fit-content;
+  color: #6c6151; font: 520 12px/1.35 var(--head);
+}
 .dish-entry > .dish-placeholder { grid-column: 1 / -1; }
-@media (hover: hover) {
-  .dish-entry:has(label:hover) { background: #eef1e1; }
+.dish-placeholder .icon { width: 13px; height: 13px; }
+.dish-photo .dish-placeholder { padding: 6px 9px; border-radius: 5px; background: #fffaf0; }
+.dish-credit { margin: 8px 0 0; color: #6c6151; font: 500 12px/1.4 var(--head); }
+@container (min-width: 33rem) {
+  .cafe-dishes { --menu-columns: 2; }
 }
-.dish-entry:has(:checked) { color: #fffbed; background: #204e39; }
-.dish-entry:has(:checked) .dish-price, .dish-entry:has(:checked) .icon { color: #ffdf86; }
-.dish-entry:has(:checked) .dish-description { color: #edf3e1; }
-.dish-entry:has(:focus-visible) { outline: 3px solid #147db6; outline-offset: 2px; }
-.dish-photo { margin: 8px 0 12px; }
-.dish-media {
-  display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center;
-  width: 100%; aspect-ratio: 4 / 3; max-height: 20rem; padding: clamp(10px, 1.9cqi, 22px); border-radius: 16px;
-  background: radial-gradient(ellipse at center, #fcf2da, #f2dfb6);
+@container (min-width: 52rem) {
+  .cafe-dishes { --menu-columns: 3; }
 }
-.drink-menu .dish-media { background: radial-gradient(ellipse at center, #f0f4de, #e0e9ca); }
-.dish-media img { width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: contain; object-position: center; }
-.drink-menu .dish-media img { width: auto; height: auto; max-height: 100%; translate: 0 1%; }
-.dish-caption-name, .dish-caption-price { display: none; }
-.dish-credit { display: block; padding: 5px 2px 0; color: #526550; font: 500 12px/1.3 var(--head); }
-.dish-photo:has(.dish-placeholder) .dish-credit { display: none; }
-@supports selector(:has(:checked)) {
-  .menu-dish:not(:has(:checked)) > .dish-photo { display: none; }
-  @container (min-width: 38rem) {
-    .cafe-dishes:has(.dish-photo) {
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-      grid-template-rows: repeat(var(--dish-count), min-content) 1fr;
-      column-gap: clamp(16px, 3cqi, 36px);
-    }
-    .menu-dish { display: contents; }
-    .dish-entry { grid-column: 1; grid-row: var(--dish-row); }
-    .dish-photo {
-      grid-column: 2; grid-row: 1 / -1; align-self: start; position: sticky; top: var(--nav-clearance);
-      min-width: 0; margin: 0; border-radius: 16px; background: #f3e2bc;
-    }
-    .dish-media { max-height: clamp(9rem, calc(100svh - var(--nav-clearance) - 5rem), 25rem); border-radius: 16px 16px 0 0; }
-    .dish-photo figcaption {
-      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 12px;
-      padding: 15px clamp(15px, 2cqi, 24px); border-radius: 0 0 16px 16px; color: #fffbed; background: #204e39;
-      font: 720 clamp(17px, 2cqi, 23px)/1.2 var(--display);
-    }
-    .dish-caption-name, .dish-caption-price { display: block; }
-    .dish-caption-price { color: #ffdf86; }
-    .dish-credit { grid-column: 1 / -1; color: #d4e2ce; padding: 0; }
-    .masthead.nav-hidden ~ main .dish-photo { top: 8px; }
-    @media (prefers-reduced-motion: no-preference) {
-      .masthead[data-scroll-motion] ~ main .dish-photo { transition: top var(--nav-slide); }
-    }
-  }
+/* All-photo courses read left to right, like a drinks board. */
+.cafe-dishes:not(:has(.dish-compact)) {
+  display: grid; grid-template-columns: repeat(var(--menu-columns), minmax(0, 1fr));
+  gap: 0 clamp(22px, 2.8cqi, 36px);
+}
+@container (min-width: 33rem) {
+  .cafe-dishes:not(:has(.dish-compact)):has(> :nth-child(4):last-child) { --menu-columns: 2; }
 }
 .menu-index-return {
   display: none; align-items: center; justify-content: center; gap: 8px; width: fit-content; min-height: 44px;
@@ -1410,25 +1407,24 @@ body[data-page^="family-guides/birthday-"] {
 @media screen and (prefers-reduced-motion: no-preference) {
   :where(.cafe-menu-page:target, .cafe-menu-page:has(:target), #full-menu:target .cafe-menu-page:first-child) {
     .cafe-menu-heading h3 { animation: cafe-title-in 260ms ease-out; }
-    .cafe-menu-heading::after { animation: cafe-rule-in 370ms ease-out; }
-    .dish-entry { animation: cafe-dish-in 330ms cubic-bezier(.2,.75,.25,1) var(--dish-delay, 25ms) backwards; }
+    .menu-dish { animation: cafe-dish-in 330ms cubic-bezier(.2,.75,.25,1) var(--dish-delay, 25ms) backwards; }
   }
   .menu-dish:nth-child(2) { --dish-delay: 55ms; }
   .menu-dish:nth-child(3) { --dish-delay: 85ms; }
   .menu-dish:nth-child(n+4) { --dish-delay: 115ms; }
-  .menu-dish:has(:checked) .dish-media > img { animation: cafe-photo-in 240ms ease-out; }
-  @keyframes cafe-photo-in { from { opacity: .35; transform: translateY(4px); } }
   @keyframes cafe-title-in { from { opacity: .35; transform: translateX(-8px); } }
-  @keyframes cafe-rule-in { from { transform: scaleX(0); } }
   @keyframes cafe-dish-in { from { opacity: .2; transform: translateY(11px); } }
 }
 @media screen and (max-width: 43em) {
   /* A short course can leave the open picker overlapping the next section. */
   .cafe-menu-section, .cafe-menu { isolation: auto; }
+  .cafe-menu-section { --menu-banner-gap: 0px; --menu-picker-height: 3rem; }
   .cafe-menu-section::after { z-index: 0; }
   .cafe-menu { display: block; }
   .cafe-menu-section .section-heading { margin-bottom: 0; border-radius: 16px 16px 0 0; }
   .cafe-index { position: relative; top: auto; display: block; max-height: none; border-block: 0; border-radius: 0; box-shadow: none; }
+  .menu-index-heading { border-radius: 0; color: #244b36; background: #f2e7ce; }
+  .menu-index-heading .icon { color: #4e6344; }
   .cafe-menu-pages { border-radius: 0 0 16px 16px; }
   .menu-index-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .menu-index-group + .menu-index-group { padding: 0 0 0 8px; border: 0; border-left: 1px solid #c4cfaf; }
@@ -1436,7 +1432,7 @@ body[data-page^="family-guides/birthday-"] {
   .with-menu-picker .menu-index-heading { border: 0; }
   .with-menu-picker .menu-index-heading > span { display: none; }
   .with-menu-picker .menu-index-toggle {
-    display: flex; width: 100%; min-height: 48px; padding: 10px var(--menu-gutter);
+    display: flex; width: 100%; min-height: var(--menu-picker-height); padding: 10px var(--menu-gutter);
     border: 0; background: transparent; color: inherit; text-align: left; font-size: 16px;
   }
   .menu-index-toggle .icon:last-child { width: 16px; height: 16px; margin-left: auto; }
@@ -1448,7 +1444,8 @@ body[data-page^="family-guides/birthday-"] {
     box-shadow: 0 8px 18px #153c3029;
   }
   .with-menu-picker .menu-index-list[inert] { visibility: hidden; pointer-events: none; }
-  .with-menu-picker .cafe-menu-page, .with-menu-picker .cafe-menu-heading h3 { scroll-margin-block-start: 50px; }
+  .cafe-menu-page { --menu-lead: 0px; }
+  .with-menu-picker .cafe-menu-page { --menu-lead: calc(var(--menu-banner-height) + var(--menu-picker-height) + 1px); }
   .menu-index-return { display: flex; }
 }
 @media screen and (max-width: 43em) and (prefers-reduced-motion: no-preference) {
@@ -1464,12 +1461,13 @@ body[data-page^="family-guides/birthday-"] {
 }
 @media (max-width: 39em) {
   .cafe-menu-section { --menu-gutter: clamp(13px, 3.8vw, 21px); }
-  .cafe-menu-section .section-heading { padding-block: 15px; }
-  .cafe-menu-heading { min-height: 65px; padding-block: 11px; }
+  .cafe-menu-section .section-heading h2 { max-width: 87%; font-size: clamp(25px, 6.5vw, 29px); }
+  .cafe-menu-page { --category-inset: 16px; }
+  .cafe-menu-heading { padding-bottom: 8px; }
 }
 @media (forced-colors: active) {
   .cafe-menu-page:focus-visible { outline: 2px solid Highlight; }
-  .dish-entry:has(:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
+  .menu-index-group a[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
 }
 @media print {
   .cafe-menu-section, .cafe-menu-section .section-heading, .cafe-menu-pages {
@@ -1478,13 +1476,13 @@ body[data-page^="family-guides/birthday-"] {
   .cafe-menu-section > .wrap { width: 100%; }
   .cafe-menu { display: block; }
   .cafe-menu-section .section-heading h2 em { color: black; }
-  .cafe-index, .menu-index-return, .cafe-menu-section .section-heading::after, .cafe-menu-heading::after,
-  .dish-photo, .dish-guide, .dish-name .icon, .dish-placeholder, .dish-selector { display: none; }
+  .cafe-index, .menu-index-return, .cafe-menu-section .section-heading::after,
+  .dish-photo, .dish-placeholder, .dish-credit { display: none; }
   .cafe-menu-heading { min-height: 0; break-after: avoid; padding: 14px 0 6px; }
-  .cafe-dishes { display: block; columns: 2; column-gap: 24px; margin: 0; padding: 0; background: none; }
-  .cafe-dishes .menu-dish { display: block; }
-  .dish-entry, .dish-entry:has(:checked) { padding: 6px 0; color: black; background: none; }
-  .dish-entry .dish-price, .dish-entry:has(:checked) :is(.dish-price, .dish-description) { color: black; }
+  .cafe-menu-page .cafe-dishes { display: block; columns: 2; column-gap: 24px; }
+  .menu-dish { padding: 6px 0; }
+  .menu-dish .dish-name { color: black; font: 700 13pt/1.2 var(--head); }
+  .dish-price, .dish-description { color: black; }
 }
 
 /* Keep the full portrait film in frame and give the venue photos a landscape view. */

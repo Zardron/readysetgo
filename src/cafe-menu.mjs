@@ -238,44 +238,33 @@ function categoryLinks(group, categories) {
     `<li><a href="#menu-${id}">${text(title)}</a></li>`).join('')}</ul></div>`;
 }
 
-function menuPage(course, icon, placeholder) {
+function menuPage(course, placeholder) {
   const {id, title, formerAnchor, note, items} = course;
   const isDrink = drinks.includes(course);
   const headingId = formerAnchor || `heading-${id}`;
-  const firstPhoto = items.findIndex(item => item.photo);
-  const entries = items.map(({name, price, detail, photo, alt}, index) => {
-    const photoId = `photo-${id}-${index + 1}`;
-    const dishName = text(name);
-    const amount = aed(price);
-    const label = photo ? `<label>
-      <input class="sr dish-selector" type="radio" name="photos-${id}" aria-controls="${photoId}"${index === firstPhoto ? ' checked' : ''}>
-      ${dishName} ${icon('camera')}<span class="sr">, view photo</span>
-    </label>` : dishName;
-    return `<li class="menu-dish" style="--dish-row:${index + 1}">
+  const entries = items.map(({name, price, detail, photo, alt}) => {
+    const image = photo ? `<div class="dish-photo"><img src="/assets/cafe-menu/${isDrink ? 'dishes' : 'plates'}/${photo}.webp"
+      width="${isDrink ? 480 : 800}" height="${isDrink ? 400 : 600}" alt="${text(alt)}" loading="lazy" decoding="async"></div>` : '';
+    return `<li class="menu-dish ${photo ? 'dish-illustrated' : 'dish-compact'}">
+      ${image}
       <div class="dish-entry">
-        <h4 class="dish-name">${label}</h4><span class="dish-price">${amount}</span>
+        <h4 class="dish-name">${text(name)}</h4><span class="dish-price">${aed(price)}</span>
         ${detail ? `<p class="dish-description">${text(detail)}</p>` : ''}
         ${photo ? '' : placeholder}
       </div>
-      ${photo ? `<figure class="dish-photo" id="${photoId}">
-        <div class="dish-media"><img src="/assets/cafe-menu/${isDrink ? 'dishes' : 'plates'}/${photo}.webp"
-          width="${isDrink ? 480 : 800}" height="${isDrink ? 400 : 600}" alt="${text(alt)}" loading="lazy" decoding="async"></div>
-        <figcaption><span class="dish-caption-name">${dishName}</span><span class="dish-caption-price">${amount}</span>
-          ${isDrink ? '' : '<small class="dish-credit">AI-restored menu image</small>'}</figcaption>
-      </figure>` : ''}
     </li>`;
   }).join('');
   return `<article class="cafe-menu-page${isDrink ? ' drink-menu' : ''}" id="menu-${id}" tabindex="-1" aria-labelledby="${headingId}">
     <header class="cafe-menu-heading">
-      <div><h3 id="${headingId}">${text(title)}</h3>${note ? `<p>${text(note)}</p>` : ''}</div>
-      ${firstPhoto >= 0 ? `<span class="dish-guide">${icon('camera')} Select a camera to view a photo</span>` : ''}
+      <h3 id="${headingId}">${text(title)}</h3>${note ? `<p>${text(note)}</p>` : ''}
     </header>
-    <ul class="cafe-dishes" role="list" style="--dish-count:${items.length}">${entries}</ul>
+    <ul class="cafe-dishes" role="list">${entries}</ul>
+    ${!isDrink && items.some(item => item.photo) ? '<p class="dish-credit">Food photos restored with AI from the café’s printed menu.</p>' : ''}
   </article>`;
 }
 
 export function cafeMenu(icon) {
-  const placeholder = '<span class="dish-placeholder">No photo available</span>';
+  const placeholder = `<span class="dish-placeholder">${icon('camera')} No photo available</span>`;
   return `<div class="cafe-menu">
     <nav class="cafe-index" id="menu-categories" aria-label="Café menu categories" tabindex="-1">
       <h3 class="menu-index-heading"><span>${icon('book')} Categories</span>
@@ -283,7 +272,7 @@ export function cafeMenu(icon) {
       </h3>
       <div class="menu-index-list" id="cafe-category-links">${categoryLinks('Food', food)}${categoryLinks('Drinks', drinks)}</div>
     </nav>
-    <div class="cafe-menu-pages">${menuCategories.map(course => menuPage(course, icon, placeholder)).join('')}
+    <div class="cafe-menu-pages">${menuCategories.map(course => menuPage(course, placeholder)).join('')}
       <a class="menu-index-return" href="#menu-categories">All categories ${icon('down')}</a>
     </div>
     <template id="cafe-photo-fallback">${placeholder}</template>

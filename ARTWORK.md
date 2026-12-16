@@ -6,7 +6,7 @@ The homepage chapters, dusk visit ticket, sunset footer and botanical accent use
 
 ### Jungle Café food images
 
-The café’s printed menu cropped the edges of 30 plated dishes. The built-in ImageGen editor used each dish image as a reference to reconstruct a full view. The website labels each reconstruction and centers it on an 800 × 600 transparent canvas. The drinks use the original menu images. [Printed menu](https://readysetgo.ae/cafe/) · [Source images](assets/cafe-menu/dishes/) · [Restored food images](assets/cafe-menu/plates/)
+The café’s printed menu cropped the edges of 30 plated dishes. The built-in ImageGen editor used each dish image as a reference to reconstruct a full view. Each food image is centered on an 800 × 600 transparent canvas. A note at the foot of each illustrated food category identifies the restorations. The drinks use the original menu images. [Printed menu](https://readysetgo.ae/cafe/) · [Source images](assets/cafe-menu/dishes/) · [Restored food images](assets/cafe-menu/plates/)
 
 **Fries, wings and nachos**
 
