@@ -157,9 +157,10 @@ if (pageContents) {
 const cafeMenu = document.querySelector('.cafe-menu');
 if (cafeMenu) {
   const list = cafeMenu.querySelector('.cafe-index details');
+  const summary = list.querySelector('summary');
   const categories = [...list.querySelectorAll('a')];
-  const compact = matchMedia('(width < 54em)');
   const indexHash = '#menu-categories';
+  cafeMenu.classList.add('with-menu-picker');
   function markCategory() {
     const target = document.getElementById(location.hash.slice(1));
     const page = target?.closest('.cafe-menu-page');
@@ -168,19 +169,39 @@ if (cafeMenu) {
       if (link.hash === activeHash) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
-    if (location.hash === indexHash) list.open = true;
+    list.open = location.hash === indexHash;
   }
-  function sizeIndex() {
-    list.open = !compact.matches || location.hash === indexHash || categories.includes(document.activeElement);
-  }
+  summary.addEventListener('click', () => {
+    if (list.open) return;
+    requestAnimationFrame(() => {
+      if (list.open) list.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+    });
+  });
   cafeMenu.addEventListener('click', event => {
     const link = event.target.closest('a');
-    if (!compact.matches || !link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    list.open = link.hash === indexHash;
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (link.hash === indexHash) {
+      event.preventDefault();
+      list.open = true;
+      summary.focus({ preventScroll: true });
+      summary.scrollIntoView({ block: 'start', behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+    } else if (list.contains(link)) {
+      list.open = false;
+    }
   });
-  sizeIndex();
+  list.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && list.open) {
+      list.open = false;
+      summary.focus({ preventScroll: true });
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!list.contains(event.target) && !event.target.closest('.menu-index-return')) list.open = false;
+  });
+  list.addEventListener('focusout', event => {
+    if (event.relatedTarget && !list.contains(event.relatedTarget)) list.open = false;
+  });
   markCategory();
-  compact.addEventListener('change', sizeIndex);
   window.addEventListener('hashchange', markCategory);
 }
 
